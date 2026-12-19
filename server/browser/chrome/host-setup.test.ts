@@ -12,8 +12,8 @@ afterAll(async () => { for (const folder of folders) await removeTempDir(folder)
 
 describe("host setup", () => {
   it("pins the AppArmor exemption to one root-owned executable", () => {
-    const profile = appArmorProfile("/opt/AgentSfera/resources/chrome/chrome");
-    expect(profile).toContain("profile openmausbot-chrome /opt/AgentSfera/resources/chrome/chrome flags=(unconfined)");
+    const profile = appArmorProfile("/opt/Open_Ru_bot/resources/chrome/chrome");
+    expect(profile).toContain("profile openmausbot-chrome /opt/Open_Ru_bot/resources/chrome/chrome flags=(unconfined)");
     expect(profile).toContain("userns,");
     for (const path of ["/opt/**/chrome", "/home/a/chrome", "relative/chrome", "/opt/a b/chrome"]) expect(() => appArmorProfile(path)).toThrow();
   });
@@ -55,7 +55,7 @@ describe("host setup", () => {
     const output = execFileSync("/bin/sh", ["-c", LIBRARIES_COMMAND], { encoding: "utf8", env: { PATH: `${system}:${own}:/usr/bin:/bin` } });
     expect(output.trim()).toBe("ran browser install --with-deps");
     const message = new BrowserHostError("libraries", ["libnss3.so"]).message;
-    expect(message).toContain("as the user that runs AgentSfera");
+    expect(message).toContain("as the user that runs Open_Ru_bot");
     expect(message).toContain("root's home folder");
   });
 
@@ -70,7 +70,7 @@ describe("host setup", () => {
     for (const output of outputs) {
       const diagnosis = await diagnoseLaunchFailure({ executable: "/opt/chrome", output, platform: "darwin", exists: inContainer });
       expect(diagnosis?.kind).toBe("container");
-      expect(diagnosis?.message).toBe("Chrome's sandbox can't start in this container. The operator can set OMB_BROWSER_SANDBOX=0 to run the browser without it and rely on the container's isolation, then restart AgentSfera.");
+      expect(diagnosis?.message).toBe("Chrome's sandbox can't start in this container. The operator can set OMB_BROWSER_SANDBOX=0 to run the browser without it and rely on the container's isolation, then restart Open_Ru_bot.");
     }
     // Root needs no container marker; a sandbox the host blocks elsewhere keeps the AppArmor steps.
     expect((await diagnoseLaunchFailure({ executable: "/opt/chrome", output: outputs[0]!, platform: "darwin", exists: () => false }))?.kind).toBe("container");

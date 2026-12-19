@@ -38,8 +38,8 @@ function setup(team: { id: string; name: string } | null = null) {
   };
   const pair = (installation: string, renewal = false, email?: string) => {
     try {
-      const opened = sessions.openPairing({ label: "AgentSfera (Chrome)", installation, ...(renewal ? { renewal: true as const } : {}), ...(email ? { member: { email, role: "member" as const } } : {}) });
-      return sessions.exchange({ code: opened.credential, label: "AgentSfera (Chrome)", installation, source: "203.0.113.1" });
+      const opened = sessions.openPairing({ label: "Open_Ru_bot (Chrome)", installation, ...(renewal ? { renewal: true as const } : {}), ...(email ? { member: { email, role: "member" as const } } : {}) });
+      return sessions.exchange({ code: opened.credential, label: "Open_Ru_bot (Chrome)", installation, source: "203.0.113.1" });
     } catch (error) {
       return { ok: false as const, status: (error as { status?: number }).status, code: (error as { code?: string }).code };
     }
@@ -47,7 +47,7 @@ function setup(team: { id: string; name: string } | null = null) {
   return { sessions, sign, send, pair, pass: (ms: number) => { clock += ms; } };
 }
 
-describe("the account's signed word that a copy of AgentSfera was removed", () => {
+describe("the account's signed word that a copy of Open_Ru_bot was removed", () => {
   it("ends every session of that installation on a My Cloud, and refuses its codes until a fresh sign-in", async () => {
     const { sessions, sign, send, pair } = setup();
     const first = pair(MBX), second = pair(MBX), other = pair("mbx_" + "O".repeat(22));

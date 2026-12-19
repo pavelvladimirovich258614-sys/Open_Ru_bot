@@ -6,8 +6,8 @@ import socket
 import pytest
 
 from fake_telegram import TEST_TOKEN, FakeTelegramServer
-from agentsfera_mcp.runtime import ConfigError, ConnectorError, USER_AGENT
-from agentsfera_mcp.telegram.client import API_BASE_ENV, DEFAULT_API_BASE, TOKEN_ENV, TelegramClient
+from openrubot_mcp.runtime import ConfigError, ConnectorError, USER_AGENT
+from openrubot_mcp.telegram.client import API_BASE_ENV, DEFAULT_API_BASE, TOKEN_ENV, TelegramClient
 
 
 def make_client(server: FakeTelegramServer) -> TelegramClient:
@@ -21,7 +21,7 @@ def test_get_me_posts_to_bot_token_path(fake_telegram):
     finally:
         client.close()
     assert me["id"] == 42
-    assert me["username"] == "agentsfera_test_bot"
+    assert me["username"] == "openrubot_test_bot"
     assert len(fake_telegram.requests) == 1
     request = fake_telegram.requests[0]
     assert request.http_method == "POST"

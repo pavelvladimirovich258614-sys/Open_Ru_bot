@@ -16,8 +16,8 @@ from fake_yandex_disk import (
     TEST_TOKEN,
     FakeYandexDiskServer,
 )
-from agentsfera_mcp.runtime import USER_AGENT, ConfigError, ConnectorError
-from agentsfera_mcp.yandex_disk.client import (
+from openrubot_mcp.runtime import USER_AGENT, ConfigError, ConnectorError
+from openrubot_mcp.yandex_disk.client import (
     API_BASE_ENV,
     DEFAULT_API_BASE,
     DEFAULT_LIST_LIMIT,

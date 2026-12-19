@@ -37,8 +37,8 @@ USERS: dict[int, dict[str, Any]] = {
 
 GROUP: dict[str, Any] = {
     "id": 555,
-    "name": "AgentSfera Test Community",
-    "screen_name": "agentsfera_test",
+    "name": "Open_Ru_bot Test Community",
+    "screen_name": "openrubot_test",
     "type": "group",
     "is_closed": 0,
     "members_count": 123,
@@ -57,7 +57,7 @@ def user_for(identifier: str) -> dict[str, Any] | None:
 
 
 def group_for(identifier: str) -> dict[str, Any] | None:
-    if identifier in {"555", "agentsfera_test"}:
+    if identifier in {"555", "openrubot_test"}:
         return dict(GROUP)
     return None
 

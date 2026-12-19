@@ -5,15 +5,15 @@
 
 ## Российские MCP-коннекторы в приложении (сессия 2026-12-20)
 
-- В `McpServersPanel` добавлен раздел **«Российские сервисы (MCP)»**: 11 карточек (Telegram, MAX, VK, Битрикс24, МойСклад, amoCRM, Яндекс Трекер, Яндекс Диск, Яндекс Метрика, ЮKassa, YCLIENTS). Ввод токена → `POST /api/mcp/connectors` (сервер сам подставляет `python -m agentsfera_mcp.<id>` и `PYTHONPATH`) → тест инструментов → включение сервера. Русские и английские ключи локалей, тесты таблицы/рендера/маршрута.
+- В `McpServersPanel` добавлен раздел **«Российские сервисы (MCP)»**: 11 карточек (Telegram, MAX, VK, Битрикс24, МойСклад, amoCRM, Яндекс Трекер, Яндекс Диск, Яндекс Метрика, ЮKassa, YCLIENTS). Ввод токена → `POST /api/mcp/connectors` (сервер сам подставляет `python -m openrubot_mcp.<id>` и `PYTHONPATH`) → тест инструментов → включение сервера. Русские и английские ключи локалей, тесты таблицы/рендера/маршрута.
 - Добавлены коннекторы: amoCRM (чтение), Яндекс Трекер (чтение + создание задачи), Яндекс Диск (чтение), Яндекс Метрика (чтение), ЮKassa (чтение), YCLIENTS (чтение). Всего 11 коннекторов, `pytest` — **723 passed**; `i18n:check`, `typecheck`, `lint`, `build`, `build:server` — PASS.
 - Остаток Stage 5: лимиты расходов на уровне провайдера/инстанса и иконки провайдеров в каталоге; живые проверки с ключами. Остаток Stage 6: коннекторы 1С, Яндекс Почта/Вебмастер/Wordstat/Карты, 2ГИС, Avito, Kaiten, ПланФикс, SpeechKit, GitFlic/GitVerse; упаковка Python в установщик.
 
 ## Независимый репозиторий, документация и релизы (сессия 2026-12-19)
 
-- Создан отдельный публичный репозиторий `pavelvladimirovich258614-sys/AgentSfera` (`isFork: false`), `origin` перенаправлен на него; код, `shared/brand.json`, `electron-builder.yml#publish`, документация и тесты переведены на новый URL (коммит `5b7fdea`, `source-hashes.json` обновлён).
-- README на русском с баннером `docs/assets/agentsfera-banner.svg`, разделами о провайдерах, MCP-коннекторах, вики и релизах; добавлены `CHANGELOG.md`, исходники вики `wiki/*.md` (Home, Installation, Providers, MCP-Connectors, Updates, Deployment, License), описание и топики репозитория, включены Issues и Wiki.
-- Workflow: `agentsfera-ci.yml` (проверки Node и MCP-коннекторов), `agentsfera-upstream-watch.yml` — ежедневно проверяет релизы upstream `milind-soni/OpenMausBot`, при новом релизе создаёт pre-release `upstream-<тег>` (не участвует в автообновлении) и issue с чек-листом синхронизации.
+- Создан отдельный публичный репозиторий `pavelvladimirovich258614-sys/Open_Ru_bot` (`isFork: false`), `origin` перенаправлен на него; код, `shared/brand.json`, `electron-builder.yml#publish`, документация и тесты переведены на новый URL (коммит `5b7fdea`, `source-hashes.json` обновлён).
+- README на русском с баннером `docs/assets/openrubot-banner.svg`, разделами о провайдерах, MCP-коннекторах, вики и релизах; добавлены `CHANGELOG.md`, исходники вики `wiki/*.md` (Home, Installation, Providers, MCP-Connectors, Updates, Deployment, License), описание и топики репозитория, включены Issues и Wiki.
+- Workflow: `openrubot-ci.yml` (проверки Node и MCP-коннекторов), `openrubot-upstream-watch.yml` — ежедневно проверяет релизы upstream `milind-soni/OpenMausBot`, при новом релизе создаёт pre-release `upstream-<тег>` (не участвует в автообновлении) и issue с чек-листом синхронизации.
 - MCP-коннекторы: добавлены Битрикс24 (webhook, 5 инструментов) и МойСклад (JSON API 1.2, только чтение, 4 инструмента); всего 296 pytest-тестов PASS. Ранее добавлены MAX Bot API (`max_get_me`, `max_send_message`, `max_get_chat`, `max_get_chat_members`, `max_get_updates`; base `https://platform-api2.max.ru`, заголовок `Authorization` без Bearer) и VK API (`vk_get_me`, `vk_get_user`, `vk_send_message`, `vk_get_group`; base `https://api.vk.ru/method`, версия по умолчанию 5.199, `Authorization: Bearer`) — всего 167 pytest-тестов PASS (коммит `a6efa83`).
 - Матрица проверки провайдеров/движков: `docs/verification/providers.md` (живые проверки ОЖИДАЮТ КЛЮЧИ).
 - Остаток этапа 5: живые проверки с ключами, лимиты расходов на уровне провайдера/инстанса, UI-каталог/иконки российских провайдеров. Остаток этапа 6: встроенные карточки коннекторов в UI, упаковка Python, коннекторы Битрикс24, amoCRM, МойСклад, 1С, Яндекс Почта/Диск/Трекер/Метрика и др.
@@ -33,15 +33,15 @@
 - Тесты: `PYTHONPATH=packages/mcp-connectors/src python -m pytest packages/mcp-connectors/tests -q` → 62 passed (локальный fake Telegram API на 127.0.0.1, 401/400/429/502, редакция токена, stdio smoke через MCP-клиент). Коммит `29502f4`.
 - Остаток этапа 6: регистрация встроенных коннекторов в каталоге/UI приложения (карточки, stdio-запуск с Python/uvx, упаковка), коннекторы MAX, VK, Битрикс24, amoCRM, 1С, МойСклад, Яндекс Почта/Диск/Трекер/Метрика и др.
 
-## Этап №4.2 — ребрендинг «АгентСфера» (сессия 2026-12-19, Qoder) — ВЫПОЛНЕН, ОЖИДАЕТ ПРИЁМКИ ВЛАДЕЛЬЦА
+## Этап №4.2 — ребрендинг «Open_Ru_bot» (сессия 2026-12-19, Qoder) — ВЫПОЛНЕН, ОЖИДАЕТ ПРИЁМКИ ВЛАДЕЛЬЦА
 
 Статус: **4.2 ВЫПОЛНЕН** по решениям D1–D6; этапы №5+ не начинались; `git push` не выполнялся.
 
-- Название: рабочее «АгентСфера» (Latin `AgentSfera`, id `agentsfera`); единый источник — `shared/brand.json` + `shared/brand.ts` + `electron/brand.mjs`.
-- Бренд: метаданные, Electron/PWA/установщик, локали (19 языков), протокол `agentsfera://` + legacy-алиас `openmausbot://`, новый SVG-знак «сфера с орбитой» (иконки, `.ico`, `.icns`, `.iconset`, PWA, DMG-фон), удалён унаследованный растровый маскот, дефолтное тело аватара — нейтральный `circle`.
+- Название: рабочее «Open_Ru_bot» (Latin `Open_Ru_bot`, id `openrubot`); единый источник — `shared/brand.json` + `shared/brand.ts` + `electron/brand.mjs`.
+- Бренд: метаданные, Electron/PWA/установщик, локали (19 языков), протокол `openrubot://` + legacy-алиас `openmausbot://`, новый SVG-знак «сфера с орбитой» (иконки, `.ico`, `.icns`, `.iconset`, PWA, DMG-фон), удалён унаследованный растровый маскот, дефолтное тело аватара — нейтральный `circle`.
 - Приватность: PostHog, daily check-in, аналитика десктопа, объявления, промо/спонсоры, закрытый Cloud — по умолчанию OFF (явный opt-in); `models.dev` — опциональный каталог.
-- Обновления: собственный GitHub Releases канал (`pavelvladimirovich258614-sys/AgentSfera`), автообновления выключены до первого проверенного релиза (`OMB_AUTO_UPDATE=1`); сертификат подписи не приобретался, отсутствие подписи отражено в README.
-- Данные: сервер `~/.agentsfera` с безопасным копированием из `~/.openmausbot`/`~/.opengrokbot` (маркер, резервная копия, откат `rollbackDataDir`, `OMB_DATA_DIR`); Electron userData `OpenMausBot` → `AgentSfera` (копия + сохранение источника); companion `~/.agentsfera-companion` с fallback на старый каталог.
+- Обновления: собственный GitHub Releases канал (`pavelvladimirovich258614-sys/Open_Ru_bot`), автообновления выключены до первого проверенного релиза (`OMB_AUTO_UPDATE=1`); сертификат подписи не приобретался, отсутствие подписи отражено в README.
+- Данные: сервер `~/.openrubot` с безопасным копированием из `~/.openmausbot`/`~/.opengrokbot` (маркер, резервная копия, откат `rollbackDataDir`, `OMB_DATA_DIR`); Electron userData `OpenMausBot` → `Open_Ru_bot` (копия + сохранение источника); companion `~/.openrubot-companion` с fallback на старый каталог.
 - Документация: `README.md` переписан; `NOTICE` дополнен своим copyright и уведомлением об изменениях (Apache 2.0 §4b); в `docs/` и `apps/docs/` заменены бренд-токены и пути; сайт `apps/docs` требует смысловой вычитки (унаследованные облачные разделы).
 - Архитектурные требования владельца (3 режима развёртывания, российские/зарубежные провайдеры, универсальное подключение моделей, агентские движки, принципы) зафиксированы в `PROJECT_ROADMAP.md` и `ARCHITECTURE_MAP.md` без реализации.
 - Отчёты: `STAGE_04_REBRANDING.md`, `BRAND_GUIDELINES.md`, `EXTERNAL_SERVICES_AUDIT.md`, `BRAND_TEST_RESULTS.md`.

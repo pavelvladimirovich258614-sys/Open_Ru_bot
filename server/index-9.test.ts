@@ -657,16 +657,16 @@ describe("harness HTTP API", () => {
     }
   });
 
-  it("lets an admin's own code for a copy of AgentSfera (not a renewal) bring it back after a removal; a renewal stays refused", async () => {
+  it("lets an admin's own code for a copy of Open_Ru_bot (not a renewal) bring it back after a removal; a renewal stays refused", async () => {
     const installation = "mbx_" + "R".repeat(22);
     const opened = await api("POST", "/api/auth/pairing", { scopes: ["client"], installation });
-    const paired = await api("POST", "/api/auth/pair", { code: opened.body.code, label: "AgentSfera (Chrome)", installation });
+    const paired = await api("POST", "/api/auth/pair", { code: opened.body.code, label: "Open_Ru_bot (Chrome)", installation });
     expect(paired.status).toBe(200);
     expect((await api("DELETE", `/api/auth/sessions/${paired.body.session.id}`)).status).toBe(200);
     expect(await api("POST", "/api/auth/pairing", { scopes: ["client"], installation, renewal: true })).toMatchObject({ status: 403, body: { code: "installation_removed" } });
     const fresh = await api("POST", "/api/auth/pairing", { scopes: ["client"], installation });
     expect(fresh.status, "the desktop card's typed Connect asks the server's owner for exactly this").toBe(200);
-    expect((await api("POST", "/api/auth/pair", { code: fresh.body.code, label: "AgentSfera (Chrome)", installation })).status).toBe(200);
+    expect((await api("POST", "/api/auth/pair", { code: fresh.body.code, label: "Open_Ru_bot (Chrome)", installation })).status).toBe(200);
     expect((await api("POST", "/api/auth/pairing", { scopes: ["client"], installation, renewal: true })).status, "and it renews again").toBe(200);
   });
 
@@ -708,7 +708,7 @@ describe("harness HTTP API", () => {
 
       const page = await viaProxy("GET", callback.pathname + callback.search);
       expect(page.status).toBe(200);
-      expect(page.text).toBe("Signed in. You can close this tab and return to AgentSfera.");
+      expect(page.text).toBe("Signed in. You can close this tab and return to Open_Ru_bot.");
       expect(page.headers).toMatchObject({ "cache-control": "no-store", "referrer-policy": "no-referrer", "content-type": "text/plain; charset=utf-8" });
       expect(page.text).not.toContain(callback.searchParams.get("code"));
       expect(JSON.parse((await viaProxy("GET", `${base}/${auth.flowId}`, signedIn)).text).auth.phase).toBe("succeeded");

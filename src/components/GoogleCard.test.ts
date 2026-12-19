@@ -119,13 +119,13 @@ describe("the Google card", () => {
     const switches = [...host.querySelectorAll<HTMLButtonElement>('[role="switch"]')].map((element) => element.getAttribute("aria-label"));
     expect(switches).toEqual(["Gmail", "Calendar", "Drive", "Docs", "Sheets", "Slides", "Tasks", "Chat", "Contacts"]);
     expect(button("Connect")!.disabled).toBe(true);
-    // AgentSfera's own app needs no setup: the own-app form stays behind its link.
+    // Open_Ru_bot's own app needs no setup: the own-app form stays behind its link.
     expect(host.querySelector("[data-google-own-app]")).toBeNull();
     expect(button("Use your own Google app")).toBeTruthy();
     expect(onConnection).toHaveBeenLastCalledWith(false);
   });
 
-  it("asks for the person's own Google app while AgentSfera's is empty, with the steps and the redirect address", async () => {
+  it("asks for the person's own Google app while Open_Ru_bot's is empty, with the steps and the redirect address", async () => {
     await mount(statusOf([], [], { source: "none" }));
     const form = host.querySelector("[data-google-own-app]")!;
     expect(form.textContent).toContain("To connect, use your own Google app.");
@@ -283,9 +283,9 @@ describe("the Google card", () => {
     expect(calls).toContainEqual(["POST", "/api/mcp/servers/google-gmail/sign-in", undefined]);
   });
 
-  it("goes back to AgentSfera's Google app with the services it offers", async () => {
+  it("goes back to Open_Ru_bot's Google app with the services it offers", async () => {
     await mount({ ...statusOf(["gmail", "drive"], ["gmail", "drive"], { source: "own", clientId: "own.apps.googleusercontent.com" }), builtInOffers: ["calendar", "drive"] });
-    await act(async () => button("Use AgentSfera’s Google app")!.click());
+    await act(async () => button("Use Open_Ru_bot’s Google app")!.click());
     await finishSignIn();
     expect(calls).toContainEqual(["PUT", "/api/mcp/google", { services: ["drive"], app: null }]);
     expect(calls).toContainEqual(["POST", "/api/mcp/servers/google-drive/sign-in", undefined]);
@@ -293,16 +293,16 @@ describe("the Google card", () => {
 
   it("offers no way back without a built-in app, and tells built-in users a refusal is ours to fix", async () => {
     await mount(statusOf(["drive"], ["drive"], { source: "own", clientId: "own.apps.googleusercontent.com" }));
-    expect(button("Use AgentSfera’s Google app")).toBeUndefined();
+    expect(button("Use Open_Ru_bot’s Google app")).toBeUndefined();
     await act(async () => root.unmount());
     host.remove();
     await mount({ ...statusOf(["drive"], ["drive"], { source: "built-in" }), problem: "agent-app" });
-    expect(host.querySelector('[role="alert"]')!.textContent).toBe("Google turned down AgentSfera’s Google app. That’s a problem on our side: try again later, or use your own Google app.");
+    expect(host.querySelector('[role="alert"]')!.textContent).toBe("Google turned down Open_Ru_bot’s Google app. That’s a problem on our side: try again later, or use your own Google app.");
   });
 
-  it("says AgentSfera's Google app isn't available right now, and offers the person's own", async () => {
+  it("says Open_Ru_bot's Google app isn't available right now, and offers the person's own", async () => {
     await mount({ ...statusOf([], [], { source: "none" }), builtInUnavailable: true });
-    expect(host.querySelector("[data-google-built-in-unavailable]")!.textContent).toBe("AgentSfera's Google app isn't available right now.");
+    expect(host.querySelector("[data-google-built-in-unavailable]")!.textContent).toBe("Open_Ru_bot's Google app isn't available right now.");
     expect(host.querySelector("[data-google-own-app]")).toBeTruthy();
   });
 });

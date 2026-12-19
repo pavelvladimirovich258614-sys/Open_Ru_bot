@@ -19,7 +19,7 @@ import { FAKE_CLOUD } from "./testing/fake-google-relay.ts";
 import { withFreeSignInPort } from "./testing/ports.ts";
 import { USER_ERROR } from "./user-errors.ts";
 
-// AgentSfera's own Google app, only on a personal AgentSfera Cloud, through the Cloud Admin's sign-in relay
+// Open_Ru_bot's own Google app, only on a personal Open_Ru_bot Cloud, through the Cloud Admin's sign-in relay
 // (server/google-sign-in-relay.ts): a Web client whose secret only the relay holds. The fake relay
 // (testing/fake-google-relay.ts) answers only requests signed with the fake Cloud's bootstrap secret, and sends the browser on
 // to that Cloud's own public callback.
@@ -90,7 +90,7 @@ async function browse(url: string): Promise<URL> {
   throw new Error("too many redirects");
 }
 
-/** Turn services on with AgentSfera's own app and approve; the browser lands on the Cloud's own public callback. */
+/** Turn services on with Open_Ru_bot's own app and approve; the browser lands on the Cloud's own public callback. */
 async function connect(ids: string[], on = manager) {
   const chosen = await connection.choose(ids, undefined);
   if (!chosen.ok) throw new Error(chosen.error);
@@ -112,7 +112,7 @@ afterEach(async () => {
   rmSync(dir, { recursive: true, force: true });
 });
 
-describe("who may use AgentSfera's own Google app", () => {
+describe("who may use Open_Ru_bot's own Google app", () => {
   it("is a personal Cloud only, and its secret comes from the launcher's pipe, never the environment", () => {
     expect(cloudRelayAccess(CLOUD_ENV, SECRETS)).toEqual({ admin: "https://cloud.openmausbot.example", publicOrigin: FAKE_CLOUD.origin, machineId: FAKE_CLOUD.machineId, secret: FAKE_CLOUD.secret });
     // The desktop app and a self-hosted server: no Cloud settings at all.
@@ -144,7 +144,7 @@ describe("who may use AgentSfera's own Google app", () => {
     await setup();
     expect((await connection.choose(["drive"], undefined)).ok).toBe(true);
     google.relay.cloud = "inactive";
-    await expect(manager.start("google-drive", service("drive").url)).rejects.toThrow(/^The Cloud's plan doesn't include AgentSfera's Google app right now/);
+    await expect(manager.start("google-drive", service("drive").url)).rejects.toThrow(/^The Cloud's plan doesn't include Open_Ru_bot's Google app right now/);
     expect(signIn.builtIn.current()).toBeNull();
     google.relay.cloud = "team";
     const team = createBuiltInGoogleSource({ access: () => ({ admin: google.origin, publicOrigin: FAKE_CLOUD.origin, machineId: FAKE_CLOUD.machineId, secret: FAKE_CLOUD.secret }), known });
@@ -195,7 +195,7 @@ describe("the relay's config", () => {
     expect((await notReady.fresh())?.clientId).toBe(BUILT_IN.clientId);
     expect(notReady.refused()).toBe(false);
     // A stale copy whose signature the relay no longer accepts, or the relay's word that this Cloud can't use it: Connect
-    // goes away, and the card says AgentSfera's Google app isn't available right now.
+    // goes away, and the card says Open_Ru_bot's Google app isn't available right now.
     for (const [status, error] of [[401, "cloud_signature_invalid"], [503, "not_set_up"], [402, "subscription_inactive"], [403, "not_eligible"]] as const) {
       const cleared = createBuiltInGoogleSource({ access, file, known, fetch: (async () => answer(status, { error })) as never, now: () => clock });
       expect(await cleared.fresh()).toBeNull();
@@ -207,7 +207,7 @@ describe("the relay's config", () => {
   });
 });
 
-describe("signing in on a personal Cloud with AgentSfera's own Google app", () => {
+describe("signing in on a personal Cloud with Open_Ru_bot's own Google app", () => {
   it("starts at the relay, lands on the Cloud's own callback, and exchanges the code there, all signed and without the secret", async () => {
     await setup();
     expect((await connection.load()).app).toEqual({ source: "built-in" });
@@ -333,7 +333,7 @@ describe("signing in on a personal Cloud with AgentSfera's own Google app", () =
     await setup();
     await connect(["calendar"]);
     google.relay.failToken = { status: 400, error: "invalid_scope" };
-    await expect(connect(["calendar", "tasks"])).resolves.toMatchObject({ phase: "failed", message: expect.stringMatching(/^This sign-in included something AgentSfera's Google app isn't approved for\. Remove AgentSfera at myaccount\.google\.com\/permissions/) });
+    await expect(connect(["calendar", "tasks"])).resolves.toMatchObject({ phase: "failed", message: expect.stringMatching(/^This sign-in included something Open_Ru_bot's Google app isn't approved for\. Remove Open_Ru_bot at myaccount\.google\.com\/permissions/) });
     expect(manager.authState("google-calendar", service("calendar").url)).toBe("signed-in");
     google.relay.failToken = null;
     expect((await connection.disconnect()).revokeFailed).toBeUndefined();
@@ -401,9 +401,9 @@ describe("what a signed request may reach", () => {
     expect(new URL(started.authorizationUrl!).pathname).toBe("/o/oauth2/v2/auth");
   });
 
-  it("says AgentSfera Cloud is busy when the Admin isn't ready for this Cloud", async () => {
+  it("says Open_Ru_bot Cloud is busy when the Admin isn't ready for this Cloud", async () => {
     await setup();
-    expect(USER_ERROR[relayRefusal(503, "temporarily_unavailable")]).toBe("AgentSfera Cloud is busy. Wait a minute and try again.");
+    expect(USER_ERROR[relayRefusal(503, "temporarily_unavailable")]).toBe("Open_Ru_bot Cloud is busy. Wait a minute and try again.");
     expect(USER_ERROR[relayRefusal(502, "temporarily_unavailable")]).toMatch(/can't reach Google/);
   });
 });

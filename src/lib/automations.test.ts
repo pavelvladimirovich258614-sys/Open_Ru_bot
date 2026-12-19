@@ -128,7 +128,7 @@ describe("status: Working, Paused, Needs you", () => {
     expect(automationStatus(once(at(1, 9)), NOW).state).toBe("paused");
     expect(automationStatus(once(at(1, 9), true), NOW).state).toBe("working");
     expect(statusLine(automation([run("completed", at(0, 9))], { enabled: false, schedule: { type: "once", at: at(0, 9) }, nextRunAt: null }), NOW)).toBe("Done · last ran today 9:00 AM");
-    const failedOnce = automation([run("failed", at(0, 9), { error: "AgentSfera restarted while this routine was running" })], { enabled: false, schedule: { type: "once", at: at(0, 9) }, nextRunAt: null });
+    const failedOnce = automation([run("failed", at(0, 9), { error: "Open_Ru_bot restarted while this routine was running" })], { enabled: false, schedule: { type: "once", at: at(0, 9) }, nextRunAt: null });
     expect(automationStatus(failedOnce, NOW), "a one-time run that failed is never called Done").toEqual({ state: "done", unfinished: true });
     expect(statusWord(automationStatus(failedOnce, NOW))).toBe("Didn't finish");
     expect(statusLine(failedOnce, NOW)).toBe("Didn't finish · last ran today 9:00 AM ✗");

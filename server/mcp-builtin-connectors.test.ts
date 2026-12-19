@@ -11,7 +11,7 @@ afterEach(() => { for (const dir of dirs.splice(0)) rmSync(dir, { recursive: tru
 function fakeSrc() {
   const dir = mkdtempSync(join(tmpdir(), "omb-mcp-src-"));
   dirs.push(dir);
-  mkdirSync(join(dir, "agentsfera_mcp"));
+  mkdirSync(join(dir, "openrubot_mcp"));
   return dir;
 }
 
@@ -21,8 +21,8 @@ describe("builtin MCP connectors", () => {
     const built = builtinConnectorServer("telegram", { TELEGRAM_BOT_TOKEN: "  123:abc  ", TELEGRAM_API_BASE: "", SECRET_LEAK: "nope" }, { env: { OMB_MCP_CONNECTORS_SRC: src, OMB_MCP_PYTHON: "python-test" } });
     expect(built).toEqual({
       ok: true,
-      name: "agentsfera-telegram",
-      server: { command: "python-test", args: ["-m", "agentsfera_mcp.telegram"], env: { TELEGRAM_BOT_TOKEN: "123:abc", PYTHONPATH: src } },
+      name: "openrubot-telegram",
+      server: { command: "python-test", args: ["-m", "openrubot_mcp.telegram"], env: { TELEGRAM_BOT_TOKEN: "123:abc", PYTHONPATH: src } },
     });
   });
 
@@ -34,9 +34,9 @@ describe("builtin MCP connectors", () => {
     expect(builtinConnectorServer("telegram", { TELEGRAM_BOT_TOKEN: "x" }, { env: { OMB_MCP_CONNECTORS_SRC: join(src, "missing") } })).toMatchObject({ ok: false, error: expect.stringContaining("OMB_MCP_CONNECTORS_SRC") });
   });
 
-  it("names every built-in server agentsfera-<id> and finds the source by override", () => {
+  it("names every built-in server openrubot-<id> and finds the source by override", () => {
     const src = fakeSrc();
-    for (const id of Object.keys(BUILTIN_MCP_CONNECTORS)) expect(builtinConnectorName(id)).toBe(`agentsfera-${id}`);
+    for (const id of Object.keys(BUILTIN_MCP_CONNECTORS)) expect(builtinConnectorName(id)).toBe(`openrubot-${id}`);
     expect(connectorsSrcDir({ OMB_MCP_CONNECTORS_SRC: src })).toBe(src);
   });
 });

@@ -419,7 +419,7 @@ describe("a browser on Windows", () => {
       return {} as ChildProcess;
     }) as unknown as typeof execFile);
     Object.defineProperty(process, "platform", { value: "win32", configurable: true });
-    const engine = "C:\\AgentSfera\\resources\\browser-engine\\agent-browser.exe";
+    const engine = "C:\\Open_Ru_bot\\resources\\browser-engine\\agent-browser.exe";
     const launcher = `C:\\Users\\me\\AppData\\Roaming\\openmausbot\\browser\\${shellImage === "cmd.exe" ? "chrome-launcher.cmd" : shellImage}`;
     const killed = () => commands.filter(([file]) => file === "taskkill");
     await releaseBrowserProfile(dir, engine, launcher);

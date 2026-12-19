@@ -1,13 +1,13 @@
-# Self-hosting the AgentSfera server
+# Self-hosting the Open_Ru_bot server
 
-To keep AgentSfera and its agents on your current computer and use a VPS only as a
+To keep Open_Ru_bot and its agents on your current computer and use a VPS only as a
 bot’s remote desktop, see [Bring Your Own VPS](byo-vps.md) and the
 [published setup guide](https://docs.openmausbot.com/docs/computers/byo-vps).
 
 Run the server on a machine you control (a VPS, a home server, a Mac mini in a
 closet). Then connect the desktop app, browsers and phones to it. Every path
 below ends the same way: the server prints **one link**, and you paste it into
-AgentSfera under **＋ → Connect to another computer**.
+Open_Ru_bot under **＋ → Connect to another computer**.
 
 > **Security first:** the server listens on `127.0.0.1:8799`, and a program on
 > that machine counts as its owner. Never forward that port yourself. Let one
@@ -33,7 +33,7 @@ the server up for you: **Settings → Devices → Add a device → Your own serv
    and a SHA-256 tool, and on Linux a systemd user session. It changes nothing
    until the checks pass, and says plainly why a machine can't be used.
 3. **It installs without root, Docker or a domain**, all under
-   `~/.agentsfera-server` on that machine: Node.js 24 from nodejs.org (checked
+   `~/.openrubot-server` on that machine: Node.js 24 from nodejs.org (checked
    against its pinned SHA-256), the `openmausbot` npm package at this app's
    version in `app/<version>`, and the data in `data/`. The server listens on
    `127.0.0.1:8799` there (the next free pair of ports if that's taken).
@@ -57,7 +57,7 @@ Every step is safe to run again: setting the same machine up again repairs it,
 and **Update** on its row installs this app's version beside the old one,
 switches over, and goes back to the old one if the new one doesn't start.
 **Uninstall** stops and removes the service and the program; your data stays
-in `~/.agentsfera-server/data`. If AgentSfera already runs on that machine on
+in `~/.openrubot-server/data`. If Open_Ru_bot already runs on that machine on
 port 8799 (started by hand), the app connects to it as it is.
 
 Advanced mode adds the SSH port, the server port and the install folder, and
@@ -81,7 +81,7 @@ Alpine, a machine without a systemd user session, or Docker and a domain.
 | Tailscale on the server and your devices | `npx openmausbot serve --tailscale` | `https://<machine>.<tailnet>.ts.net/pair#code=…` |
 | Only this network (home or office) | `npx openmausbot serve --lan` | `http://192.168.1.20:8799/pair#code=…` |
 | Nothing at all | `npx openmausbot account login`, then `npx openmausbot serve --tunnel` | `https://c-….openmausbot.com/pair#code=…` |
-| Only the phone app, from anywhere (a machine with no tunnel address, for now) | `npx openmausbot login --relay`, then `npx openmausbot serve --relay` | a QR for the AgentSfera app ([AgentSfera Relay](phone-relay-server.md)) |
+| Only the phone app, from anywhere (a machine with no tunnel address, for now) | `npx openmausbot login --relay`, then `npx openmausbot serve --relay` | a QR for the Open_Ru_bot app ([Open_Ru_bot Relay](phone-relay-server.md)) |
 
 `--lan` can be added to any of the others. Plain `http://` is only for a
 private network: the desktop app accepts it on LAN addresses, Tailscale
@@ -102,7 +102,7 @@ npx openmausbot serve --public-url https://maus.example.com  # or --domain, --ta
 In a terminal, `serve` checks the address and prints one pairing block:
 
 ```
-AgentSfera 0.1.147 · server "hetzner-1"
+Open_Ru_bot 0.1.147 · server "hetzner-1"
 data: /home/maus/.openmausbot
 Reach    https://maus.example.com   ✓ answers as this server (11:04)
 
@@ -110,7 +110,7 @@ Pairing code   7KQ2-M9XD-H4TP   works once, until 11:14 · everything
 Link           https://maus.example.com/pair#code=7KQ2-M9XD-H4TP
 
   Desktop app   ＋ → Connect to another computer, paste the link
-  Phone         scan with your camera or the AgentSfera app
+  Phone         scan with your camera or the Open_Ru_bot app
 
   ▄▄▄▄▄▄▄ ▄ ▄▄ ▄▄▄▄▄▄▄   (QR of the link)
 For a phone (chat and approvals only)   npx openmausbot pair --phone
@@ -122,10 +122,10 @@ Each way in has its own Reach line:
 
 - `--lan`: `http://192.168.1.20:8799   this network only, not encrypted`
 - `--tailscale`: `… · your tailnet`
-- `--tunnel`: `… · AgentSfera web address`
+- `--tunnel`: `… · Open_Ru_bot web address`
 
-Paste the link into AgentSfera: **＋ → Connect to another computer**. The sheet names the
-server it found ("✓ hetzner-1 · AgentSfera 0.1.147 · HTTPS"), and **Connect to
+Paste the link into Open_Ru_bot: **＋ → Connect to another computer**. The sheet names the
+server it found ("✓ hetzner-1 · Open_Ru_bot 0.1.147 · HTTPS"), and **Connect to
 hetzner-1** finishes. You can also type the address (`maus.example.com`,
 `192.168.1.20:8799`) and the pairing code in their own fields.
 
@@ -174,11 +174,11 @@ would answer the whole internet over plain http. More options are in
 ### Docker with your own domain
 
 On a fresh Ubuntu 22.04 or 24.04 server (x86-64), one command checks the
-server, installs AgentSfera under `/opt/openmausbot` and ends with HTTPS on your
+server, installs Open_Ru_bot under `/opt/openmausbot` and ends with HTTPS on your
 domain:
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/pavelvladimirovich258614-sys/AgentSfera/main/deploy/install.sh | sudo sh -s -- --domain maus.example.com
+curl -fsSL https://raw.githubusercontent.com/pavelvladimirovich258614-sys/Open_Ru_bot/main/deploy/install.sh | sudo sh -s -- --domain maus.example.com
 cd /opt/openmausbot && sudo docker compose exec omb openmausbot pair   # Link https://<DOMAIN>/pair#code=…
 ```
 
@@ -193,7 +193,7 @@ kept in `/opt/openmausbot/.env`). Save the licence in a file first, so it does
 not end up in your shell history; the installer says whether it was accepted:
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/pavelvladimirovich258614-sys/AgentSfera/main/deploy/install.sh | sudo OMB_LICENSE_KEY="$(cat licence.txt)" sh -s -- --domain maus.example.com
+curl -fsSL https://raw.githubusercontent.com/pavelvladimirovich258614-sys/Open_Ru_bot/main/deploy/install.sh | sudo OMB_LICENSE_KEY="$(cat licence.txt)" sh -s -- --domain maus.example.com
 ```
 
 Or put it in later, with no restart: the server also reads `license.key` in
@@ -213,7 +213,7 @@ licence stays until its 14-day grace ends. To remove a licence, delete
 By hand, on any system with Docker:
 
 ```sh
-git clone https://github.com/pavelvladimirovich258614-sys/AgentSfera && cd AgentSfera/deploy
+git clone https://github.com/pavelvladimirovich258614-sys/Open_Ru_bot && cd Open_Ru_bot/deploy
 cp .env.example .env                          # set DOMAIN (and ENGINES)
 docker compose pull omb && docker compose up -d
 docker compose exec omb openmausbot pair      # Link https://<DOMAIN>/pair#code=…
@@ -257,7 +257,7 @@ without `sudo`, installs the published server image as your user's systemd
 service:
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/pavelvladimirovich258614-sys/AgentSfera/main/deploy/podman/install.sh | sh
+curl -fsSL https://raw.githubusercontent.com/pavelvladimirovich258614-sys/Open_Ru_bot/main/deploy/podman/install.sh | sh
 podman exec -it openmausbot openmausbot pair      # a code, and a sign-in link for this machine's browser
 ```
 
@@ -348,7 +348,7 @@ copy of the data the last update kept is a Podman volume:
 #### Local VM desktops on the Podman service
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/pavelvladimirovich258614-sys/AgentSfera/main/deploy/podman/install.sh | sh -s -- --local-vm
+curl -fsSL https://raw.githubusercontent.com/pavelvladimirovich258614-sys/Open_Ru_bot/main/deploy/podman/install.sh | sh -s -- --local-vm
 ```
 
 It starts your user's Podman socket (`systemctl --user enable --now
@@ -356,7 +356,7 @@ podman.socket`), places the Podman client the server uses
 (`podman-remote` 5.8.3, checksum-pinned, in `~/.local/share/openmausbot/bin`)
 and mounts both into the service. Each bot's desktop is then a container of
 your user's Podman, beside the server's, and its folder stays in the data
-folder. It needs a AgentSfera version that has `--local-vm` (update first), and
+folder. It needs a Open_Ru_bot version that has `--local-vm` (update first), and
 does not work on SELinux hosts yet. Later runs keep it on; `--no-local-vm`
 takes it out and prints how to remove desktops still running. On a machine
 without outbound HTTPS to GitHub, name a copy of that client with
@@ -388,15 +388,15 @@ image and opening a desktop through it have not been run there yet.
 | "This points at this computer (127.0.0.1), not at the server." | A link to `127.0.0.1` or `localhost`, which is the computer you're on. | Use the address other devices reach the server at: run `openmausbot pair` on the server, or choose a way in. |
 | "Can't reach 192.168.1.20:8799. Check the server is running and reachable from this computer." | Nothing answers there. | Start it with a way in (`serve --lan` for this network), and check a firewall allows the port. |
 | "maus.example.com doesn't exist yet." / "…certificate isn't valid yet." | DNS or the certificate isn't ready. | Wait for the DNS record, or give a new server a minute. |
-| "That address answers, but it isn't a AgentSfera server." | Something else answers there, often a proxy pointing at the wrong port. | Point it at `http://127.0.0.1:8799`. |
+| "That address answers, but it isn't a Open_Ru_bot server." | Something else answers there, often a proxy pointing at the wrong port. | Point it at `http://127.0.0.1:8799`. |
 | "That's a sign-in code from an email…" / "That code is for the phone app…" / "That's a script key…" | The wrong kind of code. | On the server, run `openmausbot pair` for a 12-character pairing code. |
 | "Too many wrong codes. Try again at 11:19." | Five wrong codes in five minutes from one address. | Wait until then, or make a new code. |
 | `Reach    ✗ https://… doesn't reach this server (connection refused).` | Your tunnel or proxy doesn't reach port 8799. | Point it at `http://127.0.0.1:8799`, then run `openmausbot account status`. |
-| `Reach    ✗ https://… answers as a different server.` | The address leads to another AgentSfera server. | Point the tunnel at this machine's port. |
+| `Reach    ✗ https://… answers as a different server.` | The address leads to another Open_Ru_bot server. | Point the tunnel at this machine's port. |
 | `Reach    … https://… doesn't answer yet` (`--domain`) | DNS isn't pointing here yet, or ports 80 and 443 are closed. | Fix the A record and open the ports; the certificate follows. |
 | `--lan: this machine has no private network address…` | A VPS with only a public address. | Use `--public-url`, `--domain` or `--tailscale`. |
 | `tailscale: HTTPS certificates are off for this tailnet, so this server listens on http://…` | Tailscale can't serve HTTPS yet, so the server listens on its own tailnet address. It works, and only your tailnet reaches it. | For an `https://` address, turn on HTTPS certificates at https://login.tailscale.com/admin/dns, then run `serve --tailscale` again. |
-| `No AgentSfera server is running here. Start it: … serve` | `pair` found no server on this port. | Start it, or pass the server's `--port` and `--data-dir`. |
+| `No Open_Ru_bot server is running here. Start it: … serve` | `pair` found no server on this port. | Start it, or pass the server's `--port` and `--data-dir`. |
 | `Get a pairing code: openmausbot pair` and no code | The server runs as a service or under `docker compose logs`, where codes stay out of logs. | Run that command in a terminal. |
 | "This shared server takes no pairing commands from this machine." | The server runs with `OMB_LOOPBACK_TRUST=service`. | Let people sign in with their email (`openmausbot access add you@example.com`), or pair from a signed-in admin's Settings. |
 
@@ -462,7 +462,7 @@ too.
   this user, the server listens on this machine's own tailnet addresses at
   `http://<name>:<port>` and answers only tailnet peers that use that exact
   name. Otherwise `serve` checks that
-  no other AgentSfera server already answers on this machine's name. Then it
+  no other Open_Ru_bot server already answers on this machine's name. Then it
   runs `tailscale serve --https=443 http://127.0.0.1:8799` in the foreground,
   so the share ends when `serve` stops. If something already holds 443 in
   `tailscale serve`, it uses 8443 (then 10000), and when the computer has a
@@ -488,7 +488,7 @@ too.
   never as the owner. That listener gzips JSON replies of 1 KB or more when
   the client accepts gzip; the loopback port never compresses.
   `npx openmausbot account logout` releases the address. The account credentials
-  live in `~/.agentsfera/tunnel-account.json` (mode 0600). Started from a
+  live in `~/.openrubot/tunnel-account.json` (mode 0600). Started from a
   fleet or a container, where nobody can type an emailed code? Set
   `OMB_INSTALLATION_CREDENTIAL` to the installation credential the fleet
   issued and skip `login`. The address and connector token are fetched at
@@ -589,7 +589,7 @@ Requirements: Docker with Compose, a DNS name pointing at the machine, and
 ports 80/443 open.
 
 ```sh
-git clone https://github.com/pavelvladimirovich258614-sys/AgentSfera && cd AgentSfera/deploy
+git clone https://github.com/pavelvladimirovich258614-sys/Open_Ru_bot && cd Open_Ru_bot/deploy
 cp .env.example .env            # set DOMAIN
 docker compose pull omb && docker compose up -d
 ```
@@ -611,7 +611,7 @@ docker compose exec omb claude                       # each CLI you listed in EN
 docker compose exec omb openmausbot pair             # prints a code, a link and a QR
 ```
 
-Paste the link (`https://<DOMAIN>/pair#code=…`) into AgentSfera under **＋ →
+Paste the link (`https://<DOMAIN>/pair#code=…`) into Open_Ru_bot under **＋ →
 Connect to another computer**, or open it in a browser, and it is paired; see "Using it from your computer" for what a session is. Webhook
 URLs (`https://<DOMAIN>/hooks/wh_…`) work without a session, and that is the
 base the app prints on new hooks because the stack sets
@@ -677,7 +677,7 @@ hold. The server image (`ghcr.io/milind-soni/openmausbot`) is built for that:
   nothing to set. `/tmp` is slower, and where it is itself in memory (Cloud
   Run) it counts against the container's memory limit; a 512 MB `/dev/shm`,
   where your platform lets you set one, avoids both.
-- **Mount a volume at `/data`.** Engine sign-ins and all of AgentSfera's
+- **Mount a volume at `/data`.** Engine sign-ins and all of Open_Ru_bot's
   state live there.
 - **Give the platform a way in.** The server listens on `127.0.0.1` inside
   the container, which a proxy outside the container cannot reach. Any one
@@ -776,7 +776,7 @@ The worked-out number is the smaller of two: the memory limit less a tenth
 less a tenth (at least 32) and 40 for the server, divided by 60. A 4 GB
 container runs 5 turns at once, an 8 GB one 10; a process limit of 512 allows
 7, 1,024 allows 14, 4,096 allows 60. The desktop app never uses this setting,
-and a AgentSfera Cloud keeps its own rules.
+and a Open_Ru_bot Cloud keeps its own rules.
 
 On Kubernetes a pod's process limit (`podPidsLimit`) is set above the
 container, where the server cannot read it. The server then learns it from
@@ -866,7 +866,7 @@ described above runs here.
 ## How many bots
 
 A workspace holds at most 100 bots (bots in the archive count too), the same
-as every AgentSfera Cloud plan. On your own server, set `OMB_MAX_WORKSPACE_BOTS`
+as every Open_Ru_bot Cloud plan. On your own server, set `OMB_MAX_WORKSPACE_BOTS`
 to a whole number from 100 to 10000 and restart to raise that; with Docker
 Compose, put it in `.env`. A larger number gives 10000. Anything else (a
 number below 100, a decimal, a word) keeps 100, and the server logs one line
@@ -877,7 +877,7 @@ Chief's setup). Lowering it later, or removing the setting, never hides or
 removes a bot: the workspace keeps every bot it has and makes no new one until
 it is below the limit again.
 
-Only a self-hosted server reads this setting. A AgentSfera Cloud (a Cloud home or
+Only a self-hosted server reads this setting. A Open_Ru_bot Cloud (a Cloud home or
 a Cloud team machine) and a hosted workspace (any of `OMB_ADMIN_URL`,
 `OMB_ADMIN_WORKSPACE` or `OMB_ADMIN_MEMBERSHIP` set) keep 100 and log one line
 that they ignored it.
@@ -888,7 +888,7 @@ Requirements: Node 24+, pnpm, and at least one agent CLI installed and
 signed in on the server.
 
 ```sh
-git clone https://github.com/pavelvladimirovich258614-sys/AgentSfera && cd AgentSfera
+git clone https://github.com/pavelvladimirovich258614-sys/Open_Ru_bot && cd Open_Ru_bot
 pnpm install
 
 # choose where data lives and start the server
@@ -956,7 +956,7 @@ Like `opencode` in a terminal, it reads provider keys from its environment
 (`ANTHROPIC_API_KEY`, `OPENAI_API_KEY`, `GEMINI_API_KEY`, `GOOGLE_API_KEY`,
 `KIMI_API_KEY`, `MOONSHOT_API_KEY`, `MINIMAX_API_KEY`) and offers those
 providers' models, billed to that key. It does so only where the server's
-environment is one person's own: never on AgentSfera Cloud, a hosted team
+environment is one person's own: never on Open_Ru_bot Cloud, a hosted team
 workspace, an organisation-managed desktop, or a server whose sign-in list
 lets other people in (users, more than one admin, or a whole domain).
 Providers added with `opencode auth login` work everywhere.
@@ -1051,7 +1051,7 @@ From the **desktop app**, choose **＋ → Connect to another computer** and pas
 link. You can also type the address (`maus.example.com`,
 `192.168.1.20:8799`, a `*.ts.net` name) and the pairing code in its own
 field. The sheet looks the address up and names what it found, for example
-"✓ hetzner-1 · AgentSfera 0.1.147 · HTTPS". A bare address tries https first,
+"✓ hetzner-1 · Open_Ru_bot 0.1.147 · HTTPS". A bare address tries https first,
 then plain http when the address is private. Plain http works only on a
 private network (LAN addresses, Tailscale's 100.64/10 and `*.ts.net`,
 `*.local`); a public http address is refused with what to do instead.
@@ -1077,7 +1077,7 @@ asks once more in a native window, since that page comes from the server). On
 a Mac, macOS asks for Accessibility and Screen Recording the first time; on
 Windows there is nothing more. Folders and the terminal are added with
 **Choose what it can use**; the switch turns it off at once, and the menu bar's
-or tray's AgentSfera item pauses it with your Clouds. See
+or tray's Open_Ru_bot item pauses it with your Clouds. See
 `apps/docs/content/docs/computers/lend-to-your-server.mdx`. The server needs nothing turned on:
 it takes a computer from its owner's pairings only, and a phone code or another
 person's pairing is never asked. Set `features.sharedComputers` to `false` in the
@@ -1142,7 +1142,7 @@ To move by hand instead, export a backup from this computer in **Settings →
 Import & export → Export backup**, then import it on the server in **Settings → Import & export
 → Import backup**. API keys, engine sign-ins and paired devices stay where they
 are on both sides; routines arrive paused. An older desktop app's **Copy this
-computer here** is answered with "Update AgentSfera to bring your bots here by
+computer here** is answered with "Update Open_Ru_bot to bring your bots here by
 itself."
 
 Only conversations you start yourself on that server can use what you share;
@@ -1225,7 +1225,7 @@ server at all.
 For development, `pnpm dev:server` sets `OMB_DEV_TRUST_LOCAL_BROWSER=1`, so a
 browser on Vite's dev page (`pnpm dev`) is the owner as before. The server
 honours it only when it runs from source with owner trust, logs a warning, and
-ignores it in a build, the desktop app, a hosted workspace and AgentSfera Cloud.
+ignores it in a build, the desktop app, a hosted workspace and Open_Ru_bot Cloud.
 Run `OMB_DEV_TRUST_LOCAL_BROWSER=0 pnpm dev:server` to try the sign-in.
 
 ### Loopback trust: owner or service
@@ -1260,7 +1260,7 @@ Set `OMB_LOOPBACK_TRUST=service` on a self-hosted server people share (with
 an email sign-in list, say), or `OMB_LOOPBACK_TRUST=owner` to opt a hosted
 workspace back into the old behaviour (the log then warns). Any other value
 means `service`. The desktop app ignores the setting: its local changes
-already need the app's own per-launch capability. AgentSfera Cloud ignores
+already need the app's own per-launch capability. Open_Ru_bot Cloud ignores
 it too and is always `service` (docs/cloud-pro.md).
 
 With `service` on a self-hosted server:
@@ -1326,7 +1326,7 @@ is bootstrapped; while it does, Settings refuses to change that list and says
 which variable to change instead. One that is empty, as `.env.example` and the
 Compose files leave them, leaves the list to Settings.
 
-The code itself comes from `accounts.openmausbot.com`, the AgentSfera
+The code itself comes from `accounts.openmausbot.com`, the Open_Ru_bot
 account service, so your server needs no email credentials. Your server asks
 it to send the code, checks the answer, and then issues its own session
 cookie: the browser only ever talks to your server, and who is welcome is
@@ -1335,12 +1335,12 @@ their own: ten in a minute from one address pause sign-in there for a minute. Se
 `openmausbot devices` and can be revoked the same way.
 
 To send the codes through your own mail server instead, so nobody signs in
-through the account service and no AgentSfera account is made, give the server
+through the account service and no Open_Ru_bot account is made, give the server
 an SMTP address:
 
 ```sh
 OMB_SIGNIN_SMTP_URL="smtps://signin%40yourcompany.com:PASSWORD@smtp.yourcompany.com:465"
-OMB_SIGNIN_SMTP_FROM="AgentSfera <signin@yourcompany.com>"   # else the user name, if it is an address
+OMB_SIGNIN_SMTP_FROM="Open_Ru_bot <signin@yourcompany.com>"   # else the user name, if it is an address
 ```
 
 `smtps://` uses TLS from the start (port 465); `smtp://` upgrades with
@@ -1370,7 +1370,7 @@ hosted workspace refuses them.
 
 ### Who may answer a card
 
-Approval cards are the provider's own (see the approval modes); AgentSfera
+Approval cards are the provider's own (see the approval modes); Open_Ru_bot
 adds none. On a workspace several people share — portal membership, or an
 email sign-in list that names users — it narrows only whose answer counts,
 and only when the card can be traced to a person:
@@ -1472,7 +1472,7 @@ When someone opens the app, the server downloads the project's public announceme
 its cards in the corner: product news, a tip, or a sponsor's offer, each once per person
 ([docs/announcements.md](announcements.md)). Set `OMB_DISABLE_ANNOUNCEMENTS=1` in the server's environment to never
 download it and never show those cards. The same ask reads `announcements/prompts.json`, the project's switch for
-AgentSfera Cloud's upgrade prompts; those are only ever shown on AgentSfera Cloud and in the desktop app, never on a server of
+Open_Ru_bot Cloud's upgrade prompts; those are only ever shown on Open_Ru_bot Cloud and in the desktop app, never on a server of
 your own, and `OMB_UPGRADE_PROMPTS=off` turns them off outright.
 
 ## Attachment storage
@@ -1516,7 +1516,7 @@ is the reference implementation.
 
 In a paired admin browser, as in the desktop app, **Take control** turns the
 Computer panel's picture into the live desktop for Local VMs and your own VPS,
-through the same address as AgentSfera; **Full screen** fills the window with
+through the same address as Open_Ru_bot; **Full screen** fills the window with
 the same session. Shared, per-bot and pool Local VMs connect through their
 managed container's loopback port. VPS desktops connect
 through an SSH tunnel opened by the server. Neither needs an additional public
@@ -1865,7 +1865,7 @@ turns that was. Estimates use each vendor's standard short-context rate, so
 long prompts, cache writes and priority tiers cost more than estimated.
 DeepSeek estimates use the standard peak rate, and DeepSeek charges half that
 rate off-peak. The DeepSeek Harness (`dsh`) ACP prompt result carries no usage.
-AgentSfera reads the tokens for each model call, including subagent calls, from
+Open_Ru_bot reads the tokens for each model call, including subagent calls, from
 dsh's session logs. To estimate the turn's cost, it looks up the model name
 after the provider, with any trailing tag removed. Only the names DeepSeek's
 own price page lists are priced; the same model through another provider
@@ -1901,8 +1901,8 @@ umask 077
 BOT_ID=your-bot-id
 THREAD_ID=your-existing-thread-id
 TOKEN=$(openssl rand -hex 32)
-printf '{ "%s": {"token":"%s","threadId":"%s"} }\n' "$BOT_ID" "$TOKEN" "$THREAD_ID" > ~/.agentsfera/external-runtimes.json
-chmod 600 ~/.agentsfera/external-runtimes.json
+printf '{ "%s": {"token":"%s","threadId":"%s"} }\n' "$BOT_ID" "$TOKEN" "$THREAD_ID" > ~/.openrubot/external-runtimes.json
+chmod 600 ~/.openrubot/external-runtimes.json
 ```
 
 Keep the file private (`600` on Unix; restrict its Windows file permissions).
@@ -2088,9 +2088,9 @@ routine's run row, or in the Chief's "Problems to look at" chat.
 | `OMB_ROUTINE_FAILURE_SPACING_MS` | `3600000` (1 hour) | How long after the failure that starts the spacing the next run waits. From `60000`. |
 | `OMB_ROUTINE_FAILURE_SPACING_MAX_MS` | `14400000` (4 hours) | How long after each later failure the next run waits. Never below `OMB_ROUTINE_FAILURE_SPACING_MS`. |
 | `OMB_CHIEF_INCIDENT_TURNS_PER_HOUR` | `6` | The turns a Chief of Staff is started for problems in an hour, across all the chats it hears about. Past that, the Chief is not started: you are notified of each such problem, and one line in its "Problems to look at" chat counts them, names the first five chats they came from and links the newest. From `1`. |
-| `OMB_STARTUP_ROUTINE_GAP_MS` | `1800000` (30 minutes) | On a server not started by the desktop app, how soon after the start that last ran them routines set to "Also run when AgentSfera starts" may run again. A start within that time leaves one row per routine: "Not run at 4 starts because AgentSfera started again soon after the start that last ran it". `0` runs them at every start. |
+| `OMB_STARTUP_ROUTINE_GAP_MS` | `1800000` (30 minutes) | On a server not started by the desktop app, how soon after the start that last ran them routines set to "Also run when Open_Ru_bot starts" may run again. A start within that time leaves one row per routine: "Not run at 4 starts because Open_Ru_bot started again soon after the start that last ran it". `0` runs them at every start. |
 | `OMB_ROUTINE_RESTART_STAGGER_MS` | `30000` (30 seconds) | The time between the runs a restart cut off as each starts again, so they do not all start at once. From `0`. |
-| `OMB_BURST_PART_MAX_RESTARTS` | `2` | The times a burst's part, or its merge, starts again after a restart cut it off. Past that the part fails with "Not started again: AgentSfera restarted while this part ran 3 times.", and the parts are posted as they came instead of merged. From `0`. |
+| `OMB_BURST_PART_MAX_RESTARTS` | `2` | The times a burst's part, or its merge, starts again after a restart cut it off. Past that the part fails with "Not started again: Open_Ru_bot restarted while this part ran 3 times.", and the parts are posted as they came instead of merged. From `0`. |
 | `OMB_ROUTINE_RUN_LIMIT_HOURS` | `3` | The hours of work a routine run may do when its routine sets no limit of its own. From `1` to `24`. |
 | `OMB_ROUTINE_GOAL_RUN_LIMIT_HOURS` | `12` | The same for a room goal's run, which stays running across every member's turn. From `1` to `24`. |
 
@@ -2178,7 +2178,7 @@ directory and lasts across restarts until it is resumed.
 
 Self-hosted servers follow the **stable** channel: a released version that our
 own Clouds have run for 48 hours, named by the image tag `stable` and by
-[`stable.json`](https://raw.githubusercontent.com/pavelvladimirovich258614-sys/AgentSfera/channels/stable.json).
+[`stable.json`](https://raw.githubusercontent.com/pavelvladimirovich258614-sys/Open_Ru_bot/channels/stable.json).
 `latest` follows `main` and is not for a server you rely on. The update check
 (`GET /api/updates/check`, **Check for updates** in the app) compares the
 server with the stable version; `OMB_UPDATE_CHANNEL=newest` makes it follow

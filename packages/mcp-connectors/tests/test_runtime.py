@@ -6,7 +6,7 @@ import httpx
 import pytest
 from fastmcp.exceptions import ToolError
 
-from agentsfera_mcp.runtime import (
+from openrubot_mcp.runtime import (
     USER_AGENT,
     ConfigError,
     ConnectorError,
@@ -75,7 +75,7 @@ def test_optional_env_falls_back_on_missing_and_blank(monkeypatch):
 def test_create_http_client_defaults():
     client = create_http_client()
     try:
-        assert client.headers["user-agent"] == USER_AGENT == "AgentSfera-MCP/1.0"
+        assert client.headers["user-agent"] == USER_AGENT == "Open_Ru_bot-MCP/1.0"
         assert client.headers["accept"] == "application/json"
         assert client.timeout.connect == 5.0
         assert client.timeout.read == 30.0
@@ -99,8 +99,8 @@ def test_create_http_client_accepts_custom_timeout_and_transport():
 
 
 def test_create_server_sets_name_and_instructions():
-    server = create_server("agentsfera-demo", "Demo instructions")
-    assert server.name == "agentsfera-demo"
+    server = create_server("openrubot-demo", "Demo instructions")
+    assert server.name == "openrubot-demo"
     assert server.instructions == "Demo instructions"
 
 

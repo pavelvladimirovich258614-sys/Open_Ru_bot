@@ -115,7 +115,7 @@ describe("control-omb command mapping", () => {
     });
   });
 
-  it("rejects an available engine when the endpoint is not AgentSfera", async () => {
+  it("rejects an available engine when the endpoint is not Open_Ru_bot", async () => {
     const callTool = vi.fn(async (name: string) => name === "get_system_health"
       ? { status: "connected", app: "another-app" }
       : { instances: [{ instanceId: "ready", snapshot: { state: "available" } }] });
@@ -132,7 +132,7 @@ describe("control-omb command mapping", () => {
       callTool: vi.fn() as any,
       env: {},
     })).rejects.toMatchObject({
-      message: "mutating commands require an explicit AgentSfera instance",
+      message: "mutating commands require an explicit Open_Ru_bot instance",
     });
   });
 
@@ -184,7 +184,7 @@ describe("control-omb command mapping", () => {
       callTool: vi.fn() as any,
       env: {},
     })).rejects.toMatchObject({
-      message: "mutating commands require an explicit AgentSfera instance",
+      message: "mutating commands require an explicit Open_Ru_bot instance",
     });
   });
 
@@ -230,7 +230,7 @@ describe("control-omb command mapping", () => {
     });
     await expect(runControlOmb(["set-model", "--bot", "bot-1", "--instance", "claude", "--model", "model-b"], {
       callTool: callTool as any, env: {},
-    })).rejects.toThrow("explicit AgentSfera instance");
+    })).rejects.toThrow("explicit Open_Ru_bot instance");
   });
 });
 

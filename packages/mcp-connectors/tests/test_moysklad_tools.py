@@ -6,8 +6,8 @@ import pytest
 
 from fake_moysklad import API_PREFIX, EMPLOYEE_ID, TEST_TOKEN, FakeMoySkladServer
 from helpers import call_tool, list_tools
-from agentsfera_mcp.moysklad.client import MoySkladClient
-from agentsfera_mcp.moysklad.server import build_server
+from openrubot_mcp.moysklad.client import MoySkladClient
+from openrubot_mcp.moysklad.server import build_server
 
 ALL_TOOLS = {
     "moysklad_get_stock",

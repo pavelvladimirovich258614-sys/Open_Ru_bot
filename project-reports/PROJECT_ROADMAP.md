@@ -60,11 +60,11 @@ PASS без `enterprise/`: `typecheck`, `vitest server/enterprise.test.ts server
 
 ## Этап 4. Самостоятельный бренд — ВЫПОЛНЕН 4.2 (2026-12-19), ОЖИДАЕТ ПРИЁМКИ ВЛАДЕЛЬЦА
 
-- Решения D1–D6 согласованы и реализованы: рабочее название «АгентСфера» / AgentSfera / `agentsfera`; вариант C (гибрид) с сохранением `OMB_*`, API, MCP, ACP, форматов БД и CLI-совместимости; телеметрия/объявления/промо/закрытый Cloud по умолчанию OFF; Skill Burger → «Конструктор навыков» / Skill Builder; собственный канал GitHub Releases и автообновления OFF до первого проверенного релиза.
+- Решения D1–D6 согласованы и реализованы: рабочее название «Open_Ru_bot» / Open_Ru_bot / `openrubot`; вариант C (гибрид) с сохранением `OMB_*`, API, MCP, ACP, форматов БД и CLI-совместимости; телеметрия/объявления/промо/закрытый Cloud по умолчанию OFF; Skill Burger → «Конструктор навыков» / Skill Builder; собственный канал GitHub Releases и автообновления OFF до первого проверенного релиза.
 - Централизованный бренд: `shared/brand.json` + `shared/brand.ts` + `electron/brand.mjs`. Новый знак «сфера с орбитой»: `build/icon.{svg,png,ico,icns}`, `icon.iconset/*`, `public/app-icon*`, `apple-touch-icon.png`, DMG-фон. Унаследованный растровый маскот удалён, дефолтное тело аватара — `circle`.
-- Миграция данных: сервер `~/.agentsfera` (безопасное копирование из `~/.openmausbot`/`~/.opengrokbot`, маркер, бэкап, откат), Electron userData `OpenMausBot` → `AgentSfera`, companion `~/.agentsfera-companion` с fallback на старый каталог.
+- Миграция данных: сервер `~/.openrubot` (безопасное копирование из `~/.openmausbot`/`~/.opengrokbot`, маркер, бэкап, откат), Electron userData `OpenMausBot` → `Open_Ru_bot`, companion `~/.openrubot-companion` с fallback на старый каталог.
 - Отчёты: `STAGE_04_REBRANDING.md`, `BRAND_GUIDELINES.md`, `EXTERNAL_SERVICES_AUDIT.md`, `BRAND_TEST_RESULTS.md`; `README.md` переписан, `NOTICE` дополнен (Apache 2.0 §4b), бренд заменён в `docs/` и `apps/docs/` (сайт требует смысловой вычитки).
-- Архитектурные требования владельца закреплены в разделе «Архитектурные требования АгентСферы» ниже (и в `ARCHITECTURE_MAP.md`), без реализации.
+- Архитектурные требования владельца закреплены в разделе «Архитектурные требования Open_Ru_bot» ниже (и в `ARCHITECTURE_MAP.md`), без реализации.
 - Проверки: `i18n:check`, целевые vitest-наборы, Electron node-тесты, `lint`, `typecheck`, `build`, `build:server`, `check:electron`, smoke и фикстуры данных — PASS; GUI/установщик — BLOCKED/NOT RUN (этап №10); этапы №5+ не начинались.
 
 ## Этап 4 (исходный план)
@@ -202,7 +202,7 @@ PASS без `enterprise/`: `typecheck`, `vitest server/enterprise.test.ts server
 
 Ближайший шаг после утверждения этапа №1: этап 2 (русификация) и параллельно этап 3 (OSS-редакция) — оба не требуют внешних доступов и платных API.
 
-## Архитектурные требования АгентСферы (зафиксировано на этапе 4.2, реализация — этапы 5–12)
+## Архитектурные требования Open_Ru_bot (зафиксировано на этапе 4.2, реализация — этапы 5–12)
 
 > Требования зафиксированы в документации по решению владельца. На этапе 4.2 они **не реализуются**; этапы 5+ не начинались.
 
@@ -210,7 +210,7 @@ PASS без `enterprise/`: `typecheck`, `vitest server/enterprise.test.ts server
 
 1. **Desktop (Windows)** — настольное приложение Electron с локальным сервером и локальным хранением данных; установщик без обязательных внешних сервисов.
 2. **Self-hosted VPS/VDS (Linux)** — сервер 24/7 без Electron и графического интерфейса: Ubuntu 22.04/24.04; запуск в Docker/Compose и без Docker через systemd; обратный прокси Nginx и HTTPS; собственный домен; аутентификация пользователей; резервное копирование и восстановление; безопасное обновление; работа агентов 24/7. Российские хостинги: HOSTKEY, Timeweb Cloud, Selectel, REG.RU и др.
-3. **Hybrid** — настольный клиент (Windows) подключается к удалённому серверу АгентСфера (VPS/VDS) с собственным хранением данных на сервере.
+3. **Hybrid** — настольный клиент (Windows) подключается к удалённому серверу Open_Ru_bot (VPS/VDS) с собственным хранением данных на сервере.
 
 ### 2. Российские ИИ-провайдеры
 

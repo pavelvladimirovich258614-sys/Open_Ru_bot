@@ -1,7 +1,7 @@
 import { describe, expect, it, vi } from "vitest";
 
 vi.mock("electron", () => ({
-  app: { name: "AgentSfera" },
+  app: { name: "Open_Ru_bot" },
   Menu: { buildFromTemplate: (template) => template },
 }));
 
@@ -119,7 +119,7 @@ describe("buildApplicationMenu", () => {
     const onToggle = vi.fn();
     const template = build(platform, { openAtLogin: { checked: false, onToggle } });
     const item = template[0].submenu.find((entry) => entry.id === "open-at-login");
-    expect(template[0].label).toBe(platform === "darwin" ? "AgentSfera" : "File");
+    expect(template[0].label).toBe(platform === "darwin" ? "Open_Ru_bot" : "File");
     expect(item).toMatchObject({ label: "Open at Login", type: "checkbox", checked: false });
     item.click();
     expect(onToggle).toHaveBeenCalledWith(true);
@@ -161,8 +161,8 @@ describe("buildApplicationMenu", () => {
       const template = build(platform, { settingsFile: { enabled: true, onOpen, onReload }, openAtLogin: loginItem ? { checked: false, onToggle: vi.fn() } : null });
       const found = settingsFileItems(template);
       expect(found.map(({ menu, entry }) => [menu, entry.label, entry.enabled, entry.visible])).toEqual([
-        [platform === "darwin" ? "AgentSfera" : "File", "Open Settings File", true, undefined],
-        [platform === "darwin" ? "AgentSfera" : "File", "Reload Settings", true, undefined],
+        [platform === "darwin" ? "Open_Ru_bot" : "File", "Open Settings File", true, undefined],
+        [platform === "darwin" ? "Open_Ru_bot" : "File", "Reload Settings", true, undefined],
       ]);
       const submenu = template[0].submenu;
       if (platform === "darwin") {
@@ -190,7 +190,7 @@ describe("buildApplicationMenu", () => {
     const template = build(platform);
     expect(template[0].role).toBe("fileMenu");
     for (const item of template) {
-      expect(item.label).not.toBe("AgentSfera");
+      expect(item.label).not.toBe("Open_Ru_bot");
     }
   });
 
@@ -241,9 +241,9 @@ describe("buildApplicationMenu", () => {
     expect(server.submenu[0].label).toBe(pt["place.local"]);
     expect(server.submenu.find((entry) => entry.id === "add-cloud").label).toBe("Adicionar um Cloud…");
     expect(template[0].submenu.find((entry) => entry.accelerator === "CmdOrCtrl+,").label).toBe("Configurações…");
-    expect(template[0].submenu.at(-1)).toEqual({ role: "quit", label: "Sair do app AgentSfera" });
-    expect(template.map((entry) => entry.label)).toEqual(["AgentSfera", "Arquivo", "Editar", "Servidor", "Visualizar", "Janela"]);
-    for (const platform of ["win32", "linux"]) expect(build(platform, { t })[0].submenu[0].label).toBe("Sair do AgentSfera");
+    expect(template[0].submenu.at(-1)).toEqual({ role: "quit", label: "Sair do app Open_Ru_bot" });
+    expect(template.map((entry) => entry.label)).toEqual(["Open_Ru_bot", "Arquivo", "Editar", "Servidor", "Visualizar", "Janela"]);
+    for (const platform of ["win32", "linux"]) expect(build(platform, { t })[0].submenu[0].label).toBe("Sair do Open_Ru_bot");
   });
 
   // Electron 43.7.9 lib/browser/api/menu-item-roles.ts: each role menu's default items, in order.
@@ -319,8 +319,8 @@ describe("buildApplicationMenu", () => {
       delete: "Delete", selectAll: "Select All", showSubstitutions: "Show Substitutions", toggleSmartQuotes: "Smart Quotes", toggleSmartDashes: "Smart Dashes",
       toggleTextReplacement: "Text Replacement", startSpeaking: "Start Speaking", stopSpeaking: "Stop Speaking", reload: "Reload", forceReload: "Force Reload",
       toggleDevTools: "Toggle Developer Tools", resetZoom: "Actual Size", zoomIn: "Zoom In", zoomOut: "Zoom Out", togglefullscreen: "Toggle Full Screen",
-      minimize: "Minimize", zoom: "Zoom", front: "Bring All to Front", about: "About AgentSfera", hide: "Hide AgentSfera", hideOthers: "Hide Others",
-      unhide: "Show All", quit: "Quit AgentSfera" };
+      minimize: "Minimize", zoom: "Zoom", front: "Bring All to Front", about: "About Open_Ru_bot", hide: "Hide Open_Ru_bot", hideOthers: "Hide Others",
+      unhide: "Show All", quit: "Quit Open_Ru_bot" };
     for (const item of labelled(build("darwin")).filter((entry) => (entry.role ? !entry.role.endsWith("Menu") : Object.hasOwn(english, entry.id ?? "")))) expect(item.label, item.role ?? item.id).toBe(english[item.role ?? item.id]);
     expect(build("win32")[0].submenu[0].label).toBe("Exit");
     expect(build("linux")[0].submenu[0].label).toBe("Quit");

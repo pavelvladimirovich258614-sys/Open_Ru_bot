@@ -1,6 +1,6 @@
 # MCP-коннекторы
 
-Пакет [`packages/mcp-connectors/`](https://github.com/pavelvladimirovich258614-sys/AgentSfera/tree/main/packages/mcp-connectors) содержит независимые MCP-серверы на Python 3.12 и FastMCP.
+Пакет [`packages/mcp-connectors/`](https://github.com/pavelvladimirovich258614-sys/Open_Ru_bot/tree/main/packages/mcp-connectors) содержит независимые MCP-серверы на Python 3.12 и FastMCP.
 
 ## Telegram
 
@@ -16,9 +16,9 @@
 ```json
 {
   "mcpServers": {
-    "agentsfera-telegram": {
+    "openrubot-telegram": {
       "command": "python",
-      "args": ["-m", "agentsfera_mcp.telegram"],
+      "args": ["-m", "openrubot_mcp.telegram"],
       "env": {
         "PYTHONPATH": "<путь к репозиторию>/packages/mcp-connectors/src",
         "TELEGRAM_BOT_TOKEN": "<токен из @BotFather>"
@@ -53,11 +53,11 @@
 - **ЮKassa:** `yookassa_get_payment`, `yookassa_list_payments`, `yookassa_get_refund`, `yookassa_list_refunds` (только чтение, платежи не создаются). Переменные: `YOOKASSA_SHOP_ID`, `YOOKASSA_SECRET_KEY`.
 - **YCLIENTS:** `yclients_list_companies`, `yclients_get_company`, `yclients_list_staff`, `yclients_list_services`, `yclients_list_records` (только чтение). Переменная `YCLIENTS_PARTNER_TOKEN` (JWT), `YCLIENTS_USER_TOKEN` необязателен для legacy-авторизации.
 
-В интерфейсе АгентСфера эти и остальные коннекторы доступны как карточки **Плагины → MCP → Российские сервисы (MCP)**: введите токен, приложение добавит MCP-сервер, проверит инструменты и включит его.
+В интерфейсе Open_Ru_bot эти и остальные коннекторы доступны как карточки **Плагины → MCP → Российские сервисы (MCP)**: введите токен, приложение добавит MCP-сервер, проверит инструменты и включит его.
 
 ## Новый коннектор
 
-Скопируйте `packages/mcp-connectors/src/agentsfera_mcp/template/`, переименуйте клиент и инструменты с префиксом `<service>_`, добавьте тесты с локальным fake-сервером на 127.0.0.1. Подробности — в `packages/mcp-connectors/README.md`.
+Скопируйте `packages/mcp-connectors/src/openrubot_mcp/template/`, переименуйте клиент и инструменты с префиксом `<service>_`, добавьте тесты с локальным fake-сервером на 127.0.0.1. Подробности — в `packages/mcp-connectors/README.md`.
 
 ## Безопасность
 

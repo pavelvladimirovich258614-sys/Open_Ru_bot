@@ -16,9 +16,11 @@ import { join } from "node:path";
 
 /** A computer upgraded from the old brand keeps its paired devices in the legacy folder until the branded one exists. */
 function brandedOrLegacyDir(): string {
-  const branded = join(homedir(), ".agentsfera-companion");
-  const legacy = join(homedir(), ".openmausbot-companion");
-  return !existsSync(branded) && existsSync(legacy) ? legacy : branded;
+  const home = homedir();
+  const branded = join(home, ".openrubot-companion");
+  if (existsSync(branded)) return branded;
+  const legacy = [".agentsfera-companion", ".openmausbot-companion"].map((name) => join(home, name)).find((dir) => existsSync(dir));
+  return legacy ?? branded;
 }
 
 /** OMB_COMPANION_DIR isolates a test rig from a real paired fleet. */

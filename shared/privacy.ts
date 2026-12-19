@@ -25,7 +25,7 @@ export interface PrivacyStatus {
   dailyCheckinForcedBy?: DailyCheckinForcedBy;
 }
 
-/** config.json `privacy`: in the AgentSfera edition absent means off (opt-in), and Off the grid absent means off. */
+/** config.json `privacy`: in the Open_Ru_bot edition absent means off (opt-in), and Off the grid absent means off. */
 export interface PrivacyConfig {
   offTheGrid?: boolean;
   usageData?: boolean;

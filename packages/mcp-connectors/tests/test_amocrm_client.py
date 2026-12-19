@@ -6,7 +6,7 @@ import socket
 import pytest
 
 from fake_amocrm import API_PREFIX, TEST_TOKEN, FakeAmoCRMServer
-from agentsfera_mcp.amocrm.client import (
+from openrubot_mcp.amocrm.client import (
     API_PREFIX as CLIENT_API_PREFIX,
     BASE_URL_ENV,
     BASE_URL_EXAMPLE,
@@ -15,7 +15,7 @@ from agentsfera_mcp.amocrm.client import (
     TOKEN_ENV,
     AmoCRMClient,
 )
-from agentsfera_mcp.runtime import USER_AGENT, ConfigError, ConnectorError
+from openrubot_mcp.runtime import USER_AGENT, ConfigError, ConnectorError
 
 
 @pytest.fixture

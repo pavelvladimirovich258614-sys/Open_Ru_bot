@@ -143,6 +143,11 @@ let desktopViewerOwner = null;
 let desktopViewerContextId = null;
 let desktopWorkspaceManager = null;
 let desktopWorkspaceOwner = null;
+const deepLinkScheme = new RegExp(`^(${[BRAND.protocol, ...BRAND.legacyProtocols].join("|")}):\\/\\/`, "i");
+function canonicalDeepLink(value) {
+  return typeof value === "string" ? value.replace(deepLinkScheme, "openmausbot://") : value;
+}
+for (let i = 1; i < process.argv.length; i++) process.argv[i] = canonicalDeepLink(process.argv[i]);
 let pendingOrganizationEntry = takeOrganizationDeepLink(process.argv);
 function appWindows() {
   return BrowserWindow.getAllWindows().filter((win) => !isTalkPanel(win) && !isLocalAppWindow(win));

@@ -79,7 +79,7 @@ describe("SignInRequestCard while it waits", () => {
     expect(html).toContain("— Pepper");
     expect(html).toContain("Pepper’s built-in browser");
     for (const label of ["Open", "Done", "Cancel"]) expect(html).toContain(label);
-    expect(html).toContain("AgentSfera never sees it.");
+    expect(html).toContain("Open_Ru_bot never sees it.");
     expect(html).not.toContain("<input");
   });
 
@@ -109,7 +109,7 @@ describe("SignInRequestCard while it waits", () => {
 
   it("says the host computer, not this one, where this computer is somewhere else", () => {
     here.value = false;
-    expect(view({ place: "local" })).toContain("the computer AgentSfera runs on");
+    expect(view({ place: "local" })).toContain("the computer Open_Ru_bot runs on");
   });
 
   it("Open goes to the place the bot works", () => {

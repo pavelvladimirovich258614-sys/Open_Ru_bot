@@ -304,9 +304,9 @@ describe("BotListItem", () => {
 
   it("previews the last reply as plain text, without its markdown", () => {
     const markup = renderRow(bot({
-      messages: [{ id: "b1", role: "bot", kind: "text", text: "I read **[Prudctual/AgentSfera](https://github.com/Prudctual/AgentSfera)**. Run `pnpm install` first.", at: 1 }] as Bot["messages"],
+      messages: [{ id: "b1", role: "bot", kind: "text", text: "I read **[Prudctual/Open_Ru_bot](https://github.com/Prudctual/Open_Ru_bot)**. Run `pnpm install` first.", at: 1 }] as Bot["messages"],
     }));
-    expect(markup).toContain(">I read Prudctual/AgentSfera. Run pnpm install first.<");
+    expect(markup).toContain(">I read Prudctual/Open_Ru_bot. Run pnpm install first.<");
     expect(markup).not.toContain("**");
     expect(markup).not.toContain("](https://");
   });

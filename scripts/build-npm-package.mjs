@@ -64,8 +64,8 @@ writeFileSync(
       },
       files: ["cli.js", "dist-server", "dist", "skills", "enterprise", "LICENSE", "README.md"],
       engines: { node: ">=24" },
-      repository: { type: "git", url: "https://github.com/pavelvladimirovich258614-sys/AgentSfera.git" },
-      homepage: "https://github.com/pavelvladimirovich258614-sys/AgentSfera#readme",
+      repository: { type: "git", url: "https://github.com/pavelvladimirovich258614-sys/Open_Ru_bot.git" },
+      homepage: "https://github.com/pavelvladimirovich258614-sys/Open_Ru_bot#readme",
       keywords: ["openmausbot", "agents", "self-hosted", "server"],
     },
     null,
@@ -162,9 +162,9 @@ openmausbot run "Room Lead" "Rehearse the launch of https://example.com" --expor
 openmausbot help run       # every verb: doctor, run, wait, send, export, events, team, engine, connect, mcp
 \`\`\`
 
-[Setup guide](https://github.com/pavelvladimirovich258614-sys/AgentSfera/blob/main/docs/cli-onboarding.md)
-· [Scripts and CI](https://github.com/pavelvladimirovich258614-sys/AgentSfera/blob/main/docs/headless-cli.md)
-· [Hosting guide](https://github.com/pavelvladimirovich258614-sys/AgentSfera/blob/main/docs/self-hosting.md)
+[Setup guide](https://github.com/pavelvladimirovich258614-sys/Open_Ru_bot/blob/main/docs/cli-onboarding.md)
+· [Scripts and CI](https://github.com/pavelvladimirovich258614-sys/Open_Ru_bot/blob/main/docs/headless-cli.md)
+· [Hosting guide](https://github.com/pavelvladimirovich258614-sys/Open_Ru_bot/blob/main/docs/self-hosting.md)
 `,
 );
 console.log(`npm package assembled at ${out} (openmausbot@${app.version})`);

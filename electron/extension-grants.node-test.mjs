@@ -46,7 +46,7 @@ test("pairs servers now, leaves Clouds for when they open, and sends other works
   assert.deepEqual(issue.paired.map((call) => [call.origin, call.installation, call.renewal]), [["https://studio.example.test", MBX, false], ["http://127.0.0.1:47001", MBX, false]]);
 });
 
-test("asks no Cloud or team for a grant unless it binds AgentSfera's codes to its copy (extension.bind)", async () => {
+test("asks no Cloud or team for a grant unless it binds Open_Ru_bot's codes to its copy (extension.bind)", async () => {
   const issue = issuer({ identity: async (place) => ({ environmentId: ids[place.origin], binds: place.origin.includes("acme") }) });
   const { grants, failed } = await gatherGrants(places(), { installation: MBX, issue });
   assert.deepEqual(grants.map((grant) => grant.placeKey), ["acct_1:env-acme", "none:env-studio", "none:env-vps"]);
@@ -201,7 +201,7 @@ test("asks a server for a bound code at a chat device's access with the window's
   assert.equal(seen[0].url, "https://a.test/api/auth/pairing");
   assert.equal(seen[0].init.credentials, "include");
   assert.equal(seen[0].init.headers.origin, "https://a.test");
-  assert.deepEqual(JSON.parse(seen[0].init.body), { label: "AgentSfera (Chrome)", scopes: ["client"], ttlMs: 180_000, installation: MBX, renewal: true });
+  assert.deepEqual(JSON.parse(seen[0].init.body), { label: "Open_Ru_bot (Chrome)", scopes: ["client"], ttlMs: 180_000, installation: MBX, renewal: true });
   await assert.rejects(issue.pair({ kind: "server", origin: "https://refuses.test" }, { installation: MBX }), (error) => error.reason === "not-allowed" && error.removed === true);
   await assert.rejects(issue.pair({ kind: "cloud", origin: "https://c.test" }, { installation: MBX }), (error) => error.reason === "not-allowed");
 });

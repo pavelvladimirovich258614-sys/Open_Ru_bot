@@ -97,11 +97,13 @@ test("paired devices are read from the companion's own store", () => {
 test("the companion store follows the branded folder and keeps the legacy one until it exists", () => {
   const home = mkdtempSync(path.join(tmpdir(), "omb-companion-home-"));
   try {
-    assert.equal(companionDevicesFile({}, home), path.join(home, ".agentsfera-companion", "devices.json"));
+    assert.equal(companionDevicesFile({}, home), path.join(home, ".openrubot-companion", "devices.json"));
     mkdirSync(path.join(home, ".openmausbot-companion"));
     assert.equal(companionDevicesFile({}, home), path.join(home, ".openmausbot-companion", "devices.json"));
     mkdirSync(path.join(home, ".agentsfera-companion"));
     assert.equal(companionDevicesFile({}, home), path.join(home, ".agentsfera-companion", "devices.json"));
+    mkdirSync(path.join(home, ".openrubot-companion"));
+    assert.equal(companionDevicesFile({}, home), path.join(home, ".openrubot-companion", "devices.json"));
     assert.equal(companionDevicesFile({ OMB_COMPANION_DIR: path.join(home, "other") }, home), path.join(home, "other", "devices.json"));
   } finally {
     rmSync(home, { recursive: true, force: true });

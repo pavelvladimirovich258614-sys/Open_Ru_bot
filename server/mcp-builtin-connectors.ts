@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url";
 import type { StdioMcpSpec } from "./contracts.ts";
 
 export interface BuiltinMcpConnectorSpec {
-  /** Python module under agentsfera_mcp. */
+  /** Python module under openrubot_mcp. */
   readonly module: string;
   /** Environment variables this connector accepts; values are secrets and never listed back. */
   readonly env: readonly string[];
@@ -26,20 +26,20 @@ export const BUILTIN_MCP_CONNECTORS: Readonly<Record<string, BuiltinMcpConnector
   yclients: { module: "yclients", env: ["YCLIENTS_PARTNER_TOKEN", "YCLIENTS_USER_TOKEN", "YCLIENTS_API_BASE"], required: ["YCLIENTS_PARTNER_TOKEN"] },
 };
 
-export const builtinConnectorName = (id: string) => `agentsfera-${id}`;
+export const builtinConnectorName = (id: string) => `openrubot-${id}`;
 
 /** The source folder of packages/mcp-connectors/src: OMB_MCP_CONNECTORS_SRC wins, else the repository layout beside the server. */
 export function connectorsSrcDir(env: NodeJS.ProcessEnv = process.env): string | null {
   const moduleDir = dirname(fileURLToPath(import.meta.url));
   const override = env.OMB_MCP_CONNECTORS_SRC?.trim();
-  if (override) return existsSync(join(override, "agentsfera_mcp")) ? override : null;
+  if (override) return existsSync(join(override, "openrubot_mcp")) ? override : null;
   const candidates = [
     join(process.cwd(), "packages", "mcp-connectors", "src"),
     resolve(moduleDir, "..", "packages", "mcp-connectors", "src"),
     resolve(moduleDir, "..", "..", "packages", "mcp-connectors", "src"),
   ];
   for (const candidate of candidates) {
-    if (typeof candidate === "string" && candidate && existsSync(join(candidate, "agentsfera_mcp"))) return candidate;
+    if (typeof candidate === "string" && candidate && existsSync(join(candidate, "openrubot_mcp"))) return candidate;
   }
   return null;
 }
@@ -69,6 +69,6 @@ export function builtinConnectorServer(
   return {
     ok: true,
     name: builtinConnectorName(id),
-    server: { command: python, args: ["-m", `agentsfera_mcp.${spec.module}`], env: { ...env, PYTHONPATH: src } },
+    server: { command: python, args: ["-m", `openrubot_mcp.${spec.module}`], env: { ...env, PYTHONPATH: src } },
   };
 }

@@ -1,14 +1,14 @@
 ---
 title: Grok Build
-description: Use your Grok Build plan in AgentSfera. Grok and Cursor are now this one engine.
+description: Use your Grok Build plan in Open_Ru_bot. Grok and Cursor are now this one engine.
 icon: Sparkles
 ---
 
-Grok Build is the engine for your Grok Build plan. It replaces two engines from earlier versions: **Grok** (which ran xAI's `grok` command) and **Cursor** (which ran `cursor-agent`). AgentSfera runs Grok Build through its official SDK, which comes with AgentSfera itself, so there is nothing to install.
+Grok Build is the engine for your Grok Build plan. It replaces two engines from earlier versions: **Grok** (which ran xAI's `grok` command) and **Cursor** (which ran `cursor-agent`). Open_Ru_bot runs Grok Build through its official SDK, which comes with Open_Ru_bot itself, so there is nothing to install.
 
 ## Before you start
 
-- **A paid Grok Build plan.** Grok Build's servers don't run apps like AgentSfera on a Free account, including the Free account a SuperGrok subscription comes with. See the plans at [grok.com/pricing](https://grok.com/pricing).
+- **A paid Grok Build plan.** Grok Build's servers don't run apps like Open_Ru_bot on a Free account, including the Free account a SuperGrok subscription comes with. See the plans at [grok.com/pricing](https://grok.com/pricing).
 
 On a Free account, Grok Build says **Grok Build needs a paid plan** instead of connected, and a bot's backup AI answers in its place. Upgrade the account, or sign out and sign in with another one. For a key set on the server, upgrade the account that owns `CURSOR_API_KEY` or use a key from a paid account.
 
@@ -16,10 +16,10 @@ On a Free account, Grok Build says **Grok Build needs a paid plan** instead of c
 
 1. Open **Settings → AI** and find **Grok Build**, or pick a Grok Build model in a bot's model picker.
 2. Select **Sign in to Grok Build**, then **Open Grok Build sign-in**. Finish signing in in your browser, on this computer or any other device.
-3. AgentSfera shows **Grok Build connected** and loads the models your plan includes.
+3. Open_Ru_bot shows **Grok Build connected** and loads the models your plan includes.
 4. Pick Grok Build for your bots.
 
-The sign-in creates a key for AgentSfera that belongs to this engine only. AgentSfera keeps it in a private file in its own data folder and never copies a sign-in from another app. **Sign out** removes it from AgentSfera; the key itself stays valid until it expires unless you also delete it in your account's dashboard.
+The sign-in creates a key for Open_Ru_bot that belongs to this engine only. Open_Ru_bot keeps it in a private file in its own data folder and never copies a sign-in from another app. **Sign out** removes it from Open_Ru_bot; the key itself stays valid until it expires unless you also delete it in your account's dashboard.
 
 If you already have an API key, set `CURSOR_API_KEY` (or `GROK_BUILD_API_KEY`) for the server instead of signing in. A key set this way takes the place of a sign-in.
 
@@ -41,19 +41,19 @@ There is no automatic move. After updating:
 - Streaming replies, reasoning, tool activity, to-do lists shown as plan steps, and pictures you attach.
 - **Steering:** a message you send while it works goes into the running turn; if the run cannot take it, it runs right after, in the same turn.
 - **Stop** ends the run.
-- AgentSfera's own tools (teammates, browser, computers, connected apps and your MCP servers) are mounted for each turn.
-- **Usage:** AgentSfera does not read Grok Build's usage. Settings → Usage shows it as unavailable, with a link to [Cursor's dashboard](https://cursor.com/dashboard), where your plan's usage is.
+- Open_Ru_bot's own tools (teammates, browser, computers, connected apps and your MCP servers) are mounted for each turn.
+- **Usage:** Open_Ru_bot does not read Grok Build's usage. Settings → Usage shows it as unavailable, with a link to [Cursor's dashboard](https://cursor.com/dashboard), where your plan's usage is.
 
 ## Permissions
 
-There are no AgentSfera approval cards for Grok Build: the SDK raises none, so AgentSfera does not ask you before Grok Build's own actions.
+There are no Open_Ru_bot approval cards for Grok Build: the SDK raises none, so Open_Ru_bot does not ask you before Grok Build's own actions.
 
 - **Full access:** no sandbox, and the project's own Grok Build settings load.
-- **Ask** and **Auto:** Grok Build's own reviewer checks each action first, not AgentSfera, and its sandbox confines shell commands. On Windows the SDK has no filesystem sandbox, so these run with the reviewer alone.
+- **Ask** and **Auto:** Grok Build's own reviewer checks each action first, not Open_Ru_bot, and its sandbox confines shell commands. On Windows the SDK has no filesystem sandbox, so these run with the reviewer alone.
 - **Auto-accept edits** is not offered for Grok Build.
-- Grok Build does not control the computer AgentSfera runs on (This computer), because nothing could ask you first. Cloud and VM computers and the browser work as usual.
+- Grok Build does not control the computer Open_Ru_bot runs on (This computer), because nothing could ask you first. Cloud and VM computers and the browser work as usual.
 
-AgentSfera's command allowlist and its never-run list apply to AgentSfera's own tools, not to Grok Build's built-in shell.
+Open_Ru_bot's command allowlist and its never-run list apply to Open_Ru_bot's own tools, not to Grok Build's built-in shell.
 
 ## Privacy
 

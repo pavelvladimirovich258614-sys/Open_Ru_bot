@@ -48,7 +48,7 @@ describe("desktop capabilities", () => {
   });
 
   it("exposes the recorded macOS failure to the local renderer without claiming readiness or leaking it remotely", () => {
-    const localConnection = { mode: "unavailable", reason: "Screen Recording required; restart AgentSfera" };
+    const localConnection = { mode: "unavailable", reason: "Screen Recording required; restart Open_Ru_bot" };
     const local = desktopCapabilities({ platform: "darwin", localConnection });
     expect(local.localComputer).toMatchObject({
       available: false, enabled: false, status: "unavailable", message: localConnection.reason,

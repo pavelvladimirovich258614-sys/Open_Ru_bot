@@ -98,8 +98,8 @@ describe("the team's people in the sidebar", () => {
     expect(needsYouVersion([], [{ tasks: [{ activity: "waiting-on-you" }] }], [])).not.toBe(needsYouVersion([], [{ tasks: [{ activity: "idle" }] }], []));
   });
 
-  it("finds the person's inbox with their own Chief, else their own AgentSfera", () => {
-    const mausbot = bot({ id: "mm", name: "AgentSfera", defaultBot: { person: BEN.email } });
+  it("finds the person's inbox with their own Chief, else their own Open_Ru_bot", () => {
+    const mausbot = bot({ id: "mm", name: "Open_Ru_bot", defaultBot: { person: BEN.email } });
     const chief = bot({ id: "mc", name: "Ben's Chief", chiefOfStaff: true, reportsTo: BEN.email });
     const cleos = bot({ id: "pc", chiefOfStaff: true, reportsTo: CLEO.email });
     expect(inboxBotOf([mausbot, cleos, chief], BEN.email)?.id).toBe("mc");

@@ -104,7 +104,7 @@ provider can still charge for one, unless ModelGo says it was `not_charged`.
   person's own message started. A routine, a webhook, an outside app, a guest
   or a room goal's coordinator is refused, so nothing spends the key
   unattended.
-- **Never sent twice**: AgentSfera does not retry. A request the provider turns
+- **Never sent twice**: Open_Ru_bot does not retry. A request the provider turns
   down with an HTTP 4xx (other than 408 or 409) is not billed, and frees its
   place in the reply and its hold on the daily cap. An HTTP 5xx, 408 or 409, no
   answer, a timeout after 14 minutes or
@@ -167,10 +167,10 @@ and each model's page under
 
 - **Gemini** makes the clip in one request to
   `generativelanguage.googleapis.com/v1beta/interactions`, which answers when
-  the clip is ready, then AgentSfera waits for the clip's file and downloads
+  the clip is ready, then Open_Ru_bot waits for the clip's file and downloads
   it. Clips always have sound, so `audio: false` is refused. A clip takes a
   first frame or reference images, not both. The Gemini key is the one saved
-  for voices, else the one saved for images. AgentSfera waits up to 14
+  for voices, else the one saved for images. Open_Ru_bot waits up to 14
   minutes for that answer, as it does for any provider's job.
 - **xAI** starts a job at `api.x.ai/v1/videos/generations` and is polled at
   `api.x.ai/v1/videos/<id>`. With reference images or a last frame, a clip is
@@ -220,7 +220,7 @@ public catalog lists the protocols each model is offered on (see
   until it is `completed` or `failed`, and the clip is downloaded from
   `outputs[0].url`, else `metadata.url`. A settled task's `billing.amount` in
   USD replaces the estimate.
-- **Refusals**: AgentSfera turns the refusals ModelGo documents into a
+- **Refusals**: Open_Ru_bot turns the refusals ModelGo documents into a
   sentence: a model not offered on the API asked, each refused field with the
   values it takes, and an empty balance or a missing first top-up. Nothing is
   charged for any of them.
@@ -233,7 +233,7 @@ public catalog lists the protocols each model is offered on (see
 ModelGo's API lists no price. The page
 [modelgo.ai/models](https://modelgo.ai/models) reads one, with each model's
 protocols, from `https://modelgo-web-api.modelgo.ai/api/v1/catalog/models`,
-which AgentSfera fetches page by page without the key and keeps for an hour.
+which Open_Ru_bot fetches page by page without the key and keeps for an hour.
 It is not part of ModelGo's documented API, so it can change without notice;
 every field is checked, and a model it does not price is not used.
 
@@ -283,9 +283,9 @@ voices, OpenAI, Gemini, DeepSeek and Chatterbox return WAV. A voice that
 answers with any other type is refused, and nothing is saved.
 
 The length is read from the saved audio, never worked out from the text.
-AgentSfera runs `ffprobe` when it is on `PATH`, with the demuxer named (`mp3`
+Open_Ru_bot runs `ffprobe` when it is on `PATH`, with the demuxer named (`mp3`
 or `wav`), so ffprobe never picks a reader from the file's contents. Without
-ffprobe, AgentSfera reads a WAV's `fmt` and `data` chunks, or counts an MP3's
+ffprobe, Open_Ru_bot reads a WAV's `fmt` and `data` chunks, or counts an MP3's
 frames one by one. Frame counting keeps the encoder's start delay and end
 padding, which ffprobe trims, so it can read up to about 0.1 s longer. When
 neither way can read a length, the file is deleted and the call is refused.
@@ -301,4 +301,4 @@ neither way can read a length, the file is deleted and the call is refused.
 - **Saving**: the same rules as clips. A path outside the bot's folders, or one
   that is already there, is refused before anything is spoken.
 - **Cost**: the voice provider bills its own usage, such as ElevenLabs
-  characters. AgentSfera keeps no daily cap for speech.
+  characters. Open_Ru_bot keeps no daily cap for speech.

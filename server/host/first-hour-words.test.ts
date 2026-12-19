@@ -13,21 +13,21 @@ describe("the first hour's words", () => {
     for (const language of FIRST_HOUR_LANGUAGES) {
       const w = firstHourWords(language);
       const english = language !== "en" ? firstHourWords("en") : null;
-      const lines = (words: typeof w) => [words.connect, words.lookLater("Gmail", 1), words.arrivedGreeting("Sam", "AgentSfera", ["Coder"]), words.briefOn, words.phoneTitle, words.phoneBody, words.phoneButton, words.firstLookReady, words.firstBriefReady];
+      const lines = (words: typeof w) => [words.connect, words.lookLater("Gmail", 1), words.arrivedGreeting("Sam", "Open_Ru_bot", ["Coder"]), words.briefOn, words.phoneTitle, words.phoneBody, words.phoneButton, words.firstLookReady, words.firstBriefReady];
       for (const line of lines(w)) {
         expect(line.trim(), language).not.toBe("");
         if (english) expect(lines(english), language).not.toContain(line);
       }
       expect(w.lookLater("Gmail and Google Calendar", 2), language).toContain("Gmail and Google Calendar");
       for (const arrived of [["Coder"], ["Coder", "Writer"]]) {
-        const line = w.arrivedGreeting("Sam", "AgentSfera", arrived);
-        for (const part of ["Sam", "AgentSfera", ...arrived]) expect(line, language).toContain(part);
+        const line = w.arrivedGreeting("Sam", "Open_Ru_bot", arrived);
+        for (const part of ["Sam", "Open_Ru_bot", ...arrived]) expect(line, language).toContain(part);
       }
-      expect(w.arrivedGreeting(undefined, "AgentSfera", ["A", "B", "C", "D"]), language).toContain("4");
-      expect(w.arrivedGreeting(undefined, "AgentSfera", ["Coder"]), language).not.toContain("undefined");
-      expect(w.greeting("Sam", "AgentSfera"), language).toContain("Sam");
-      expect(w.greeting(undefined, "AgentSfera"), language).toContain("AgentSfera");
-      expect(w.greeting(undefined, "AgentSfera"), language).not.toContain("undefined");
+      expect(w.arrivedGreeting(undefined, "Open_Ru_bot", ["A", "B", "C", "D"]), language).toContain("4");
+      expect(w.arrivedGreeting(undefined, "Open_Ru_bot", ["Coder"]), language).not.toContain("undefined");
+      expect(w.greeting("Sam", "Open_Ru_bot"), language).toContain("Sam");
+      expect(w.greeting(undefined, "Open_Ru_bot"), language).toContain("Open_Ru_bot");
+      expect(w.greeting(undefined, "Open_Ru_bot"), language).not.toContain("undefined");
       expect(w.briefOn, language).toMatch(/8/);
       const done = w.list([w.sorted(40), w.drafted(6), w.prepped(4)]);
       for (const n of ["40", "6", "4"]) expect(done, language).toContain(n);

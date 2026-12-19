@@ -8,7 +8,7 @@ import { DiagnosticsRow } from "./DiagnosticsRow";
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
 let host: HTMLDivElement;
 let root: Root;
-const FOLDER = "C:\\Users\\Ash\\AppData\\Roaming\\AgentSfera\\logs";
+const FOLDER = "C:\\Users\\Ash\\AppData\\Roaming\\Open_Ru_bot\\logs";
 
 beforeEach(() => {
   setLocale("en");
@@ -50,5 +50,5 @@ it("on My Cloud's page (no desktop bridge) offers no buttons that do nothing, an
   (window as { ogb?: unknown }).ogb = { platform: "win32" };
   await render();
   expect(host.querySelectorAll("button")).toHaveLength(0);
-  expect(host.querySelector("[data-logs-help]")!.textContent).toContain("AgentSfera Cloud support can read the Cloud's.");
+  expect(host.querySelector("[data-logs-help]")!.textContent).toContain("Open_Ru_bot Cloud support can read the Cloud's.");
 });

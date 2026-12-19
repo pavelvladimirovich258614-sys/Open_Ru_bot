@@ -3,10 +3,10 @@ import { macCuaPermissionMessage, missingMacCuaPermissions } from "./mac-cua-per
 
 describe("macOS CUA permission recovery", () => {
   it("names only the grants the host reported missing", () => {
-    expect(missingMacCuaPermissions("embedded host failed: Screen Recording required; restart AgentSfera")).toEqual(["screen"]);
+    expect(missingMacCuaPermissions("embedded host failed: Screen Recording required; restart Open_Ru_bot")).toEqual(["screen"]);
     expect(missingMacCuaPermissions("Accessibility and Screen Recording required")).toEqual(["screen", "accessibility"]);
-    expect(macCuaPermissionMessage(["accessibility"])).toContain("Accessibility is required for AgentSfera");
-    expect(macCuaPermissionMessage(["screen"])).toContain("relaunch AgentSfera");
+    expect(macCuaPermissionMessage(["accessibility"])).toContain("Accessibility is required for Open_Ru_bot");
+    expect(macCuaPermissionMessage(["screen"])).toContain("relaunch Open_Ru_bot");
   });
 
   it("does not diagnose missing or malformed status as a grant failure", () => {

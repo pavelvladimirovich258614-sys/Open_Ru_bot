@@ -97,11 +97,11 @@ default and dropped when lending is turned off; Chrome then travels over the
 device link, to the DevTools port the computer finds itself, and only the
 person's own conversations and routines use it. My Chrome works only on a
 personal Cloud home when connecting over the device link. Details: [the browser
-engine plan, step 5](plans/browser-engine.md) and [AgentSfera Cloud](cloud-pro.md#your-chrome).
+engine plan, step 5](plans/browser-engine.md) and [Open_Ru_bot Cloud](cloud-pro.md#your-chrome).
 
 On a self-hosted server, add a `cdpUrl` to each My Chrome profile that needs
 its own running browser. Set it in the server’s `config.json` and restart
-AgentSfera. Assign each bot the corresponding profile in its Browser panel.
+Open_Ru_bot. Assign each bot the corresponding profile in its Browser panel.
 
 ```json
 {
@@ -119,9 +119,9 @@ want separate tabs and sign-ins. Keep DevTools endpoints on a network you contro
 
 ## What a bot's browser can reach
 
-Every Chrome AgentSfera launches for a bot sends all of its connections
+Every Chrome Open_Ru_bot launches for a bot sends all of its connections
 through an egress gate: a SOCKS5 server on `127.0.0.1`, one per browser
-session, run by the AgentSfera server (`server/browser/egress/`). The gate
+session, run by the Open_Ru_bot server (`server/browser/egress/`). The gate
 resolves names itself and checks every address a name resolves to before it
 connects, so redirects and DNS rebinding reach nothing it would refuse. It
 carries bytes only, so TLS, HTTP/2 and WebSockets are unchanged. Chrome sends
@@ -140,24 +140,24 @@ app's language setting for its Chrome locale and `Accept-Language`; an explicit
 set it uses the server's `LANG`, and in the desktop app on a Mac or Windows,
 which starts without `LANG`, the computer's system language.
 
-| Destination | Desktop | Self-hosted server | AgentSfera Cloud |
+| Destination | Desktop | Self-hosted server | Open_Ru_bot Cloud |
 |---|---|---|---|
 | Public internet | yes | yes | yes |
-| AgentSfera's own ports (loopback and this machine's addresses) | no | no | no |
+| Open_Ru_bot's own ports (loopback and this machine's addresses) | no | no | no |
 | Other ports on this computer | yes, by `localhost` or an address, not by a public name | only servers a bot's own processes opened (Linux), or allowed below; with "Open sites on this server" on, yes, by `localhost`, an address or a name that points at this server's own addresses, not a public name that points at loopback | only servers a bot's own processes opened |
 | Local network: 10/8, 172.16/12, 192.168/16, 100.64/10, fc00::/7 | yes, unless `browserEngine.egress.localNetwork` is `false` | only what `browserEngine.egress.allow` lists, or all of it with "Open sites on this server" on | no |
 | Link-local and cloud metadata (169.254/16, fe80::/10, `fd00:ec2::254`, 100.100.100.200) | no | no | no |
 | 0/8 | no | no | no |
-| 198.18.0.0/15 (benchmarking range also used by Fake-IP DNS) | treated as local network, or as this computer if it holds the address. AgentSfera's own ports stay closed | no | no |
+| 198.18.0.0/15 (benchmarking range also used by Fake-IP DNS) | treated as local network, or as this computer if it holds the address. Open_Ru_bot's own ports stay closed | no | no |
 | Multicast | no | no | no |
 
 Self-hosted and Cloud browsers refuse addresses in `198.18.0.0/15` before the gate
 consults the SOCKS5 upstream setting. If Fake-IP DNS is returning these addresses
-for a public site, configure the resolver used by the AgentSfera process to
+for a public site, configure the resolver used by the Open_Ru_bot process to
 return the site's public IP addresses. For Docker installs, check DNS from
 inside the container.
 
-AgentSfera's own ports are the server's and its webhook receiver's, the
+Open_Ru_bot's own ports are the server's and its webhook receiver's, the
 desktop client relay, the companion and its control page and gateway, the Vite
 dev server, the Local VM viewer, every port the server process has listened
 on, the ports the desktop app reports, each gate, and agent-browser's stream
@@ -178,21 +178,21 @@ A self-hosted server opens more with `config.json`:
 Each entry is an address or CIDR range with an optional `:port` (IPv6 in
 brackets for a port: `[fd12::1]:443`). `localhost` resolves to both loopback
 addresses, so `127.0.0.1:9000` also allows `[::1]:9000` and the other way
-round, on that port only. AgentSfera's own ports, metadata and
-link-local addresses stay closed whatever it lists, and AgentSfera Cloud and shared
+round, on that port only. Open_Ru_bot's own ports, metadata and
+link-local addresses stay closed whatever it lists, and Open_Ru_bot Cloud and shared
 company workspaces ignore it.
 
 Settings > Computer > "Open sites on this server" (`browserEngine.egress.localNetwork: true`, off by default and
 shown only to the server's owner or an admin; not on a shared company workspace, whose network is the operator's) opens this server's own sites and its local network without listing
-them. AgentSfera's own ports, metadata and link-local addresses stay closed, also through a private address such as
+them. Open_Ru_bot's own ports, metadata and link-local addresses stay closed, also through a private address such as
 a Docker host's gateway, and a public name that resolves to loopback is still refused. It applies to new connections;
 a page already open keeps the ones it has until it closes them. Refused connections show up in the bot's next browser result:
 the first three by name and the rest as a count (up to 20 per result, each destination and reason once):
-`The page tried to reach "127.0.0.1:8799" (blocked: AgentSfera's own service)`.
+`The page tried to reach "127.0.0.1:8799" (blocked: Open_Ru_bot's own service)`.
 
 `agent_browser_read` reads the page open in the browser. Given an address,
 agent-browser 0.37 would fetch it with its own HTTP client, around the browser
-and the gate, so AgentSfera does not offer that parameter and refuses a call
+and the gate, so Open_Ru_bot does not offer that parameter and refuses a call
 that passes one; the bot opens the address first.
 
 My Chrome is the person's own browser and does not go through the gate; the
@@ -204,7 +204,7 @@ control page needs its per-launch token.
 
 Each built-in browser is an agent-browser daemon and the Chrome it starts.
 agent-browser starts the daemon in a session of its own and Chrome in a
-process group of its own, so neither stops with AgentSfera, and a daemon
+process group of its own, so neither stops with Open_Ru_bot, and a daemon
 nothing closes keeps its Chrome for the engine's one-hour idle timeout. The
 same rules hold on the desktop, a server and Cloud:
 
@@ -227,7 +227,7 @@ same rules hold on the desktop, a server and Cloud:
   read from `/proc`, so an image without `ps` works the same.
 - **Unused browsers close.** A browser nothing has used for
   `browserEngine.idleTimeoutMinutes` in `config.json` (1 to 60; 10 when
-  unset, 3 on a AgentSfera Cloud home, whose 4 GB fits few browsers) is closed: no bot call (a tool listing counts, and so do a call
+  unset, 3 on a Open_Ru_bot Cloud home, whose 4 GB fits few browsers) is closed: no bot call (a tool listing counts, and so do a call
   waiting behind another, its page-health reads and recorded step, and
   fill_login's typing; a preview frame only holds off a close while it is
   taken), no turn that has used it and is still running, and no person
@@ -244,11 +244,11 @@ same rules hold on the desktop, a server and Cloud:
 - **Leftovers are swept.** A crash or a kill closes nothing, so the server
   sweeps when it starts, every minute, and at shutdown. It closes only this
   data dir's browsers: each bot's own, each built-in profile's, and its
-  temporary browsers, whose names carry a tag of the data dir. On a AgentSfera
+  temporary browsers, whose names carry a tag of the data dir. On a Open_Ru_bot
   Cloud home, whose HOME is the server's alone, it also closes the browser
   of any bot that no longer exists (a `bot-` session), within a minute.
   Deleting a bot or profile closes its browser and erases its saved
-  sign-ins with the agent-browser AgentSfera installed, or on a Cloud home
+  sign-ins with the agent-browser Open_Ru_bot installed, or on a Cloud home
   the image's own; an agent-browser found only on PATH elsewhere just has
   the running browser closed, since a wrapper there could fail the erase
   for good. A Chrome whose
@@ -270,7 +270,7 @@ host that passes no `--init` (a container platform), and a Chrome started
 where `/dev/shm` is under 512 MB, or missing, gets
 `--disable-dev-shm-usage`, which keeps its shared memory in `/tmp`. Both
 Docker compose files and the Podman one still set `init: true` and
-`shm_size: 512m`, as AgentSfera's desktop containers do
+`shm_size: 512m`, as Open_Ru_bot's desktop containers do
 (`--shm-size 512m`); an init on top of the image's own is harmless. A
 server whose entrypoint was replaced, so that it is process 1 itself, says
 so in one line at start and starts itself again under the image's tini,
@@ -300,7 +300,7 @@ There is no recording control in OMB's browser panel.
 ## Linux sandbox
 
 Use the `.deb` on Ubuntu 24.04. Its package hooks install a narrowly scoped
-AppArmor policy for the root-owned browser executable under `/opt/AgentSfera`.
+AppArmor policy for the root-owned browser executable under `/opt/Open_Ru_bot`.
 They do not disable the browser sandbox or change the global user-namespace
 restriction. See [Linux desktop](linux-desktop.md).
 
@@ -324,9 +324,9 @@ Run the real browser check against an unpacked app:
 node scripts/smoke-browser-bundle.mjs --resources /absolute/app/resources
 ```
 
-On macOS, use `/absolute/AgentSfera.app/Contents/Resources`. On Linux, run as
+On macOS, use `/absolute/Open_Ru_bot.app/Contents/Resources`. On Linux, run as
 an unprivileged user against the installed `.deb` at
-`/opt/AgentSfera/resources`. This check creates its own empty home and local
+`/opt/Open_Ru_bot/resources`. This check creates its own empty home and local
 web page, checks automatic discovery, navigation, typing/clicking, the
 loopback command relay the server reads, pictures and types through
 (`server/browser-relay.ts`), screenshot delivery and two-bot cookie/storage
@@ -344,7 +344,7 @@ browser updater in the desktop bundle.
 
 ### Temporary Windows engine backport
 
-Windows uses an explicitly identified AgentSfera build of agent-browser
+Windows uses an explicitly identified Open_Ru_bot build of agent-browser
 0.36.0, with the handle-inheritance fix from
 [upstream PR #1781](https://github.com/vercel-labs/agent-browser/pull/1781).
 The official 0.39.0 release does not contain this fix, so Windows stays on the

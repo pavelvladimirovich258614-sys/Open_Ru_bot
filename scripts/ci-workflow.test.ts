@@ -306,7 +306,7 @@ describe("CI concurrency", () => {
         expect(check.id).toBe("token");
         expect(check.env).toEqual({
           CLOUDFLARE_API_TOKEN: "${{ secrets.CLOUDFLARE_API_TOKEN }}",
-          UPSTREAM: "${{ github.repository == 'milind-soni/AgentSfera' }}",
+          UPSTREAM: "${{ github.repository == 'milind-soni/Open_Ru_bot' }}",
         });
         expect(check.run).toContain("::warning");
         expect(check.run).toMatch(/elif \[ "\$UPSTREAM" = "true" \]; then\n\s*echo "::error[^\n]*\n\s*exit 1\n/);
@@ -362,13 +362,13 @@ describe("CI concurrency", () => {
 type Step = { id?: string; name?: string; if?: string; run?: string; uses?: string; shell?: string; env?: Record<string, string> };
 
 /** The contexts a run's static job is routed by: a pull request from `author`, a push, a merge group or a scheduled run. */
-function runContext({ boat = "on", event = "pull_request", actor = "milind-soni", triggering = actor, author = actor, head = "milind-soni/AgentSfera" }: {
+function runContext({ boat = "on", event = "pull_request", actor = "milind-soni", triggering = actor, author = actor, head = "milind-soni/Open_Ru_bot" }: {
   boat?: string | null; event?: string; actor?: string; triggering?: string; author?: string; head?: string | null;
 } = {}) {
   return {
     vars: boat === null ? {} : { BOAT_CI: boat },
     github: {
-      event_name: event, actor, triggering_actor: triggering, repository: "milind-soni/AgentSfera", repository_owner: "milind-soni",
+      event_name: event, actor, triggering_actor: triggering, repository: "milind-soni/Open_Ru_bot", repository_owner: "milind-soni",
       event: event === "pull_request" ? { pull_request: { user: { login: author }, head: { repo: head === null ? null : { full_name: head } } } } : {},
     },
   };
@@ -394,8 +394,8 @@ describe("CI on Boat", () => {
   it.each([
     ["while BOAT_CI is not set", { boat: null }, 15],
     ["while BOAT_CI is off", { boat: "off" }, 15],
-    ["for a fork's pull request", { head: "someone/AgentSfera", author: "someone", actor: "someone" }, 45],
-    ["for a fork's pull request the owner started", { head: "someone/AgentSfera", author: "someone" }, 45],
+    ["for a fork's pull request", { head: "someone/Open_Ru_bot", author: "someone", actor: "someone" }, 45],
+    ["for a fork's pull request the owner started", { head: "someone/Open_Ru_bot", author: "someone" }, 45],
     ["for a deleted fork's pull request", { head: null }, 45],
     ["for a teammate's pull request on this repository", { author: "teammate", actor: "teammate" }, 45],
     ["for the owner's pull request that a teammate pushed to", { actor: "teammate" }, 45],

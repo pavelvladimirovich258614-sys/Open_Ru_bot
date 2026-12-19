@@ -168,7 +168,7 @@ describe("cloudflared binary resolution", () => {
     const resourcesPath = path.join(
       path.parse(process.cwd()).root,
       "Applications",
-      "AgentSfera",
+      "Open_Ru_bot",
       "Contents",
       "Resources",
     );

@@ -82,7 +82,7 @@ describe("who gets the welcome flow", () => {
     expect(tree?.props).toMatchObject({ hosted: false });
   });
 
-  it("lands in the chat with the AgentSfera the first run introduced", () => {
+  it("lands in the chat with the Open_Ru_bot the first run introduced", () => {
     vi.stubGlobal("window", LOCAL_PAGE);
     store.state = { ...store.state, bots: [{ id: "research", chiefOfStaff: true }, { id: "maus" }] };
     const { tree } = gate(LOCAL_VIEWER);
@@ -134,7 +134,7 @@ describe("who gets the welcome flow", () => {
   it("gives a hosted member a note instead, and nothing that writes the workspace config", async () => {
     const { tree, html } = gate({ hosted: true, canSave: false });
     expect(tree?.type).toBe(SharedWorkspaceHint);
-    expect(html).toContain("Your team&#x27;s shared AgentSfera");
+    expect(html).toContain("Your team&#x27;s shared Open_Ru_bot");
     expect(html).not.toContain("role=\"dialog\"");
     fixture.values = [];
     const hint = render(() => SharedWorkspaceHint({ replay: false, onClose: vi.fn() }));
@@ -151,10 +151,10 @@ describe("who gets the welcome flow", () => {
     fixture.values = [];
     expect(render(() => SharedWorkspaceHint({ replay: false, onClose: vi.fn() })).html).toBe("");
     fixture.values = [];
-    expect(render(() => SharedWorkspaceHint({ replay: true, onClose: vi.fn() })).html).toContain("shared AgentSfera");
+    expect(render(() => SharedWorkspaceHint({ replay: true, onClose: vi.fn() })).html).toContain("shared Open_Ru_bot");
     vi.stubGlobal("localStorage", { getItem: () => { throw new Error("blocked"); }, setItem: () => { throw new Error("blocked"); } });
     fixture.values = [];
-    expect(render(() => SharedWorkspaceHint({ replay: false, onClose: vi.fn() })).html).toContain("shared AgentSfera");
+    expect(render(() => SharedWorkspaceHint({ replay: false, onClose: vi.fn() })).html).toContain("shared Open_Ru_bot");
   });
 
   it("never opens the flow for a hosted member, even when the admin has not finished it", () => {

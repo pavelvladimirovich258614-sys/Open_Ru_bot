@@ -59,7 +59,7 @@ describe("Sign in with Composio", () => {
     press("[data-composio-sign-in-start]");
     await settle();
     expect(fx.opened).toEqual(["https://dashboard.composio.dev/?cliKey=s1"]);
-    expect(text()).toContain("Waiting for you in the browser: approve AgentSfera on composio.dev.");
+    expect(text()).toContain("Waiting for you in the browser: approve Open_Ru_bot on composio.dev.");
     await settle(3_000);
     await settle(3_000);
     expect(fx.saveKey).toHaveBeenCalledWith(expect.objectContaining({ slot: "composioApiKey" }), "uak_from_browser", true);

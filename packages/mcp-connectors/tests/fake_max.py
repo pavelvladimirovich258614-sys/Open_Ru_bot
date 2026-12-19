@@ -15,9 +15,9 @@ NEXT_MARKER = 900
 
 BOT_PROFILE: dict[str, Any] = {
     "user_id": BOT_ID,
-    "first_name": "AgentSfera MAX Bot",
-    "name": "AgentSfera MAX Bot",
-    "username": "agentsfera_test_bot",
+    "first_name": "Open_Ru_bot MAX Bot",
+    "name": "Open_Ru_bot MAX Bot",
+    "username": "openrubot_test_bot",
     "is_bot": True,
     "last_activity_time": 1737500130100,
     "description": "Test bot for offline connector tests",

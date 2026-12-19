@@ -126,7 +126,7 @@ it("offers the built-in browser and cloud computers, never this computer or a Lo
 
 it("refuses the places it never offers with what is true there, not a setup step", () => {
   const local = cloudHomePlaceRefusal("local")!, vm = cloudHomePlaceRefusal("vm")!;
-  expect(local).toBe("This computer isn't a place in the Cloud. Set Works on to Auto, Cloud desktop or Browser; your own computer is reached while AgentSfera is open on it.");
+  expect(local).toBe("This computer isn't a place in the Cloud. Set Works on to Auto, Cloud desktop or Browser; your own computer is reached while Open_Ru_bot is open on it.");
   expect(vm).toBe("Cloud bots can't use a private desktop. Set Works on to Auto, Cloud desktop or Browser.");
   for (const text of [local, vm]) {
     expect(text).not.toMatch(/configure|Computer panel|install|set (?:it|one) up/i);
@@ -142,7 +142,7 @@ function fixture() {
   const sessions = new SessionRegistry({ file: join(root, "sessions.json"), now: () => now });
   const pairing = createCloudPairing({ secret, sessions, now: () => now });
   let counter = 0;
-  const sign = (body = JSON.stringify({ label: "AgentSfera app (Cloud)", ttlSeconds: 300 }), options: { key?: string; at?: number; nonce?: string } = {}) => {
+  const sign = (body = JSON.stringify({ label: "Open_Ru_bot app (Cloud)", ttlSeconds: 300 }), options: { key?: string; at?: number; nonce?: string } = {}) => {
     const timestamp = String(Math.floor((options.at ?? now) / 1000)), nonce = options.nonce ?? `nonce-${String(++counter).padStart(12, "0")}`;
     return { timestamp, nonce, signature: `v1=${cloudPairingSignature(options.key ?? secret, timestamp, nonce, body)}`, body: Buffer.from(body) };
   };
@@ -160,22 +160,22 @@ it("opens one ordinary pairing window for a correctly signed request", () => {
   expect(granted.body.credential).toMatch(/^omb_pair_[A-Za-z0-9_-]{43}$/);
   expect(granted.body.expiresAt).toBe(f.now() + 300_000);
   const paired = f.exchange(granted.body.code as string);
-  expect(paired).toMatchObject({ ok: true, session: { label: "AgentSfera app (Cloud)", scopes: ["admin", "client"] } });
+  expect(paired).toMatchObject({ ok: true, session: { label: "Open_Ru_bot app (Cloud)", scopes: ["admin", "client"] } });
 });
 
-it("binds a window to the copy of AgentSfera it names; refuses a renewal for a removed copy, which only a fresh signed pairing lifts", () => {
+it("binds a window to the copy of Open_Ru_bot it names; refuses a renewal for a removed copy, which only a fresh signed pairing lifts", () => {
   const f = fixture();
   const installation = "mbx_" + "C".repeat(22);
-  const bound = f.mint(f.sign(JSON.stringify({ label: "AgentSfera (Chrome)", installation })));
+  const bound = f.mint(f.sign(JSON.stringify({ label: "Open_Ru_bot (Chrome)", installation })));
   expect(bound.status).toBe(200);
   expect(f.exchange(bound.body.code as string)).toMatchObject({ ok: false, code: "pairing_code_wrong" });
   expect(f.sessions.exchange({ code: bound.body.code as string, label: "", source: "198.51.100.4", installation })).toMatchObject({ ok: true, session: { installation } });
   f.sessions.revokeInstallation(installation);
-  expect(f.mint(f.sign(JSON.stringify({ label: "AgentSfera (Chrome)", installation, renewal: true }))), "the Admin's renewal for a removed copy").toEqual({ status: 403, body: { error: "installation_removed" } });
-  expect(f.mint(f.sign(JSON.stringify({ label: "AgentSfera (Chrome)", installation }))), "an Admin that says neither brings nothing back").toEqual({ status: 403, body: { error: "installation_removed" } });
-  const fresh = f.mint(f.sign(JSON.stringify({ label: "AgentSfera (Chrome)", installation, fresh: true })));
+  expect(f.mint(f.sign(JSON.stringify({ label: "Open_Ru_bot (Chrome)", installation, renewal: true }))), "the Admin's renewal for a removed copy").toEqual({ status: 403, body: { error: "installation_removed" } });
+  expect(f.mint(f.sign(JSON.stringify({ label: "Open_Ru_bot (Chrome)", installation }))), "an Admin that says neither brings nothing back").toEqual({ status: 403, body: { error: "installation_removed" } });
+  const fresh = f.mint(f.sign(JSON.stringify({ label: "Open_Ru_bot (Chrome)", installation, fresh: true })));
   expect(fresh.status, "a fresh sign-in the Admin signed lifts the removal").toBe(200);
-  const renewal = f.mint(f.sign(JSON.stringify({ label: "AgentSfera (Chrome)", installation, renewal: true })));
+  const renewal = f.mint(f.sign(JSON.stringify({ label: "Open_Ru_bot (Chrome)", installation, renewal: true })));
   expect(f.sessions.exchange({ code: renewal.body.code as string, label: "", source: "198.51.100.4", installation })).toMatchObject({ ok: true, session: { installation } });
   for (const body of [{ installation: "mbx_short" }, { installation, purpose: "browser", owner: "ada@example.test" }, { renewal: true }, { installation, renewal: "yes" }, { fresh: true }, { installation, fresh: true, renewal: true }, { installation, fresh: "yes" }]) {
     expect(f.mint(f.sign(JSON.stringify(body))).status).toBe(400);
@@ -201,7 +201,7 @@ it("refuses a wrong key, a tampered request or a malformed signature, and counts
   const good = f.sign();
   const variants = [
     f.sign(undefined, { key: "W".repeat(43) }),
-    { ...good, body: Buffer.from(JSON.stringify({ label: "AgentSfera app (Cloud)", ttlSeconds: 600 })) },
+    { ...good, body: Buffer.from(JSON.stringify({ label: "Open_Ru_bot app (Cloud)", ttlSeconds: 600 })) },
     { ...good, nonce: "nonce-tampered-000" },
     { ...good, timestamp: String(Number(good.timestamp) + 1) },
     { ...good, signature: good.signature.slice(3) },
@@ -254,7 +254,7 @@ it("keeps every window single use and short lived, capping what the Admin asks f
   expect(f.exchange(long.body.code as string).ok).toBe(false);
   const plain = f.mint(f.sign("{}"));
   expect(plain.body.expiresAt).toBe(f.now() + 300_000);
-  expect(f.exchange(plain.body.code as string)).toMatchObject({ ok: true, session: { label: "AgentSfera Cloud" } });
+  expect(f.exchange(plain.body.code as string)).toMatchObject({ ok: true, session: { label: "Open_Ru_bot Cloud" } });
 });
 
 it("opens a browser sign-in only a browser redeems, by credential alone, for at most two minutes", () => {
@@ -346,7 +346,7 @@ it("a new home on a kept volume clears the data-directory lease the previous mac
   expect(() => prepareCloudHomeData(home, dataDir, "home-other", lock)).toThrow(/another Cloud machine/);
   expect(readFileSync(lease, "utf8")).toContain("d8d9e0f1a2b3c4");
   // A volume another live home holds: refused before the volume is even checked.
-  const held = () => { throw new Error("Another AgentSfera home is already running on this volume. No data was changed."); };
+  const held = () => { throw new Error("Another Open_Ru_bot home is already running on this volume. No data was changed."); };
   expect(() => prepareCloudHomeData(home, dataDir, "home-7f3k2", held)).toThrow(/already running on this volume/);
   expect(readFileSync(lease, "utf8")).toContain("d8d9e0f1a2b3c4");
   expect(prepareCloudHomeData(home, dataDir, "home-7f3k2", lock)).toEqual({ volume: "existing", cleared: [{ path: lease, host: "d8d9e0f1a2b3c4", pid: 613 }] });
@@ -361,7 +361,7 @@ it("holds its volume for as long as it lives, and says plainly why it will not s
   const home = directory();
   const calls: number[] = [];
   const answer = (status: number | null, extra: { error?: Error; stderr?: string } = {}) => (fd: number) => { calls.push(fd); return { status, ...extra }; };
-  expect(() => holdVolume(home, answer(75))).toThrow("Another AgentSfera home is already running on this volume. No data was changed.");
+  expect(() => holdVolume(home, answer(75))).toThrow("Another Open_Ru_bot home is already running on this volume. No data was changed.");
   expect(() => holdVolume(home, answer(null, { error: new Error("spawnSync /usr/bin/flock ENOENT") }))).toThrow(/could not lock its volume \(spawnSync \/usr\/bin\/flock ENOENT\)/);
   expect(() => holdVolume(home, answer(1, { stderr: "flock: 3: Bad file descriptor\n" }))).toThrow(/could not lock its volume \(flock: 3: Bad file descriptor\)/);
   holdVolume(home, answer(0));
@@ -380,7 +380,7 @@ it.skipIf(!existsSync("/usr/bin/flock"))("a second home on a volume a live home 
       holder.stdout.on("data", (chunk: Buffer) => { if (chunk.toString().includes("held")) resolve(); });
       holder.once("exit", (code) => reject(new Error(`the holder exited ${code}`)));
     });
-    expect(() => holdVolume(home)).toThrow("Another AgentSfera home is already running on this volume. No data was changed.");
+    expect(() => holdVolume(home)).toThrow("Another Open_Ru_bot home is already running on this volume. No data was changed.");
   } finally {
     holder.kill("SIGKILL");
   }
@@ -861,7 +861,7 @@ it("a Team Cloud's pairing binds the Admin's member claim to the session it open
   const pairing = createCloudPairing({ secret, sessions, team: { id: "team-1", name: "Acme" }, now: () => now });
   let counter = 0;
   const mint = (claims: Record<string, unknown>) => {
-    const body = JSON.stringify({ label: "AgentSfera app (Team Cloud)", ttlSeconds: 300, ...claims });
+    const body = JSON.stringify({ label: "Open_Ru_bot app (Team Cloud)", ttlSeconds: 300, ...claims });
     const timestamp = String(Math.floor(now / 1000)), nonce = `nonce-${String(++counter).padStart(12, "0")}`;
     return pairing.handle({ timestamp, nonce, signature: `v1=${cloudPairingSignature(secret, timestamp, nonce, body)}`, body: Buffer.from(body), source: "203.0.113.9" });
   };
@@ -900,7 +900,7 @@ it("a Team Cloud pairing at a new role ends that person's sessions, phones and w
   const pairing = createCloudPairing({ secret, sessions, team: { id: "team-1", name: "Acme" }, now: () => now });
   let counter = 0;
   const mint = (email: string, role: string) => {
-    const body = JSON.stringify({ label: "AgentSfera app (Team Cloud)", ttlSeconds: 300, member: { email, role } });
+    const body = JSON.stringify({ label: "Open_Ru_bot app (Team Cloud)", ttlSeconds: 300, member: { email, role } });
     const timestamp = String(Math.floor(now / 1000)), nonce = `nonce-${String(++counter).padStart(12, "0")}`;
     return pairing.handle({ timestamp, nonce, signature: `v1=${cloudPairingSignature(secret, timestamp, nonce, body)}`, body: Buffer.from(body), source: "203.0.113.9" });
   };

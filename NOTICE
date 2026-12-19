@@ -1,12 +1,12 @@
 OpenMausBot
 Copyright 2026 Milind Soni and OpenMausBot contributors
 
-AgentSfera edition (OpenMausBot-RU)
+Open_Ru_bot edition (OpenMausBot-RU)
 Copyright 2026 Pavel Novopoltsev
 
 This repository is a modified edition of OpenMausBot, Copyright 2026 Milind Soni and
 OpenMausBot contributors, distributed under the Apache License, Version 2.0.
-Changes made in this edition: rebranded as AgentSfera (working name); enterprise/
+Changes made in this edition: rebranded as Open_Ru_bot (working name); enterprise/
 layer removed; Russian localization completed; telemetry, promotions, announcements
 and upstream cloud services disabled by default; automatic updates disabled until the
 first verified release and published from this repository's own GitHub Releases.

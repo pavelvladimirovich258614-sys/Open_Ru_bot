@@ -16,7 +16,7 @@ const paid = (tier = "pro", extra: Partial<CloudAccountState> = {}): CloudAccoun
 const facts = (more: Partial<CloudOfferFacts> = {}): CloudOfferFacts =>
   ({ here: true, sold: true, branded: false, organization: false, team: false, promotions: true, account: signedOut, ...more });
 
-describe("who is offered AgentSfera Cloud", () => {
+describe("who is offered Open_Ru_bot Cloud", () => {
   it("someone with no plan: signed out, or signed in on the free plan", () => {
     expect(cloudOfferFor(facts())).toBe(true);
     expect(cloudOfferFor(facts({ account: free }))).toBe(true);

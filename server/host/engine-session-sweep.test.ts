@@ -131,7 +131,7 @@ describe("the engine sessions' switch and inputs", () => {
 });
 
 describe("sweepEngineSessions", () => {
-  it("removes AgentSfera's ended sessions a week idle and the CLI's old logs, and nothing else", async () => {
+  it("removes Open_Ru_bot's ended sessions a week idle and the CLI's old logs, and nothing else", async () => {
     const files = seed();
     const result = await sweepEngineSessions(await deps("on"));
     expect(result.sessions).toBe(1);

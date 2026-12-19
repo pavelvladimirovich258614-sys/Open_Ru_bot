@@ -6,8 +6,8 @@ import pytest
 
 from fake_yandex_metrica import COUNTER_ID, SECOND_COUNTER_ID, TEST_TOKEN, FakeYandexMetricaServer
 from helpers import call_tool, list_tools
-from agentsfera_mcp.yandex_metrica.client import YandexMetricaClient
-from agentsfera_mcp.yandex_metrica.server import build_server
+from openrubot_mcp.yandex_metrica.client import YandexMetricaClient
+from openrubot_mcp.yandex_metrica.server import build_server
 
 ALL_TOOLS = {
     "yandex_metrica_get_counter",

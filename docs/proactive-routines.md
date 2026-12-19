@@ -1,48 +1,48 @@
 # Proactive routines
 
-AgentSfera keeps an eye on the person's day with one ordinary routine,
+Open_Ru_bot keeps an eye on the person's day with one ordinary routine,
 "Keep an eye on my day". It is made once, with no button, on a personal install
 or Cloud that can reach connected apps, and it is built from four upgrades every
 routine can use, plus the helper models for the inbox.
 The bot that is proactive is the one `proactiveOwner` names
-(`server/host/proactive-owner.ts`): the place's AgentSfera, shown in the sidebar or
-not, and the main Chief only where there is no AgentSfera. A Team Cloud member's
-AgentSfera is never the one. There is no second bot and no separate watcher: the
+(`server/host/proactive-owner.ts`): the place's Open_Ru_bot, shown in the sidebar or
+not, and the main Chief only where there is no Open_Ru_bot. A Team Cloud member's
+Open_Ru_bot is never the one. There is no second bot and no separate watcher: the
 routine engine (`server/routines.ts`) runs it like any other routine, on the
 desktop, headless and on a Cloud.
 
 ## Who owns it
 
-- **A new install.** Its first bot is AgentSfera, which is also its Chief. The
+- **A new install.** Its first bot is Open_Ru_bot, which is also its Chief. The
   routine, the brief, the add-a-key card and the intro's line about the day are
-  AgentSfera's.
-- **An install that had a Chief before AgentSfera.** The Chief stays the Chief.
-  The first time the server starts with AgentSfera there, the Chief's "Keep an eye
-  on my day" becomes AgentSfera's. It is the same routine, moved, so everything
+  Open_Ru_bot's.
+- **An install that had a Chief before Open_Ru_bot.** The Chief stays the Chief.
+  The first time the server starts with Open_Ru_bot there, the Chief's "Keep an eye
+  on my day" becomes Open_Ru_bot's. It is the same routine, moved, so everything
   the person set stays: on or paused, the instructions they edited, the checks'
   cursors and seen ids, and the day's run count. The brief's chat becomes
-  AgentSfera's own conversation, and its next card says again what it does. Cards
+  Open_Ru_bot's own conversation, and its next card says again what it does. Cards
   already posted stay where they were.
 - **The handover is safe to repeat.** It waits while a run of the routine is
   queued or working. `watch.json` records which bot each briefing routine was
   handed to, so it happens once: a routine the person later puts back on the
   Chief stays there. A restart between the steps finishes them at the next
   start, and a computer frozen by a move to My Cloud hands nothing over.
-- **One on at a time.** When a briefing routine lands on AgentSfera, handed over
+- **One on at a time.** When a briefing routine lands on Open_Ru_bot, handed over
   or arrived with it in a move, it is the one. Every other briefing routine is
   paused, never deleted, so the inbox is never read twice and a paused routine
   stays paused.
-- **Hidden from the sidebar.** AgentSfera keeps working: the brief is posted to its
+- **Hidden from the sidebar.** Open_Ru_bot keeps working: the brief is posted to its
   chat, and the notification and the first open of the day open that chat.
 
 ## What the person sees
 
-- **The brief.** One card a day in a fixed chat of AgentSfera's, edited in
+- **The brief.** One card a day in a fixed chat of Open_Ru_bot's, edited in
   place, built with no AI. It exists only once it has something for the person
   (something that needs them, an important email or a meeting today); an empty
   brief is never posted. It opens on the first open of the day and after three
   hours away. Any other moment, it never takes the screen from the chat in use.
-  Its first appearance says what it does and that the person can tell AgentSfera
+  Its first appearance says what it does and that the person can tell Open_Ru_bot
   to stop or change it. Sections:
   1. **Needs you**: emails waiting on a reply, failed or missed routines,
      meetings that clash, an app that can't be read ("Couldn't read Gmail ·
@@ -77,7 +77,7 @@ there is no brief at all. Its row says
    no account here (it came with a move or a restore) counts as none, and moves
    and team backups leave `accounts` out. The person's own address is read
    again whenever the Gmail account in use changes. Where an app has another
-   account, the run is told the account id to name, and AgentSfera refuses its
+   account, the run is told the account id to name, and Open_Ru_bot refuses its
    calls to that app that name none or another (its id or its alias); the
    brief reads back from the same accounts. Only the apps the routine's checks
    read are held to an account. Workbench and proxy calls are not checked for
@@ -99,7 +99,7 @@ there is no brief at all. Its row says
    `server/read-and-draft.ts`. Everything is allow-only:
    - the run runs at Ask, and the server refuses every request in it outright,
      never as a card;
-   - its AgentSfera routes are conversation reads, its own results, the
+   - its Open_Ru_bot routes are conversation reads, its own results, the
      engine's hooks and the connected-apps relay;
    - through the relay it reads Gmail and Google Calendar, and may write one
      draft per thread, replying to that thread's sender, in a thread its checks
@@ -110,7 +110,7 @@ there is no brief at all. Its row says
    - its conversation stays out of recall, recent work, `list_threads` and Chief
      notices.
 
-   The model work needs an engine whose every tool use reaches AgentSfera's
+   The model work needs an engine whose every tool use reaches Open_Ru_bot's
    answerer (Claude today). On any other engine the watch prepares no meeting,
    says so in the brief, and still does what needs no AI.
 5. **Helper models sort the inbox** (`server/host/inbox-triage.ts`). With a
@@ -174,11 +174,11 @@ there is no brief at all. Its row says
   start. A scripted test install without the fake connected-apps service
   behaves as before.
 - Routines carry `checks`, `access` and `deliver` through Cloud moves and team
-  backups. The watch moves to My Cloud with AgentSfera. A move carries AgentSfera
+  backups. The watch moves to My Cloud with Open_Ru_bot. A move carries Open_Ru_bot
   when it has a routine the person set up, paused or changed, even if nobody
-  has opened AgentSfera; the watch exactly as the server made it does not count.
+  has opened Open_Ru_bot; the watch exactly as the server made it does not count.
   On My Cloud the arrived watch pauses My Cloud's own. The move freeze pauses the watch like any routine, so two
-  homes never watch the same inbox. AgentSfera never moves into a team.
+  homes never watch the same inbox. Open_Ru_bot never moves into a team.
 
 ## Not in v1
 

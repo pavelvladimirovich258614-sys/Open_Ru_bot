@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-// The first run: straight into AgentSfera's chat, unless no AI works yet, when one screen asks for one first. What it saves,
+// The first run: straight into Open_Ru_bot's chat, unless no AI works yet, when one screen asks for one first. What it saves,
 // where it lands, and that someone new gets no What's new.
 import { act, createElement } from "react";
 import { createRoot, type Root } from "react-dom/client";
@@ -36,7 +36,7 @@ const freeOpenCode: InstanceInfo = {
 const notInstalledOpenCode = { ...freeOpenCode, snapshot: { state: "unavailable" }, aiTest: undefined,
   install: { docsUrl: "https://example.test", server: { standalone: { version: "1", downloadBytes: 1 } } } } as InstanceInfo;
 const signIn = (): InstanceInfo => ({ ...claude(false), snapshot: { state: "available", authenticated: false }, authentication: { method: "paste-code" } } as InstanceInfo);
-const maus = { id: "maus", threadId: "t", name: "AgentSfera", title: "", description: "", notifications: true, color: "chrome", unread: false,
+const maus = { id: "maus", threadId: "t", name: "Open_Ru_bot", title: "", description: "", notifications: true, color: "chrome", unread: false,
   modelSelection: { instanceId: "claude", model: "m" }, messages: [], defaultBot: {}, chiefOfStaff: true };
 const whatsNew = [WHATS_NEW_NOTICE, ...WHATS_NEW_COVERS];
 
@@ -81,9 +81,9 @@ afterEach(async () => {
 });
 
 describe("a new install with an AI working", () => {
-  it("lands straight in AgentSfera's chat: no screens, no test message, the greeting arriving part by part", async () => {
+  it("lands straight in Open_Ru_bot's chat: no screens, no test message, the greeting arriving part by part", async () => {
     await show();
-    for (const gone of ["Meet AgentSfera", "Next", "Introducing your Chief of Staff", "Create Chief of Staff", "Hand off any task"]) expect(text()).not.toContain(gone);
+    for (const gone of ["Meet Open_Ru_bot", "Next", "Introducing your Chief of Staff", "Create Chief of Staff", "Hand off any task"]) expect(text()).not.toContain(gone);
     expect(host.querySelector("h1, [role=dialog], [data-demo-composer]")).toBeNull();
     expect(f.onDone).toHaveBeenCalledExactlyOnceWith("maus");
     expect(f.dispatch).toHaveBeenCalledWith({ type: "updateBot", botId: "maus", patch: { welcomed: true } });
@@ -94,7 +94,7 @@ describe("a new install with an AI working", () => {
     expect(saved()).toEqual([{ onboarding: expect.objectContaining({ version: WELCOME_VERSION, hintsSeen: [MET_CHIEF_HINT, ...whatsNew] }) }]);
   });
 
-  it("makes AgentSfera the Chief where there is none, and puts it back in the sidebar", async () => {
+  it("makes Open_Ru_bot the Chief where there is none, and puts it back in the sidebar", async () => {
     f.state = { ...f.state, bots: [{ ...maus, chiefOfStaff: false, sidebarHidden: true }] };
     await show();
     expect(f.dispatch).toHaveBeenCalledWith({ type: "updateBot", botId: "maus", patch: { welcomed: true, sidebarHidden: false, chiefOfStaff: true } });
@@ -112,7 +112,7 @@ describe("a new install with an AI working", () => {
     expect(f.onDone).toHaveBeenCalledExactlyOnceWith("maus");
   });
 
-  it("opens the chat that is there where AgentSfera met the person already, another bot is the Chief, or there is no AgentSfera", async () => {
+  it("opens the chat that is there where Open_Ru_bot met the person already, another bot is the Chief, or there is no Open_Ru_bot", async () => {
     for (const bots of [[{ ...maus, welcomed: true }], [{ ...maus, chiefOfStaff: false }, { ...maus, id: "research", defaultBot: undefined, chiefOfStaff: true }], []]) {
       f.onDone.mockReset();
       f.dispatch.mockReset();
@@ -163,7 +163,7 @@ describe("the usage-data box", () => {
     f.state = { ...f.state, instances: [signIn()] };
     await show();
     expect(box()?.checked).toBe(false);
-    expect(box()!.closest("label")!.querySelector("a")?.getAttribute("href")).toBe("https://github.com/pavelvladimirovich258614-sys/AgentSfera/tree/main/docs");
+    expect(box()!.closest("label")!.querySelector("a")?.getAttribute("href")).toBe("https://github.com/pavelvladimirovich258614-sys/Open_Ru_bot/tree/main/docs");
     await act(async () => { box()!.click(); });
     expect(box()?.checked).toBe(true);
     await press("Set up later");
@@ -204,7 +204,7 @@ describe("with no AI working yet", () => {
   it("shows one screen with the sign-ins and nothing that looks like it works but doesn't", async () => {
     f.state = { ...f.state, instances: [signIn()] };
     await show();
-    expect(host.querySelector("h1")?.textContent).toBe("Welcome to АгентСфера");
+    expect(host.querySelector("h1")?.textContent).toBe("Welcome to Open_Ru_bot");
     expect(text()).toContain("Connect an AI to start.");
     expect(host.querySelector("[data-demo-composer]")).toBeNull();
     expect(button("Next")).toBeUndefined();
@@ -215,7 +215,7 @@ describe("with no AI working yet", () => {
     expect(f.track).toHaveBeenCalledWith("onboarding_step", { step: "meet", replay: false });
   });
 
-  it("Set up later lands in AgentSfera's chat as well", async () => {
+  it("Set up later lands in Open_Ru_bot's chat as well", async () => {
     f.state = { ...f.state, instances: [signIn()] };
     await show();
     await press("Set up later");

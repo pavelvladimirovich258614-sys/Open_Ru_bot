@@ -191,7 +191,7 @@ describe("login and logout against the control plane", () => {
 
     const status = fakeIo([]);
     await runStatus(options(dir, { command: "status" }), status.io);
-    expect(status.out.join("\n")).toContain(`AgentSfera web address: ${stub.endpointUrl}`);
+    expect(status.out.join("\n")).toContain(`Open_Ru_bot web address: ${stub.endpointUrl}`);
 
     const bye = fakeIo([]);
     expect(await runLogout(options(dir, { command: "logout" }), bye.io)).toBe(0);

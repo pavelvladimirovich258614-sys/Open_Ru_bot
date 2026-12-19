@@ -17,8 +17,8 @@ from fake_yookassa import (
     FakeYooKassaServer,
 )
 from helpers import call_tool, list_tools
-from agentsfera_mcp.yookassa.client import YooKassaClient
-from agentsfera_mcp.yookassa.server import build_server
+from openrubot_mcp.yookassa.client import YooKassaClient
+from openrubot_mcp.yookassa.server import build_server
 
 ALL_TOOLS = {
     "yookassa_get_payment",

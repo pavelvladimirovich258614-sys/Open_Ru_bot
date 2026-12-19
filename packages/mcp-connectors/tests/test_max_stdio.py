@@ -27,7 +27,7 @@ def fake_max():
 
 
 def test_main_runs_stdio_without_banner(monkeypatch):
-    entry = importlib.import_module("agentsfera_mcp.max.__main__")
+    entry = importlib.import_module("openrubot_mcp.max.__main__")
     calls = []
     monkeypatch.setattr(entry.mcp, "run", lambda **kwargs: calls.append(kwargs))
     entry.main()
@@ -44,7 +44,7 @@ def test_python_module_starts_over_stdio_and_calls_tool(fake_max):
     async def session():
         transport = StdioTransport(
             command=sys.executable,
-            args=["-m", "agentsfera_mcp.max"],
+            args=["-m", "openrubot_mcp.max"],
             env=env,
             cwd=str(SRC_DIR),
             keep_alive=False,
@@ -58,6 +58,6 @@ def test_python_module_starts_over_stdio_and_calls_tool(fake_max):
     names, is_error, text = asyncio.run(asyncio.wait_for(session(), timeout=60))
     assert names == EXPECTED_TOOLS
     assert is_error is False
-    assert "agentsfera_test_bot" in text
+    assert "openrubot_test_bot" in text
     assert TEST_TOKEN not in text
     assert fake_max.requests[-1].headers["authorization"] == TEST_TOKEN

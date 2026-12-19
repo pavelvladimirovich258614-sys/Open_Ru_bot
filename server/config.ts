@@ -1,4 +1,4 @@
-// ~/.agentsfera/config.json, with env vars overriding its credentials.
+// ~/.openrubot/config.json, with env vars overriding its credentials.
 import { readFileSync, mkdirSync } from "node:fs";
 import { dataHome, defaultDataDir } from "./data-dir.ts";
 import { migrateDataDir } from "./data-dir-migration.ts";

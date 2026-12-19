@@ -107,7 +107,7 @@ export function skillBurgerEnabled(config: FeatureFlagConfig | null | undefined)
 }
 
 /** Cloud and Team offers and sponsored cards. On unless the place switched them off. */
-/** Promotional cards and sponsor offers; off in the AgentSfera edition unless explicitly switched on. */
+/** Promotional cards and sponsor offers; off in the Open_Ru_bot edition unless explicitly switched on. */
 export function promotionsEnabled(config: FeatureFlagConfig | null | undefined): boolean {
   return config?.features?.promotions === true;
 }

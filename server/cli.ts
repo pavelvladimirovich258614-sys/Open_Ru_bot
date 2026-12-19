@@ -1,8 +1,8 @@
 // `openmausbot` on the command line: run the server anywhere and pair devices to it.
 //
-//   openmausbot setup [--data-dir ~/.agentsfera]
+//   openmausbot setup [--data-dir ~/.openrubot]
 //   openmausbot start [serve options]
-//   openmausbot serve [--port 8799] [--data-dir ~/.agentsfera] [--label "cab mini"]
+//   openmausbot serve [--port 8799] [--data-dir ~/.openrubot] [--label "cab mini"]
 //                     [--public-url https://host] [--tailscale | --tunnel | --domain HOST] [--relay] [--no-pair]
 //   openmausbot pair  [--label "My MacBook"] [--client] [--public-url https://host]
 //   openmausbot sessions [revoke <id>]

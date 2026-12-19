@@ -51,7 +51,7 @@ function sidebar() {
   return { ada, bea, maus, from, commit };
 }
 
-describe("AgentSfera landing in the sidebar", () => {
+describe("Open_Ru_bot landing in the sidebar", () => {
   it("glides the rows already there down by its height, flies the avatar into the new top slot and shows the row as it lands", () => {
     const s = sidebar();
     landInSidebar({ from: s.from, botId: "maus", reduced: false, commit: s.commit });

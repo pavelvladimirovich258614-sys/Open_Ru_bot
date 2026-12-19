@@ -98,8 +98,8 @@ test("a new language redraws main's menu, both trays, the window title and the b
 
   text.set("pt-br");
   context.applyNativeLanguage();
-  assert.deepEqual(calls, [["menu", "Servidor"], ["title", "AgentSfera — Hospedado: Office (office.example.test)"], ["badge", "Nenhuma conversa não lida"]]);
-  assert.deepEqual(said(trays[0]), ["Abrir o AgentSfera", "Sair do AgentSfera"]);
+  assert.deepEqual(calls, [["menu", "Servidor"], ["title", "Open_Ru_bot — Hospedado: Office (office.example.test)"], ["badge", "Nenhuma conversa não lida"]]);
+  assert.deepEqual(said(trays[0]), ["Abrir o Open_Ru_bot", "Sair do Open_Ru_bot"]);
   assert.deepEqual(said(trays[1]), ["My Cloud com acesso a este PC", "Pausar", "Permitir que os Clouds executem comandos neste PC", "Ver atividade"]);
-  assert.equal(trays[1].tip, "AgentSfera: My Cloud com acesso a este PC");
+  assert.equal(trays[1].tip, "Open_Ru_bot: My Cloud com acesso a este PC");
 });

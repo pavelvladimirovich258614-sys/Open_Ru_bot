@@ -1,30 +1,30 @@
 ---
 title: Deploy on a VPS
-description: From a blank Linux server to AgentSfera running around the clock, reachable from your laptop, the desktop app and your phone.
+description: From a blank Linux server to Open_Ru_bot running around the clock, reachable from your laptop, the desktop app and your phone.
 icon: Cloud
 ---
 
 <Callout type="info" title="Upstream hosted services are off by default in this edition">
-  This guide runs everything on your own server: paths B (your own domain with Docker and Caddy) and C (Tailscale) need no cloud account. Path A (`serve --tunnel`) relies on the upstream AgentSfera account and relay services, which are disabled by default in this edition unless you enable them with `OMB_CLOUD_SERVICES=1`. AgentSfera Cloud, Cloud computers and paid plans are not required and are disabled by default.
+  This guide runs everything on your own server: paths B (your own domain with Docker and Caddy) and C (Tailscale) need no cloud account. Path A (`serve --tunnel`) relies on the upstream Open_Ru_bot account and relay services, which are disabled by default in this edition unless you enable them with `OMB_CLOUD_SERVICES=1`. Open_Ru_bot Cloud, Cloud computers and paid plans are not required and are disabled by default.
 </Callout>
 
-This guide moves the whole AgentSfera server and its agents to the VPS. To keep AgentSfera on your current computer and use only a remote desktop container, follow [Your own VPS (BYO)](/docs/computers/byo-vps).
+This guide moves the whole Open_Ru_bot server and its agents to the VPS. To keep Open_Ru_bot on your current computer and use only a remote desktop container, follow [Your own VPS (BYO)](/docs/computers/byo-vps).
 
 <Callout title="Three ways in, one login">
   A public address with one command, your own domain with Docker, or your Tailscale network. Whichever you pick, devices pair once with a short code and stay signed in: a session lasts 30 days, and using it with half that or less left renews it to a full 30, up to 180 days from pairing. A device in regular use re-pairs twice a year; one that goes quiet for a month re-pairs. No password.
 </Callout>
 
-From a blank Linux server to AgentSfera running on it around the clock, reachable from your laptop, the desktop app and your phone, with your bots working while every laptop is closed. It assumes nothing beyond being able to open a terminal and paste commands. About twenty minutes, most of it waiting.
+From a blank Linux server to Open_Ru_bot running on it around the clock, reachable from your laptop, the desktop app and your phone, with your bots working while every laptop is closed. It assumes nothing beyond being able to open a terminal and paste commands. About twenty minutes, most of it waiting.
 
 ## Quick start: one command on your own domain
 
 For a fresh Ubuntu 22.04 or 24.04 server (x86-64, at least 2 CPUs, 4 GB of memory and 20 GB of free disk) and a domain name whose A record already points at it:
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/pavelvladimirovich258614-sys/AgentSfera/main/deploy/install.sh | sudo sh -s -- --domain maus.example.com
+curl -fsSL https://raw.githubusercontent.com/pavelvladimirovich258614-sys/Open_Ru_bot/main/deploy/install.sh | sudo sh -s -- --domain maus.example.com
 ```
 
-The installer ([`deploy/install.sh`](https://github.com/pavelvladimirovich258614-sys/AgentSfera/blob/main/deploy/install.sh)) does path B below for you and ends with AgentSfera answering at `https://maus.example.com`.
+The installer ([`deploy/install.sh`](https://github.com/pavelvladimirovich258614-sys/Open_Ru_bot/blob/main/deploy/install.sh)) does path B below for you and ends with Open_Ru_bot answering at `https://maus.example.com`.
 
 **It checks the server first, and changes nothing while it checks.** Each check that fails prints one sentence saying what to fix, and nothing is installed until all pass:
 
@@ -41,12 +41,12 @@ The installer ([`deploy/install.sh`](https://github.com/pavelvladimirovich258614
 | User namespaces | switched on, for the bots' sandbox (not checked with `--no-sandbox`) |
 | Bots' sandbox | AppArmor is on with its tools, as it is on a stock Ubuntu, and Docker applies AppArmor and seccomp to containers (not checked with `--no-sandbox`) |
 | Clock | within five minutes of the internet's |
-| Version | a AgentSfera release to install was found |
+| Version | a Open_Ru_bot release to install was found |
 
 To run only the checks, add `--check`:
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/pavelvladimirovich258614-sys/AgentSfera/main/deploy/install.sh | sudo sh -s -- --check --domain maus.example.com
+curl -fsSL https://raw.githubusercontent.com/pavelvladimirovich258614-sys/Open_Ru_bot/main/deploy/install.sh | sudo sh -s -- --check --domain maus.example.com
 ```
 
 If Docker is missing, the installer asks before installing it with Docker's official script (`get.docker.com`); `--install-docker` says yes ahead of time. It installs nothing else on the server.
@@ -56,8 +56,8 @@ If Docker is missing, the installer asks before installing it with Docker's offi
 | Path | What |
 |---|---|
 | `compose.yaml`, `Caddyfile` | the same server-plus-Caddy setup as path B, Caddy in its own container reaching the server over a socket; written again on every run |
-| `.env` | your settings: `DOMAIN`, the pinned version (`OMB_IMAGE`) and anything you add, such as who may sign in with an emailed code (`OMB_SIGNIN_EMAILS`, `OMB_SIGNIN_MEMBER_EMAILS`; see [Sign in with your email](https://github.com/pavelvladimirovich258614-sys/AgentSfera/blob/main/docs/self-hosting.md#sign-in-with-your-email)). The installer keeps your lines |
-| `data/` | everything AgentSfera stores: chats, bots, engine sign-ins, paired devices. Never touched once it exists |
+| `.env` | your settings: `DOMAIN`, the pinned version (`OMB_IMAGE`) and anything you add, such as who may sign in with an emailed code (`OMB_SIGNIN_EMAILS`, `OMB_SIGNIN_MEMBER_EMAILS`; see [Sign in with your email](https://github.com/pavelvladimirovich258614-sys/Open_Ru_bot/blob/main/docs/self-hosting.md#sign-in-with-your-email)). The installer keeps your lines |
+| `data/` | everything Open_Ru_bot stores: chats, bots, engine sign-ins, paired devices. Never touched once it exists |
 | `caddy/` | the HTTPS certificates |
 | `update.sh` | the update command (see below) |
 | `compose.box.yaml`, `box/` | the sandbox's settings and the files that prepare the server for it |
@@ -66,10 +66,10 @@ If Docker is missing, the installer asks before installing it with Docker's offi
 
 It runs the newest release, pinned by its version; once a `stable` channel is published it follows that instead. If that version has no bots' sandbox, the checks (`--check` too) say so before anything is downloaded. It never runs `latest`, which follows every commit. It then waits until the server reports healthy and `https://maus.example.com` answers with a valid certificate, and prints the address.
 
-**The bots' sandbox.** A AgentSfera version with the sandbox runs every bot's engine and commands in a sandbox, away from the server's settings, keys and database and from other bots' work folders, and Docker's defaults do not let a container build one.
+**The bots' sandbox.** A Open_Ru_bot version with the sandbox runs every bot's engine and commands in a sandbox, away from the server's settings, keys and database and from other bots' work folders, and Docker's defaults do not let a container build one.
 
 - **What your server needs.** Ubuntu 22.04 or 24.04 on x86-64, Docker 24 or newer (the standard service, not rootless) with its Compose plugin, user namespaces switched on, AppArmor enabled with its tools, and a Docker that applies AppArmor and seccomp to containers. It does not need cgroup v2. The installer checks each of these before it changes anything.
-- **What the installer changes on it.** Two profiles that only AgentSfera's container runs under: a seccomp profile in `/etc/mausbot` and an AppArmor profile in `/etc/apparmor.d`, which it loads; they are the two the AgentSfera connector installs for a Cloud. It starts the server with `compose.box.yaml`: four security settings, no `--privileged`, no added capability, and `OMB_BOT_BOX=required`. It changes no kernel setting, no Docker setting and no package. `--uninstall` removes both profiles again, unless another container may still run under them.
+- **What the installer changes on it.** Two profiles that only Open_Ru_bot's container runs under: a seccomp profile in `/etc/mausbot` and an AppArmor profile in `/etc/apparmor.d`, which it loads; they are the two the Open_Ru_bot connector installs for a Cloud. It starts the server with `compose.box.yaml`: four security settings, no `--privileged`, no added capability, and `OMB_BOT_BOX=required`. It changes no kernel setting, no Docker setting and no package. `--uninstall` removes both profiles again, unless another container may still run under them.
 - **What it does not separate.** Every bot on the server shares one home folder for its AI engine, so a bot can read what other bots' engines keep there (their conversation history and settings) and change those settings. The bots' web browser runs outside the sandbox. Bots can make user namespaces of their own inside it, which reaches more of the kernel than a stock Docker container does. Give sign-ins to the server only to people who may see each other's bots' work.
 - **What bots cannot reach with it on.** A bot's commands reach only the public internet: not private or local-network addresses (your LAN, `10.x`, `192.168.x`, this server's other services), not the cloud provider's metadata address, not the Docker socket, and so not the Local VM computer either. To let bots reach those, install with `--no-sandbox` (or set `OMB_BOT_BOX=0`); that also lets every bot read the server's settings, keys and database, so do it only on a server you alone sign in to.
 
@@ -98,7 +98,7 @@ Open the link it prints, or paste it into the desktop app under **＋ → Connec
 - **What the installer contacts:** the registries and Let's Encrypt from the table, GitHub's release list, this repository's files on `raw.githubusercontent.com`, and `cloudflare.com/cdn-cgi/trace` to learn the server's public address for the DNS check. It sends no telemetry.
 - **Behind a load balancer or NAT** that forwards ports 80 and 443 to the server, set `OMB_INSTALL_SKIP_DNS=1` to skip the DNS check.
 
-The installer also accepts the one-time code of a server connected to AgentSfera. That connected-server offering belongs to the upstream hosted service, is disabled by default in this edition and is not available yet.
+The installer also accepts the one-time code of a server connected to Open_Ru_bot. That connected-server offering belongs to the upstream hosted service, is disabled by default in this edition and is not available yet.
 
 Not on Ubuntu, or prefer to do it by hand? Use one of the three ways below.
 
@@ -108,7 +108,7 @@ Three ways to make the server reachable are covered. Pick one; the rest of the g
 
 | | You need | Who can reach it | Best for |
 |---|---|---|---|
-| **A. Public address, no domain** (`serve --tunnel`) | a AgentSfera account on the upstream account service (email code; disabled unless `OMB_CLOUD_SERVICES=1`) | anyone with a pairing code, over HTTPS | the fastest path; a phone on cellular |
+| **A. Public address, no domain** (`serve --tunnel`) | a Open_Ru_bot account on the upstream account service (email code; disabled unless `OMB_CLOUD_SERVICES=1`) | anyone with a pairing code, over HTTPS | the fastest path; a phone on cellular |
 | **B. Your own domain** (Docker + Caddy) | a domain name, ports 80/443 | anyone with a pairing code, over HTTPS | a permanent address you own |
 | **C. Your Tailscale network** (`serve --tailscale`) | Tailscale on the server and your devices | only your tailnet | the most private; nothing public at all |
 
@@ -154,16 +154,16 @@ root, sign in again as `maus`; those accounts have different homes and credentia
 
 ## Path A: a public address with one command
 
-No domain, no proxy, no open port. The server gets an address like `https://c-7f3a9c.openmausbot.com` through a Cloudflare tunnel; only traffic through the tunnel reaches it, and that traffic still has to pair. This path uses the upstream AgentSfera account and relay services, which are disabled by default in this edition (`OMB_CLOUD_SERVICES=1` enables them for compatibility); without them, use path B or path C.
+No domain, no proxy, no open port. The server gets an address like `https://c-7f3a9c.openmausbot.com` through a Cloudflare tunnel; only traffic through the tunnel reaches it, and that traffic still has to pair. This path uses the upstream Open_Ru_bot account and relay services, which are disabled by default in this edition (`OMB_CLOUD_SERVICES=1` enables them for compatibility); without them, use path B or path C.
 
 ```sh
 npx openmausbot account login          # once: an emailed code signs this machine in and reserves its address
 npx openmausbot serve --tunnel # runs the server there and prints the pairing link with a QR code
 ```
 
-`login` asks for your email, sends an 8-digit code, and prints the address it reserved for this machine. `serve --tunnel` downloads `cloudflared` on the first run (a pinned version with a verified digest, into `~/.agentsfera`), starts the server, connects the tunnel, and after a few seconds prints `tunnel: live at https://…`. Leave it running; see "Keep it running" for a service.
+`login` asks for your email, sends an 8-digit code, and prints the address it reserved for this machine. `serve --tunnel` downloads `cloudflared` on the first run (a pinned version with a verified digest, into `~/.openrubot`), starts the server, connects the tunnel, and after a few seconds prints `tunnel: live at https://…`. Leave it running; see "Keep it running" for a service.
 
-The account credentials live in `~/.agentsfera/tunnel-account.json`, readable only by your user. `npx openmausbot account logout` releases the address.
+The account credentials live in `~/.openrubot/tunnel-account.json`, readable only by your user. `npx openmausbot account logout` releases the address.
 
 Skip to "Install and sign the engines in".
 
@@ -184,7 +184,7 @@ The [installer](#quick-start-one-command-on-your-own-domain) does these steps fo
 3. **Get the deploy files and set the name:**
 
    ```sh
-   git clone https://github.com/pavelvladimirovich258614-sys/AgentSfera && cd OpenMausBot/deploy
+   git clone https://github.com/pavelvladimirovich258614-sys/Open_Ru_bot && cd OpenMausBot/deploy
    cp .env.example .env
    nano .env                # DOMAIN=maus.example.com
    ```
@@ -195,7 +195,7 @@ The [installer](#quick-start-one-command-on-your-own-domain) does these steps fo
 
    Pin a released version before the first start, so a build of `main` (the
    `latest` image) never writes your data. Replace `vX.Y.Z` with the newest
-   version on [the releases page](https://github.com/pavelvladimirovich258614-sys/AgentSfera/releases/latest):
+   version on [the releases page](https://github.com/pavelvladimirovich258614-sys/Open_Ru_bot/releases/latest):
 
    ```sh
    echo "OMB_IMAGE=ghcr.io/milind-soni/openmausbot:vX.Y.Z" >> .env
@@ -267,7 +267,7 @@ gets its own isolated session whose logins persist across restarts.
 
 ## Install and sign the engines in
 
-The npm AgentSfera package does not install model engine CLIs. For paths A and C,
+The npm Open_Ru_bot package does not install model engine CLIs. For paths A and C,
 install the engine you use in the service account, then sign it in. For example,
 from the `maus` shell, for Claude:
 
@@ -284,7 +284,7 @@ AI → Providers** (**Install … here**), which puts it on the data volume; the
 published image has no engine CLI of its own to run with `docker compose exec`.
 
 Engine logins belong to the service user's home (for example `~/.codex` and
-`~/.claude`), separately from AgentSfera's `~/.agentsfera`. Keep that home when
+`~/.claude`), separately from Open_Ru_bot's `~/.openrubot`. Keep that home when
 restarting or upgrading. The systemd example below includes `~/.local/bin` in PATH.
 
 ## Pair your first device
@@ -300,7 +300,7 @@ Pairing code   RR8Y-BLR6-H939   works once, until 10:59 · everything
 Link           https://c-7f3a9c.openmausbot.com/pair#code=RR8Y-BLR6-H939
 
   Desktop app   ＋ → Connect to another computer, paste the link
-  Phone         scan with your camera or the AgentSfera app
+  Phone         scan with your camera or the Open_Ru_bot app
 ```
 
 - **A browser:** open the link. The code is filled in; press **Connect**. That browser is paired for 30 days, renewed on use as above.
@@ -335,7 +335,7 @@ administrator shell, save this as `/etc/systemd/system/openmausbot.service`:
 ```ini
 # /etc/systemd/system/openmausbot.service
 [Unit]
-Description=AgentSfera server
+Description=Open_Ru_bot server
 After=network-online.target
 
 [Service]
@@ -365,9 +365,9 @@ same release without an npm install prompt or an implicit upgrade.
 ## Update
 
 A self-hosted server is set to follow the **stable** channel: a released
-version that AgentSfera's own Clouds have run for 48 hours first, named by the
+version that Open_Ru_bot's own Clouds have run for 48 hours first, named by the
 image tag `stable` and
-[`stable.json`](https://raw.githubusercontent.com/pavelvladimirovich258614-sys/AgentSfera/channels/stable.json).
+[`stable.json`](https://raw.githubusercontent.com/pavelvladimirovich258614-sys/Open_Ru_bot/channels/stable.json).
 Until a first version is made stable, that tag and that file do not exist,
 and **Check for updates**, `update.sh` and the installer all take the newest
 release instead. The tag `latest` follows every change on `main`; it
@@ -439,7 +439,7 @@ belongs to anyone but you or the folder's owner; your own run of
 `./update.sh` uses links there as before.
 
 **Who can ask.** Only an admin's own signed-in session sees and presses the
-button; members never see it, and Clouds that AgentSfera runs never show it. The
+button; members never see it, and Clouds that Open_Ru_bot runs never show it. The
 request itself is a file in a folder of the server's user. Bots in the sandbox
 cannot reach that folder, but on a server without it (installed with
 `--no-sandbox`, or from before the sandbox and not installed again) bots run as
@@ -504,7 +504,7 @@ has no checkout, with its `compose.yaml`, `.env` and `data/` in one folder such
 as `/opt/openmausbot`, runs the same script on that folder:
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/pavelvladimirovich258614-sys/AgentSfera/main/deploy/update.sh -o update.sh
+curl -fsSL https://raw.githubusercontent.com/pavelvladimirovich258614-sys/Open_Ru_bot/main/deploy/update.sh -o update.sh
 sudo bash update.sh --dir /opt/openmausbot
 ```
 
@@ -637,16 +637,16 @@ is saved alongside the backup. Update between runs to avoid interrupting work.
 #### Manual update
 
 For a custom unit, apply the same steps by hand. Take the stable version number from
-[`stable.json`](https://raw.githubusercontent.com/pavelvladimirovich258614-sys/AgentSfera/channels/stable.json)
+[`stable.json`](https://raw.githubusercontent.com/pavelvladimirovich258614-sys/Open_Ru_bot/channels/stable.json)
 (`"version"`); until a first version is made stable that file does not exist,
 so take the newest one on
-[the releases page](https://github.com/pavelvladimirovich258614-sys/AgentSfera/releases/latest)
+[the releases page](https://github.com/pavelvladimirovich258614-sys/Open_Ru_bot/releases/latest)
 instead. Note the one you run now (`openmausbot --version`). From
 the administrator shell, replacing `X.Y.Z`:
 
 ```sh
 sudo systemctl stop openmausbot
-sudo -iu maus sh -c 'umask 077; tar czf ~/openmausbot-before-update.tgz -C ~ .agentsfera && chmod 600 ~/openmausbot-before-update.tgz'
+sudo -iu maus sh -c 'umask 077; tar czf ~/openmausbot-before-update.tgz -C ~ .openrubot && chmod 600 ~/openmausbot-before-update.tgz'
 sudo -iu maus npm install --global --prefix /home/maus/.local openmausbot@X.Y.Z
 sudo systemctl start openmausbot
 curl -sf http://127.0.0.1:8799/api/health && sudo -iu maus openmausbot doctor
@@ -658,7 +658,7 @@ and an engine ready, go back (replace `OLD` with the version you noted):
 ```sh
 sudo systemctl stop openmausbot
 sudo -iu maus npm install --global --prefix /home/maus/.local openmausbot@OLD
-sudo -iu maus sh -c 'mv ~/.agentsfera ~/.agentsfera-failed-update && tar xzf ~/openmausbot-before-update.tgz -C ~'
+sudo -iu maus sh -c 'mv ~/.openrubot ~/.openrubot-failed-update && tar xzf ~/openmausbot-before-update.tgz -C ~'
 sudo systemctl start openmausbot
 ```
 
@@ -682,14 +682,14 @@ the service above. Stop any engine processes and managed desktops still writing
 files you intend to back up.
 
 For paths A and C, this backs up application state (bots, chats, routines, tunnel
-credentials, and paired sessions) from the default data folder `~/.agentsfera`
+credentials, and paired sessions) from the default data folder `~/.openrubot`
 (`OMB_DATA_DIR` names another; a legacy `~/.openmausbot` folder is copied on first
 launch and kept as a backup). Run it from the service account's shell:
 
 ```sh
 umask 077
 backup_dir=$(mktemp -d "$PWD/openmausbot-backup.XXXXXX")
-tar czf "$backup_dir/openmausbot-data.tgz" -C "$HOME" .agentsfera
+tar czf "$backup_dir/openmausbot-data.tgz" -C "$HOME" .openrubot
 chmod 600 "$backup_dir/openmausbot-data.tgz"
 ```
 
@@ -743,7 +743,7 @@ data takes its place, with its owner and permissions. An archive without a
 cd /opt/openmausbot && sudo docker compose stop && sudo sh -c 'set -e; tar -tzf backups/backup-20261110T153000Z.tgz data/ >/dev/null; rm -rf data.before-restore; mv data data.before-restore; tar -xzpf backups/backup-20261110T153000Z.tgz data'; sudo docker compose start
 ```
 
-Once AgentSfera runs on the restored data, remove the old copy:
+Once Open_Ru_bot runs on the restored data, remove the old copy:
 `sudo rm -rf /opt/openmausbot/data.before-restore`. The restore leaves `.env` as
 it is. On a new server, install first with the same `--domain`, then restore.
 
@@ -769,7 +769,7 @@ Read this before putting anything else in front of the server.
 
 **`serve --tunnel` says "no account on this machine yet".** Run `npx openmausbot account login` on this machine first; the credentials are per machine.
 
-**The server does not start and says its data "was written by a newer AgentSfera".** An older version was started on data a newer one had already changed, which happens when a version is put back without its data. Nothing was changed. Install the version the message names (or a newer one), or put back the copy of the data from before that update.
+**The server does not start and says its data "was written by a newer Open_Ru_bot".** An older version was started on data a newer one had already changed, which happens when a version is put back without its data. Nothing was changed. Install the version the message names (or a newer one), or put back the copy of the data from before that update.
 
 **The tunnel stays on "retrying".** The server is running and usable locally; the public hop is not verified yet. Wait a minute (Cloudflare needs a moment on a fresh address), then check `journalctl`/the terminal for the reason. If it never comes up, `npx openmausbot account logout && npx openmausbot account login` issues a fresh address.
 

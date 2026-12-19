@@ -306,7 +306,7 @@ export function startUpdater(signals = null, given = null) {
     setState({ status: "idle" });
     return;
   }
-  // AgentSfera edition: the release feed is the edition's own repository and stays off until its first verified release.
+  // Open_Ru_bot edition: the release feed is the edition's own repository and stays off until its first verified release.
   if (process.env.OMB_AUTO_UPDATE !== "1") {
     updaterCoordinator = null;
     setState({ status: "error", message: "Automatic updates are off until the first verified release of this edition.", messageCode: "updates-off" });

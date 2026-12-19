@@ -17,8 +17,8 @@ from fake_yookassa import (
     TEST_SHOP_ID,
     FakeYooKassaServer,
 )
-from agentsfera_mcp.runtime import USER_AGENT, ConfigError, ConnectorError
-from agentsfera_mcp.yookassa.client import (
+from openrubot_mcp.runtime import USER_AGENT, ConfigError, ConnectorError
+from openrubot_mcp.yookassa.client import (
     API_BASE_ENV,
     DEFAULT_API_BASE,
     DEFAULT_LIST_LIMIT,

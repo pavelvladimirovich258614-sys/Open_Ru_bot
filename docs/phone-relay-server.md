@@ -1,8 +1,8 @@
-# Phones through AgentSfera Relay on a self-hosted server
+# Phones through Open_Ru_bot Relay on a self-hosted server
 
-`openmausbot serve --relay` lets the AgentSfera phone app pair with a server on a
+`openmausbot serve --relay` lets the Open_Ru_bot phone app pair with a server on a
 VPS by scanning a QR code, from anywhere: no domain, no open port, no VPN and
-no tunnel address. The server dials out to AgentSfera Relay, the phone dials the
+no tunnel address. The server dials out to Open_Ru_bot Relay, the phone dials the
 relay, and the relay passes sealed bytes it cannot open. It is the same
 end-to-end encrypted connection the desktop app gives phones; the wire spec is
 [`companion/src/e2e/README.md`](../companion/src/e2e/README.md).
@@ -242,7 +242,7 @@ Each stream must send complete request headers within 30 seconds of opening or
 of its last answer, and a request's whole body within 5 minutes, or it is
 closed. The control plane: 60 relay tokens an hour per installation.
 
-It never runs on a AgentSfera Cloud, a hosted workspace or the desktop app (whose
+It never runs on a Open_Ru_bot Cloud, a hosted workspace or the desktop app (whose
 companion already carries phones), whatever the environment says.
 
 ## When the relay cannot be reached
@@ -252,17 +252,17 @@ The server keeps working on every other way in; the relay only adds one. What
 
 | Situation | Line |
 |---|---|
-| The machine serves a tunnel, runs on a fleet credential or holds a tunnel address | AgentSfera Relay stays off here: (why). A relay token would make that tunnel go for good; use the relay on a machine signed in with `openmausbot login --relay`. |
-| Not signed in, or the sign-in expired | AgentSfera Relay needs this machine signed in to a AgentSfera account: `openmausbot login --relay` |
-| The control plane says no (rollout, blocked, switched off) | AgentSfera Relay is not available for this machine right now. The server keeps working here; it asks again every half hour. |
-| The control plane does not answer | The AgentSfera account service did not answer. The server keeps working here and keeps trying. |
-| The relay does not answer | Can't reach AgentSfera Relay yet. The server keeps working here and keeps trying; phones pair once it connects. |
+| The machine serves a tunnel, runs on a fleet credential or holds a tunnel address | Open_Ru_bot Relay stays off here: (why). A relay token would make that tunnel go for good; use the relay on a machine signed in with `openmausbot login --relay`. |
+| Not signed in, or the sign-in expired | Open_Ru_bot Relay needs this machine signed in to a Open_Ru_bot account: `openmausbot login --relay` |
+| The control plane says no (rollout, blocked, switched off) | Open_Ru_bot Relay is not available for this machine right now. The server keeps working here; it asks again every half hour. |
+| The control plane does not answer | The Open_Ru_bot account service did not answer. The server keeps working here and keeps trying. |
+| The relay does not answer | Can't reach Open_Ru_bot Relay yet. The server keeps working here and keeps trying; phones pair once it connects. |
 
 The server log says `phone relay: connecting`, `phone relay: connected via
 relay2.openmausbot.com` and `phone relay: relay token …`. It redials at once,
 then backs off to a minute, moves to the next node on a restart or refusal, and
 renews its token hourly; sessions already open survive a token renewal. A phone
-that cannot reach the relay shows "Can't reach AgentSfera Relay right now. Trying
+that cannot reach the relay shows "Can't reach Open_Ru_bot Relay right now. Trying
 again…".
 
 ## Not yet

@@ -10,12 +10,12 @@ describe("openmausbot-docs skill guide", () => {
 
   it("mounts when the person asks about the app's own settings, and stays out of ordinary work", () => {
     for (const text of [
-      "Where does AgentSfera keep its bots?",
+      "Where does Open_Ru_bot keep its bots?",
       "how do I change the approval level for one bot",
-      "Open AgentSfera 的配置文件在哪",
+      "Open Open_Ru_bot 的配置文件在哪",
       "where are my bot's routines stored",
       "explain OMB settings for connected apps",
-      "AgentSfera 设置里记忆开关是什么意思",
+      "Open_Ru_bot 设置里记忆开关是什么意思",
     ]) {
       expect(ids(text), text).toContain("openmausbot-docs");
     }

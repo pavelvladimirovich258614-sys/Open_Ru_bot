@@ -12,6 +12,6 @@ describe("the window's name at boot", () => {
     const fetch = main.indexOf("bootstrapBrand()");
     expect(title).toBeGreaterThan(-1);
     expect(fetch).toBeGreaterThan(title);
-    expect(PRODUCT_NAME).toBe("AgentSfera");
+    expect(PRODUCT_NAME).toBe("Open_Ru_bot");
   });
 });

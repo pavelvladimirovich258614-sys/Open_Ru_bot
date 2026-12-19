@@ -23,7 +23,7 @@ export const PREVIEW_STREAM_LIBRARIES_COMMAND = "sudo env \"PATH=$PATH\" openmau
 /** What a container's operator sets to run its browser without Chrome's own sandbox. */
 export const PREVIEW_STREAM_SANDBOX_OFF = "OMB_BROWSER_SANDBOX=0";
 export const PREVIEW_STREAM_SANDBOX_STEPS_URL =
-  "https://github.com/pavelvladimirovich258614-sys/AgentSfera/blob/main/docs/deploy-vps.md#ubuntu-2404-browser-sandbox";
+  "https://github.com/pavelvladimirovich258614-sys/Open_Ru_bot/blob/main/docs/deploy-vps.md#ubuntu-2404-browser-sandbox";
 
 export type PreviewViewportSetting =
   | { readonly mode: "fill" }

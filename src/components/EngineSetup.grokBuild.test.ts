@@ -15,7 +15,7 @@ const grokBuild = (snapshot: InstanceInfo["snapshot"]): InstanceInfo => ({
   install: { docsUrl: "https://cursor.com/docs/api/sdk/typescript" },
 });
 const signedOut = grokBuild({ state: "available", authenticated: false, version: "1.5.3" });
-const missing = grokBuild({ state: "unavailable", reason: "Grok Build's engine files are missing from this install. Reinstall AgentSfera." });
+const missing = grokBuild({ state: "unavailable", reason: "Grok Build's engine files are missing from this install. Reinstall Open_Ru_bot." });
 
 const desktop = { platform: "darwin", openInstallTerminal: vi.fn(async () => true), remoteClient: { active: false } };
 const pairedDesktop = { ...desktop, remoteClient: { active: true } };

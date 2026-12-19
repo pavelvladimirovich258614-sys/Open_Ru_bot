@@ -128,7 +128,7 @@ describe("Publish in the chat's ⋯", () => {
     const menu = openMenu(bot);
     click(menu?.querySelector('[data-menu-key="publish"]'));
     click(document.querySelector('[data-sidebar-popover-submenu] [data-menu-key="publish:community"]'));
-    await vi.waitFor(() => expect(document.body.textContent).toContain("Sign in to AgentSfera to publish"));
+    await vi.waitFor(() => expect(document.body.textContent).toContain("Sign in to Open_Ru_bot to publish"));
     await settle();
     expect(calls().map(([path]) => path)).toEqual(["/api/share/export"]);
   });

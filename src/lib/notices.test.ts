@@ -69,7 +69,7 @@ it("the Grok Bot move is one the desktop keeps for its every page, as What's new
     CLOUD_OFFER_NOTICE, WHATS_NEW_NOTICE, ADPLUG_CARD_NOTICE]);
 });
 
-it("the AgentSfera Cloud popup comes after the notices to act on, ahead of What's new and every offer, and holds the queue while it waits", () => {
+it("the Open_Ru_bot Cloud popup comes after the notices to act on, ahead of What's new and every offer, and holds the queue while it waits", () => {
   const only = (more: Partial<NoticeFacts>): NoticeFacts => ({ ...facts(true, false, false, true, true, true, true, true), [MODELGO_CARD_NOTICE]: true, [CLOUD_OFFER_NOTICE]: true, ...more });
   expect(CLOUD_OFFER_NOTICE).toBe("cloud-offer-2026-12");
   expect(nextNotice(only({}), none)).toBe(CLOUD_OFFER_NOTICE);
@@ -219,7 +219,7 @@ it("a new install's first launch: What's new waits for the first reply, then is 
   expect(NOTICES as readonly string[]).not.toContain(MODELGO_OFFER_NOTICE);
 });
 
-it("Update AgentSfera on your phone goes right after the Grok Bot popup, ahead of every promotion, and holds an announcement card", () => {
+it("Update Open_Ru_bot on your phone goes right after the Grok Bot popup, ahead of every promotion, and holds an announcement card", () => {
   const all = (phone: boolean | null, grok: boolean | null = false) => facts(true, true, true, true, true, true, true, true, true, grok, phone);
   expect(nextNotice(all(true), none)).toBe(PHONE_UPDATE_NOTICE);
   expect(nextNotice(all(true, true), none), "the Grok Bot popup still goes first").toBe(GROK_MOVE_NOTICE);
@@ -231,7 +231,7 @@ it("Update AgentSfera on your phone goes right after the Grok Bot popup, ahead o
   expect(nextNotice(card, none, PHONE_UPDATE_NOTICE, true), "closed in its own launch: the card follows").toBe(ANNOUNCEMENT_NOTICE);
 });
 
-it("an Update AgentSfera on your phone dismissal is kept per phone, in short hints, all in one patch", () => {
+it("an Update Open_Ru_bot on your phone dismissal is kept per phone, in short hints, all in one patch", () => {
   expect(phoneUpdateHint("0f8c2a41-1111-4222-8333-444455556666")).toBe("phone-app-update:0f8c2a41");
   expect(phoneUpdateHint("0f8c2a41-1111-4222-8333-444455556666").length).toBeLessThanOrEqual(60);
   const ids = [phoneUpdateHint("aaaaaaaa-1"), phoneUpdateHint("bbbbbbbb-2")];

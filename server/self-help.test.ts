@@ -10,8 +10,8 @@ const routes = guideRoutes(shipped);
 
 describe("app_settings about", () => {
   it("names this version, gives no link, and carries the routes table when asked about nothing", () => {
-    const text = selfHelpAbout("0.1.195", "---\nname: openmausbot-docs\n---\n# AgentSfera, documented\n\nRead `~/.openmausbot/config.json`.\n\n## Where a question goes\n\n| Asks about | Page |\n| --- | --- |\n| Memory | `memory.md` |\n\n## Rules that hold everywhere\n\n- Read the file back.");
-    expect(text.split("\n")[0]).toBe("This is AgentSfera 0.1.195.");
+    const text = selfHelpAbout("0.1.195", "---\nname: openmausbot-docs\n---\n# Open_Ru_bot, documented\n\nRead `~/.openmausbot/config.json`.\n\n## Where a question goes\n\n| Asks about | Page |\n| --- | --- |\n| Memory | `memory.md` |\n\n## Rules that hold everywhere\n\n- Read the file back.");
+    expect(text.split("\n")[0]).toBe("This is Open_Ru_bot 0.1.195.");
     expect(text).not.toMatch(/https?:\/\//);
     expect(text).toContain("## Where a question goes\n\n| Asks about | Page |");
     expect(text).not.toContain("~/.openmausbot");

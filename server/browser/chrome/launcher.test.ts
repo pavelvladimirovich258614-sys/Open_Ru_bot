@@ -362,7 +362,7 @@ describe("the Chrome launcher", () => {
     const host = { ...real, exists: (path: string) => path.startsWith(root) && existsSync(path), list: (folder: string) => folder.startsWith(root) ? real.list(folder) : [] };
     const install = vi.fn(async () => { throw new Error("no download on the image"); });
     const common = { dataDir, env, platform: "linux" as const, arch: "x64", host, install, calibrate: async () => identity("158", "Not_A Brand"), screen: async () => ({ width: 1440, height: 900 }), sidecars: sidecars(), log: () => {}, checkLauncher: async () => {} };
-    // agent-browser's launcher, and AgentSfera's own driver (server/browser/engines.ts: no wrapper, a managed engine).
+    // agent-browser's launcher, and Open_Ru_bot's own driver (server/browser/engines.ts: no wrapper, a managed engine).
     const agentBrowser = new ChromeLauncher({ ...common, engine: () => ({ managed: true }) });
     const own = new ChromeLauncher({ ...common, engine: () => ({ managed: true }), wrapper: false });
     await agentBrowser.ready(headless(agentBrowser.env().AGENT_BROWSER_EXECUTABLE_PATH!));
@@ -374,7 +374,7 @@ describe("the Chrome launcher", () => {
   });
 
   it("changes nothing on OMB_BROWSER_LEGACY_SHELL=1", async () => {
-    const machine = mac({ env: { OMB_BROWSER_LEGACY_SHELL: "1", OMB_RESOURCES_PATH: "/Applications/AgentSfera.app/Contents/Resources" } });
+    const machine = mac({ env: { OMB_BROWSER_LEGACY_SHELL: "1", OMB_RESOURCES_PATH: "/Applications/Open_Ru_bot.app/Contents/Resources" } });
     const calibrate = vi.fn();
     const chrome = launcher(machine, { calibrate });
     expect(chrome.env()).toEqual({});

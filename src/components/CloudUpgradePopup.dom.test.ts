@@ -91,9 +91,9 @@ describe("the Cloud popup for someone with no plan", () => {
   it("has Don't show again only where it comes back", async () => {
     const view = { price: "Plans from $15 a month", credit: false };
     await act(async () => { root.render(createElement(CloudOfferPopup, { view, onBuy: calls.clicked, onDismiss: calls.dismiss })); });
-    expect([...popup()!.querySelectorAll("button")].map(item => item.textContent || item.getAttribute("aria-label"))).toEqual(["Get AgentSfera Cloud", "Not now", "Close"]);
+    expect([...popup()!.querySelectorAll("button")].map(item => item.textContent || item.getAttribute("aria-label"))).toEqual(["Get Open_Ru_bot Cloud", "Not now", "Close"]);
     await act(async () => { root.render(createElement(CloudOfferPopup, { view, onBuy: calls.clicked, onDismiss: calls.dismiss, onNever: calls.never })); });
-    expect(popup()?.textContent).toBe("Keep your bots working with AgentSfera CloudYour bots keep running when this computer is off or asleepReach them from your phone, wherever you areNothing to set up: we run it for youPlans from $15 a monthGet AgentSfera CloudNot nowDon't show again");
+    expect(popup()?.textContent).toBe("Keep your bots working with Open_Ru_bot CloudYour bots keep running when this computer is off or asleepReach them from your phone, wherever you areNothing to set up: we run it for youPlans from $15 a monthGet Open_Ru_bot CloudNot nowDon't show again");
     await click(button("Don't show again"));
     expect(calls.never).toHaveBeenCalledOnce(); expect(calls.clicked).not.toHaveBeenCalled();
   });

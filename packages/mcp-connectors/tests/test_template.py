@@ -5,9 +5,9 @@ import json
 import pytest
 
 from helpers import call_tool, list_tools
-from agentsfera_mcp.runtime import ConfigError
-from agentsfera_mcp.template.client import TOKEN_ENV, ExampleClient
-from agentsfera_mcp.template.server import build_server
+from openrubot_mcp.runtime import ConfigError
+from openrubot_mcp.template.client import TOKEN_ENV, ExampleClient
+from openrubot_mcp.template.server import build_server
 
 
 def test_template_server_registers_example_tools():

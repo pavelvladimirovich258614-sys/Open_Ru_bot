@@ -86,9 +86,10 @@ export const phoneLinkShouldSleep = (state) =>
 /** A computer upgraded from the old brand keeps its paired devices in the legacy folder until the branded one exists. */
 function companionDir(env, home) {
   if (env.OMB_COMPANION_DIR) return env.OMB_COMPANION_DIR;
-  const branded = path.join(home, ".agentsfera-companion");
-  const legacy = path.join(home, ".openmausbot-companion");
-  return !fs.existsSync(branded) && fs.existsSync(legacy) ? legacy : branded;
+  const branded = path.join(home, ".openrubot-companion");
+  if (fs.existsSync(branded)) return branded;
+  const legacy = [".agentsfera-companion", ".openmausbot-companion"].map((name) => path.join(home, name)).find((dir) => fs.existsSync(dir));
+  return legacy ?? branded;
 }
 
 export const companionDevicesFile = (env = process.env, home = os.homedir()) =>

@@ -29,7 +29,7 @@ async function post(session: SessionRecord) {
   return { ...reply, openPairing };
 }
 
-describe("the one-click page for AgentSfera", () => {
+describe("the one-click page for Open_Ru_bot", () => {
   it("asks someone not signed in to sign in, without naming the server's host", async () => {
     const query = new URLSearchParams({ challenge, id: EXTENSION_ID, installation: `mbx_${"A".repeat(22)}` });
     const req = { method: "GET", headers: { host: HOST } } as unknown as IncomingMessage;
@@ -63,7 +63,7 @@ describe("the one-click page for AgentSfera", () => {
     expect(sent.openPairing).not.toHaveBeenCalled();
   });
 
-  it("makes no code for a copy of AgentSfera's own session, which would sign another copy in", async () => {
+  it("makes no code for a copy of Open_Ru_bot's own session, which would sign another copy in", async () => {
     const sent = await post({ ...owner, installation: `mbx_${"B".repeat(22)}` });
     expect(sent.status).toBe(403);
     expect(sent.openPairing).not.toHaveBeenCalled();

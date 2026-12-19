@@ -69,7 +69,7 @@ afterEach(() => { act(() => root.unmount()); host.remove(); delete (window as un
 describe("the missed-runs line", () => {
   it("someone with no Cloud: the count, why, what a Cloud does, Add a Cloud and Not now", async () => {
     await render();
-    expect(line()!.textContent).toBe("3 scheduled runs were missed in the last 7 days because this computer was asleep or АгентСфера was not running. "
+    expect(line()!.textContent).toBe("3 scheduled runs were missed in the last 7 days because this computer was asleep or Open_Ru_bot was not running. "
       + "A Cloud runs your automations while this computer is off. Add a Cloud Not now");
     expect(vi.mocked(track).mock.calls).toEqual([["missed_runs_line", { action: "shown" }]]);
     await act(async () => line()!.querySelector<HTMLElement>("[data-missed-runs-add]")!.click());
@@ -80,7 +80,7 @@ describe("the missed-runs line", () => {
   it("one run in the singular; signed in with no plan sees it too", async () => {
     facts.account = { status: "connected", account: { id: "a", email: "person@example.test" }, entitlement: { plan: "free", status: "inactive", expiresAt: null, version: 1 } };
     await render({ runs: [missed(1, { skipped: undefined, scheduledFor: Date.now() - 3 * HOUR })] });
-    expect(line()!.textContent).toMatch(/^1 scheduled run was missed in the last 7 days because this computer was asleep or АгентСфера was not running\. A Cloud runs/);
+    expect(line()!.textContent).toMatch(/^1 scheduled run was missed in the last 7 days because this computer was asleep or Open_Ru_bot was not running\. A Cloud runs/);
   });
 
   it("Not now hides it for good: saved in the workspace record, and not shown again once that record says so", async () => {

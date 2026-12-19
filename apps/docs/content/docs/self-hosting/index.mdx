@@ -1,44 +1,44 @@
 ---
-title: Self-hosting AgentSfera
+title: Self-hosting Open_Ru_bot
 description: Run the harness and desktop app on infrastructure you control.
 icon: Server
 ---
 
-AgentSfera is local-first by default: the harness listens on loopback, agent CLIs run on your machine, and application state lives under `~/.agentsfera`.
+Open_Ru_bot is local-first by default: the harness listens on loopback, agent CLIs run on your machine, and application state lives under `~/.openrubot`.
 
 <Callout type="info" title="Hosted services are off by default in this edition">
-  Self-hosting needs no cloud account. AgentSfera Cloud, Cloud computers, the account and relay services, the paid Server plan and the connected-server option described on these pages belong to the upstream hosted service and are disabled by default in this edition; they are reachable only for compatibility when you set `OMB_CLOUD_SERVICES=1`. Run the server yourself — your own domain with Docker and Caddy, Tailscale, or npm with a systemd service, as below.
+  Self-hosting needs no cloud account. Open_Ru_bot Cloud, Cloud computers, the account and relay services, the paid Server plan and the connected-server option described on these pages belong to the upstream hosted service and are disabled by default in this edition; they are reachable only for compatibility when you set `OMB_CLOUD_SERVICES=1`. Run the server yourself — your own domain with Docker and Caddy, Tailscale, or npm with a systemd service, as below.
 </Callout>
 
-If you only want to use a remote Docker desktop while AgentSfera and its agents stay on your current computer, follow [Your own VPS (BYO)](/docs/computers/byo-vps) instead.
+If you only want to use a remote Docker desktop while Open_Ru_bot and its agents stay on your current computer, follow [Your own VPS (BYO)](/docs/computers/byo-vps) instead.
 
 ## From the desktop app, with no terminal
 
 If this computer can already sign in to a Mac or Linux machine with SSH (a Mac mini at home, a Linux box, a VPS), open **Settings → Devices → Add a device → Your own server**, pick the machine from your SSH config or type `user@address`, and choose **Set up**. The app:
 
 1. checks the machine (Linux or macOS, 64-bit, 1 GB free, `curl`, `tar` and a systemd user session on Linux) and says plainly when it can't be used;
-2. installs Node.js and AgentSfera in `~/.agentsfera-server` on that machine, with no root, Docker or domain;
+2. installs Node.js and Open_Ru_bot in `~/.openrubot-server` on that machine, with no root, Docker or domain;
 3. keeps it running as you: a systemd user unit on Linux, a LaunchAgent on macOS;
 4. connects through an SSH tunnel it keeps open, and pairs itself, so nothing on that machine is opened to the network.
 
-Running it again repairs the install. The server's row in **Devices** has **Update** (goes back to the old version if the new one doesn't start), **Uninstall** (your data stays) and **Reconnect**. On Linux, if the last screen asks for it, run `sudo loginctl enable-linger <you>` once on that machine so the server keeps running when neither you nor this app is signed in there. [Self-hosting in the repository](https://github.com/pavelvladimirovich258614-sys/AgentSfera/blob/main/docs/self-hosting.md#from-the-desktop-app-with-no-terminal) lists every file it writes.
+Running it again repairs the install. The server's row in **Devices** has **Update** (goes back to the old version if the new one doesn't start), **Uninstall** (your data stays) and **Reconnect**. On Linux, if the last screen asks for it, run `sudo loginctl enable-linger <you>` once on that machine so the server keeps running when neither you nor this app is signed in there. [Self-hosting in the repository](https://github.com/pavelvladimirovich258614-sys/Open_Ru_bot/blob/main/docs/self-hosting.md#from-the-desktop-app-with-no-terminal) lists every file it writes.
 
 ## On a server, with one command
 
-On a fresh Ubuntu 22.04 or 24.04 server (x86-64) with a domain name pointing at it, the installer checks the server, installs AgentSfera with Docker under `/opt/openmausbot` and ends with HTTPS on your domain:
+On a fresh Ubuntu 22.04 or 24.04 server (x86-64) with a domain name pointing at it, the installer checks the server, installs Open_Ru_bot with Docker under `/opt/openmausbot` and ends with HTTPS on your domain:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/pavelvladimirovich258614-sys/AgentSfera/main/deploy/install.sh | sudo sh -s -- --domain maus.example.com
+curl -fsSL https://raw.githubusercontent.com/pavelvladimirovich258614-sys/Open_Ru_bot/main/deploy/install.sh | sudo sh -s -- --domain maus.example.com
 ```
 
 Add `--check` to only check the server; it changes nothing. Run the command again to update or repair, and `--uninstall` to stop the server while keeping your data. [Deploy on a VPS](/docs/self-hosting/deploy-vps#quick-start-one-command-on-your-own-domain) lists every check, the files it writes and how the first admin signs in.
 
-**Who needs it:** you need no licence and no cloud account to self-host for yourself or to run the open-source core (Apache 2.0). A team or company needs the Server plan's licence only to run the business features in production: Installations and hosted sign-in, budgets, your own prices, your brand and seats (company sign-in is planned). The Server plan and its connected-server connector belong to the upstream hosted service; they are disabled by default in this edition along with AgentSfera Cloud, and are not required for self-hosting. See [Who needs it](/docs/self-hosting/server-plan#who-needs-it) and [LICENSING.md](https://github.com/pavelvladimirovich258614-sys/AgentSfera/blob/main/LICENSING.md).
+**Who needs it:** you need no licence and no cloud account to self-host for yourself or to run the open-source core (Apache 2.0). A team or company needs the Server plan's licence only to run the business features in production: Installations and hosted sign-in, budgets, your own prices, your brand and seats (company sign-in is planned). The Server plan and its connected-server connector belong to the upstream hosted service; they are disabled by default in this edition along with Open_Ru_bot Cloud, and are not required for self-hosting. See [Who needs it](/docs/self-hosting/server-plan#who-needs-it) and [LICENSING.md](https://github.com/pavelvladimirovich258614-sys/Open_Ru_bot/blob/main/LICENSING.md).
 
 ## On your own computer, or by hand
 
-1. Run AgentSfera on your personal macOS, Windows, or Ubuntu computer.
-2. Install and authenticate the agent CLIs you want to use separately; the npm AgentSfera package does not include them. Use the same operating-system account for setup and the running server.
+1. Run Open_Ru_bot on your personal macOS, Windows, or Ubuntu computer.
+2. Install and authenticate the agent CLIs you want to use separately; the npm Open_Ru_bot package does not include them. Use the same operating-system account for setup and the running server.
 3. Add optional third-party keys only for the services you need.
 4. Keep the harness on loopback.
 5. Use it from other devices by pairing them. `openmausbot serve` prints one pairing link for the way in you choose; paste it into the desktop app under **＋ → Connect to another computer**, open it in a browser, or scan its QR with a phone.
@@ -55,20 +55,20 @@ A code works once, for 10 minutes. `npx openmausbot pair` makes another, and `np
 
 For a Linux service, the VPS guide covers [account setup](/docs/self-hosting/deploy-vps#before-you-start), [browser installation](/docs/self-hosting/deploy-vps#give-the-bots-a-browser-optional), and [unattended startup](/docs/self-hosting/deploy-vps#keep-it-running). Installing browser libraries as administrator still requires installing the browser in the service user's home. The service runs an installed, chosen release; upgrading it is an explicit step.
 
-Stop the server before a filesystem backup. Application state under `.agentsfera` (or your `OMB_DATA_DIR`) is only part of a complete backup: preserve the service user's engine credentials, browser state, and external workspaces too. See [Data and backups](/docs/self-hosting/data-and-backups).
+Stop the server before a filesystem backup. Application state under `.openrubot` (or your `OMB_DATA_DIR`) is only part of a complete backup: preserve the service user's engine credentials, browser state, and external workspaces too. See [Data and backups](/docs/self-hosting/data-and-backups).
 
 ## What is still third party
 
-Self-hosting AgentSfera does not self-host every service it talks to. A standalone server, or its web UI, contacts these:
+Self-hosting Open_Ru_bot does not self-host every service it talks to. A standalone server, or its web UI, contacts these:
 
 - Agent providers authenticate and bill through their own CLI or API.
-- Composio owns connected-app OAuth grants. AgentSfera's connected-apps service serves only the desktop app and AgentSfera's Clouds; a server you run yourself needs your own Composio project key, in **Settings → AI → Other services**.
-- The upstream AgentSfera account service (`accounts.openmausbot.com`, disabled unless `OMB_CLOUD_SERVICES=1`) sends emailed sign-in codes unless you set your own mail server (`OMB_SIGNIN_SMTP_URL`), reserves the `serve --tunnel` address, and signs a server in to AgentSfera Relay for phones (`OMB_PHONE_RELAY`).
+- Composio owns connected-app OAuth grants. Open_Ru_bot's connected-apps service serves only the desktop app and Open_Ru_bot's Clouds; a server you run yourself needs your own Composio project key, in **Settings → AI → Other services**.
+- The upstream Open_Ru_bot account service (`accounts.openmausbot.com`, disabled unless `OMB_CLOUD_SERVICES=1`) sends emailed sign-in codes unless you set your own mail server (`OMB_SIGNIN_SMTP_URL`), reserves the `serve --tunnel` address, and signs a server in to Open_Ru_bot Relay for phones (`OMB_PHONE_RELAY`).
 - Cloudflare carries path A's traffic when the upstream account service is enabled: `serve --tunnel` is a Cloudflare tunnel.
 - GitHub answers the server's update check when you ask for one, and by default serves the model list, refreshed about hourly (`OMB_DISABLE_MODEL_MANIFEST_FETCH=1` turns it off). The announcements feed is off by default in this edition (`OMB_DISABLE_ANNOUNCEMENTS=0` enables it, `OMB_DISABLE_ANNOUNCEMENTS=1` stops it). The desktop app's automatic updates are also off until the first verified release (`OMB_AUTO_UPDATE=1` enables them).
-- PostHog receives nothing by default in this edition. Usage data from the web UI and the server's daily check-in are opt-in, off unless turned on under **Settings → Privacy** (or with `privacy.usageData` / `privacy.dailyCheckin` = `true` in `config.json`). `OMB_TELEMETRY=0` (also `false`, `off`, `no`) or `DO_NOT_TRACK=1` forces usage data off for every page of the server; `OMB_DAILY_CHECKIN=0` forces the check-in off. `OMB_OFF_THE_GRID=1` turns on the hard stop for everything AgentSfera sends about the people using the server. [Privacy and usage data](/docs/security/analytics) lists what is sent.
+- PostHog receives nothing by default in this edition. Usage data from the web UI and the server's daily check-in are opt-in, off unless turned on under **Settings → Privacy** (or with `privacy.usageData` / `privacy.dailyCheckin` = `true` in `config.json`). `OMB_TELEMETRY=0` (also `false`, `off`, `no`) or `DO_NOT_TRACK=1` forces usage data off for every page of the server; `OMB_DAILY_CHECKIN=0` forces the check-in off. `OMB_OFF_THE_GRID=1` turns on the hard stop for everything Open_Ru_bot sends about the people using the server. [Privacy and usage data](/docs/security/analytics) lists what is sent.
 - The npm registry serves engine installs and a Codex version check; on an npm install, Google's `storage.googleapis.com` serves the bots' Chrome for Testing.
-- AgentSfera's own page publishing and sharing to the community go through the upstream hosted service from a Cloud or the desktop app only (disabled by default in this edition); a standalone server does not offer them.
+- Open_Ru_bot's own page publishing and sharing to the community go through the upstream hosted service from a Cloud or the desktop app only (disabled by default in this edition); a standalone server does not offer them.
 - Boat owns managed cloud computers; cloud computers are off by default with the upstream hosted services.
 - ElevenLabs or Fish Audio synthesizes speech when its hosted voice engine is enabled. On Windows and Linux, Fish Audio also turns what you say into text for Take turns calls and dictation.
 

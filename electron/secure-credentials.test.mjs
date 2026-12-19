@@ -141,7 +141,7 @@ describe("installCredentialStoreIpc", () => {
       dialog: { showMessageBox: vi.fn(async () => ({ response: 0 })) },
       windowFor: () => null,
       t: (key) => key,
-      appName: () => "AgentSfera",
+      appName: () => "Open_Ru_bot",
       unreadable: () => true,
       quitting: () => false,
       moveAside: vi.fn(),

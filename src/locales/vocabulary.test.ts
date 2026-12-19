@@ -9,11 +9,11 @@ import en from "./en.json";
 import { locales } from "./index";
 
 const RETIRED: ReadonlyArray<readonly [string, RegExp, string]> = [
-  ["OMB Cloud", /OMB Cloud/i, "AgentSfera Cloud"],
-  ["OpenAgentSfera Cloud", /OpenAgentSfera Cloud/i, "AgentSfera Cloud"],
-  ["AgentSfera Pro", /AgentSfera Pro\b/, "AgentSfera Cloud"],
+  ["OMB Cloud", /OMB Cloud/i, "Open_Ru_bot Cloud"],
+  ["OpenOpen_Ru_bot Cloud", /OpenOpen_Ru_bot Cloud/i, "Open_Ru_bot Cloud"],
+  ["Open_Ru_bot Pro", /Open_Ru_bot Pro\b/, "Open_Ru_bot Cloud"],
   // \b before "_" fails, so environment names such as OMB_PUBLIC_IPV4 pass.
-  ["OMB", /\bOMB\b/, "AgentSfera"],
+  ["OMB", /\bOMB\b/, "Open_Ru_bot"],
   ["Cloud box", /Cloud box/i, "cloud desktop"],
   ["Hosted desktop", /Hosted desktop/i, "cloud desktop"],
   ["Cloud VM", /Cloud VM/i, "cloud desktop"],
@@ -105,7 +105,7 @@ const allows = (entry: (typeof ALLOWED)[number], finding: { file: string; text: 
   entry.file === finding.file && (entry.snippet === undefined || finding.text.includes(entry.snippet));
 
 describe("one name per thing", () => {
-  it("English copy uses AgentSfera Cloud, the Cloud, Cloud desktop, This computer and Plan page", () => {
+  it("English copy uses Open_Ru_bot Cloud, the Cloud, Cloud desktop, This computer and Plan page", () => {
     const offending = Object.entries(en as Record<string, string>)
       .filter(([key]) => !PENDING_KEY_PREFIXES.some((prefix) => key.startsWith(prefix)) && !Object.hasOwn(EN_ALLOWED, key))
       // English keys are UI copy, so lower-case "boat" counts too.
@@ -113,13 +113,13 @@ describe("one name per thing", () => {
     expect(offending).toEqual([]);
   });
 
-  const productNames = RETIRED.filter(([, , use]) => use === "AgentSfera Cloud");
-  it("translations never show OMB, T3 or an old name for AgentSfera Cloud, keep its name as it is, and say Boat only where the English doess", () => {
+  const productNames = RETIRED.filter(([, , use]) => use === "Open_Ru_bot Cloud");
+  it("translations never show OMB, T3 or an old name for Open_Ru_bot Cloud, keep its name as it is, and say Boat only where the English doess", () => {
     const offending = Object.entries(locales).filter(([code]) => code !== "en").flatMap(([code, pack]) =>
       Object.entries(pack)
         .filter(([key]) => !PENDING_KEY_PREFIXES.some((prefix) => key.startsWith(prefix)))
         .filter(([key, value]) => /\bOMB\b|\bT3\b/.test(value!) || productNames.some(([, pattern]) => pattern.test(value!))
-          || (/AgentSfera Cloud/.test((en as Record<string, string>)[key]!) && !/AgentSfera Cloud/.test(value!))
+          || (/Open_Ru_bot Cloud/.test((en as Record<string, string>)[key]!) && !/Open_Ru_bot Cloud/.test(value!))
           || (/boat/i.test(value!) && !/\bboats?\b/i.test((en as Record<string, string>)[key]!)))
         .map(([key]) => `${code}: ${key}`));
     expect([...new Set(offending)]).toEqual([]);
@@ -138,8 +138,8 @@ describe("one name per thing", () => {
     expect(staleKeys).toEqual([]);
   });
 
-  it("the public docs name AgentSfera Cloud and the Cloud as the app does", () => {
-    const names = new Set(["OMB Cloud", "OpenAgentSfera Cloud", "AgentSfera Pro", "Connect to my Cloud", "your Cloud", "my Cloud"]);
+  it("the public docs name Open_Ru_bot Cloud and the Cloud as the app does", () => {
+    const names = new Set(["OMB Cloud", "OpenOpen_Ru_bot Cloud", "Open_Ru_bot Pro", "Connect to my Cloud", "your Cloud", "my Cloud"]);
     const cloudNames = RETIRED.filter(([word]) => names.has(word));
     const pages = (dir: string): string[] => readdirSync(dir).flatMap((name) => {
       const path = join(dir, name);
@@ -186,14 +186,14 @@ describe("one name per thing", () => {
 
   it("the check catches each retired word, and lets own-key Boat and env names through", () => {
     for (const bad of [
-      "Sign in to OMB Cloud", "Sign in to OpenAgentSfera Cloud", "Get OpenAgentSfera Pro", "AgentSfera Pro plans",
+      "Sign in to OMB Cloud", "Sign in to OpenOpen_Ru_bot Cloud", "Get OpenOpen_Ru_bot Pro", "Open_Ru_bot Pro plans",
       "restart OMB", "Cloud box", "Hosted desktop", "Run it in its cloud VM", "Boat cloud runner",
       "Open your Cloud dashboard", "Connect to my Cloud", "Your Cloud is ready", "Let my Cloud use this Mac",
       "Local (this computer)", "Choose Cloud to wake", "Auto, Cloud or Browser", "including one from T3",
       "Auto uses this Boat", "New Boat computer",
     ]) expect(retiredIn(bad), bad).not.toEqual([]);
     for (const good of [
-      "Sign in to AgentSfera Cloud", "Pro active · verified by AgentSfera Cloud", "Restart AgentSfera", "locked by another AgentSfera process",
+      "Sign in to Open_Ru_bot Cloud", "Pro active · verified by Open_Ru_bot Cloud", "Restart Open_Ru_bot", "locked by another Open_Ru_bot process",
       "set OMB_PUBLIC_IPV4", "Open My Cloud", "Open the Cloud", "Choose Cloud desktop to wake", "Auto, Cloud desktop or Browser",
       "Included with your Cloud plan", "Add a Boat API key in Settings → API keys", "Connect Boat", "Check boat.dev",
       "Bots here can get their own cloud desktops from Boat, a paid service", "Cloud desktops by Boat",

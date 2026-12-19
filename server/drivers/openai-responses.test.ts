@@ -608,7 +608,7 @@ describe("what Responses can answer", () => {
     expect(continuation.path).toContain("/responses");
     expect(continuation.body.input.at(-1)).toEqual({
       role: "user",
-      content: "[AgentSfera: your reply was cut at the output limit. Continue exactly where you stopped.]",
+      content: "[Open_Ru_bot: your reply was cut at the output limit. Continue exactly where you stopped.]",
     });
     expect(textOf(seen, "assistant_text")).toBe("Half and half.");
   });
@@ -635,7 +635,7 @@ describe("what Responses can answer", () => {
     expect(continuation.body.input.filter((item: any) => item.type === "reasoning")).toEqual([reasoningItem()]);
     expect(continuation.body.input.at(-1)).toEqual({
       role: "user",
-      content: "[AgentSfera: your reply was cut at the output limit. Continue exactly where you stopped.]",
+      content: "[Open_Ru_bot: your reply was cut at the output limit. Continue exactly where you stopped.]",
     });
     expect(textOf(seen, "assistant_text")).toBe("Done.");
     expect(textOf(seen, "reasoning_text")).toBe("Thinking it over.");

@@ -26,7 +26,7 @@ def fake_moysklad():
 
 
 def test_main_runs_stdio_without_banner(monkeypatch):
-    entry = importlib.import_module("agentsfera_mcp.moysklad.__main__")
+    entry = importlib.import_module("openrubot_mcp.moysklad.__main__")
     calls = []
     monkeypatch.setattr(entry.mcp, "run", lambda **kwargs: calls.append(kwargs))
     entry.main()
@@ -43,7 +43,7 @@ def test_python_module_starts_over_stdio_and_calls_tool(fake_moysklad):
     async def session():
         transport = StdioTransport(
             command=sys.executable,
-            args=["-m", "agentsfera_mcp.moysklad"],
+            args=["-m", "openrubot_mcp.moysklad"],
             env=env,
             cwd=str(SRC_DIR),
             keep_alive=False,

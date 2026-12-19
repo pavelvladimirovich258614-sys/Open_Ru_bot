@@ -318,16 +318,16 @@ describe("MCP tool execution", () => {
 
     await expect(handleToolCall("update_bot_profile", {
       bot_id: "bot-1", name: "Mira",
-    }, fetcher)).rejects.toThrow("AgentSfera did not return the updated bot");
+    }, fetcher)).rejects.toThrow("Open_Ru_bot did not return the updated bot");
     await expect(handleToolCall("update_channel", {
       channel_id: "channel-1", name: "Launch",
-    }, fetcher)).rejects.toThrow("AgentSfera did not return the updated channel");
+    }, fetcher)).rejects.toThrow("Open_Ru_bot did not return the updated channel");
     await expect(handleToolCall("create_task", {
       target_type: "bot", target_id: "bot-1", title: "Fresh",
-    }, fetcher)).rejects.toThrow("AgentSfera did not return the created task");
+    }, fetcher)).rejects.toThrow("Open_Ru_bot did not return the created task");
     await expect(handleToolCall("rename_task", {
       target_type: "bot", target_id: "bot-1", task_id: "task-1", title: "Renamed",
-    }, fetcher)).rejects.toThrow("AgentSfera did not return the renamed task");
+    }, fetcher)).rejects.toThrow("Open_Ru_bot did not return the renamed task");
   });
 
   it("returns the created task and a retry warning when the server ignores send_id", async () => {
@@ -672,12 +672,12 @@ describe("waiting on a conversation's job", () => {
   it("names an older server that cannot report a job, and a conversation that is gone as gone", async () => {
     const answering = (body: string) => vi.fn(async (path: string) => {
       if (path === "/api/bots?messages=0") return bot();
-      throw new OpenMausBotApiError(404, `AgentSfera API error (404): ${body}`);
+      throw new OpenMausBotApiError(404, `Open_Ru_bot API error (404): ${body}`);
     });
     await expect(handleToolCall("wait_for_conversation", { target_type: "bot", target_id: "bot-1" }, answering("not found")))
       .rejects.toThrow("cannot report a conversation's job");
     await expect(handleToolCall("wait_for_conversation", { target_type: "bot", target_id: "bot-1" }, answering('{"error":"no such conversation"}')))
-      .rejects.toThrow('AgentSfera API error (404): {"error":"no such conversation"}');
+      .rejects.toThrow('Open_Ru_bot API error (404): {"error":"no such conversation"}');
   });
 
   it("sends with the caller's send id, returns the receipt, and refuses a malformed id before sending", async () => {
@@ -792,14 +792,14 @@ describe("connection security and discovery", () => {
     rmSync(dir, { recursive: true, force: true });
   });
 
-  it("refuses a recorded port that is not AgentSfera before sending the bearer", async () => {
+  it("refuses a recorded port that is not Open_Ru_bot before sending the bearer", async () => {
     const dir = listenDir("http://127.0.0.1:18799");
     process.env.OPENMAUSBOT_TOKEN = "proxy-token";
     globalThis.fetch = vi.fn(async (_url: any, options: any) => {
       expect(new Headers(options?.headers).get("Authorization")).toBeNull();
       return new Response("nope", { status: 200, headers: { "content-type": "text/plain" } });
     }) as any;
-    await expect(resolveBaseUrl(dir)).rejects.toThrow("not AgentSfera");
+    await expect(resolveBaseUrl(dir)).rejects.toThrow("not Open_Ru_bot");
     expect(globalThis.fetch).toHaveBeenCalledOnce();
     rmSync(dir, { recursive: true, force: true });
   });

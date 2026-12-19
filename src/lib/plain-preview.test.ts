@@ -4,7 +4,7 @@ import { plainPreviewText } from "./plain-preview";
 describe("plainPreviewText", () => {
   it.each([
     ["I added the **cover card** to the deck (11 slides).", "I added the cover card to the deck (11 slides)."],
-    ["I read **[Prudctual/AgentSfera](https://github.com/Prudctual/AgentSfera)** and the issues.", "I read Prudctual/AgentSfera and the issues."],
+    ["I read **[Prudctual/Open_Ru_bot](https://github.com/Prudctual/Open_Ru_bot)** and the issues.", "I read Prudctual/Open_Ru_bot and the issues."],
     ["See [the guide](https://example.com/a_(b)) first", "See the guide first"],
     ["![chart](/api/attachments/chart.png) is attached", "chart is attached"],
     ["Open <https://example.com/x> now", "Open https://example.com/x now"],
@@ -52,7 +52,7 @@ describe("plainPreviewText", () => {
   });
 
   it("keeps right-to-left text and its own punctuation", () => {
-    expect(plainPreviewText("قرأت تفاصيل **[Prudctual/AgentSfera](https://github.com/x)** مستودعك")).toBe("قرأت تفاصيل Prudctual/AgentSfera مستودعك");
+    expect(plainPreviewText("قرأت تفاصيل **[Prudctual/Open_Ru_bot](https://github.com/x)** مستودعك")).toBe("قرأت تفاصيل Prudctual/Open_Ru_bot مستودعك");
   });
 
   it("folds every line break and run of spaces into one line", () => {

@@ -1,6 +1,6 @@
 # Plan: Remote Workspace
 
-Run the AgentSfera server anywhere; connect from the desktop app, any
+Run the Open_Ru_bot server anywhere; connect from the desktop app, any
 browser, or the phone — with real authentication instead of the loopback
 trust model.
 

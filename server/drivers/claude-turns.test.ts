@@ -259,7 +259,7 @@ describe("ClaudeDriver turns (fake CLI)", () => {
     ]);
   };
 
-  it("keeps AgentSfera's own computer and browser screenshots out of the chat, and a custom tool's in", async () => {
+  it("keeps Open_Ru_bot's own computer and browser screenshots out of the chat, and a custom tool's in", async () => {
     await fx.create(undefined, { FAKE_CLAUDE_TOOL_CALLS: screenCalls() });
     const mount = { command: process.execPath, args: ["fixture-screen"], env: {} };
     await fx.instance.adapter.sendTurn({ threadId: "t-own-screen", text: "look at the screen",
@@ -270,7 +270,7 @@ describe("ClaudeDriver turns (fake CLI)", () => {
     ]);
   });
 
-  it("keeps a screenshot from a same-named server AgentSfera did not mount this turn", async () => {
+  it("keeps a screenshot from a same-named server Open_Ru_bot did not mount this turn", async () => {
     await fx.create(undefined, { FAKE_CLAUDE_TOOL_CALLS: screenCalls() });
     await fx.instance.adapter.sendTurn({ threadId: "t-unmounted-screen", text: "look at the screen" });
     await fx.recorder.until((e) => e.type === "turn.completed");

@@ -17,8 +17,8 @@ from fake_yclients import (
     FakeYClientsServer,
 )
 from helpers import call_tool, list_tools
-from agentsfera_mcp.yclients.client import YClientsClient
-from agentsfera_mcp.yclients.server import build_server
+from openrubot_mcp.yclients.client import YClientsClient
+from openrubot_mcp.yclients.server import build_server
 
 ALL_TOOLS = {
     "yclients_get_company",

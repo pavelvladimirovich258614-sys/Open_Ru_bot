@@ -6,13 +6,13 @@ import socket
 import pytest
 
 from fake_bitrix24 import CREATED_LEAD_ID, TEST_WEBHOOK_SECRET, FakeBitrix24Server
-from agentsfera_mcp.bitrix24.client import (
+from openrubot_mcp.bitrix24.client import (
     DEAL_LIST_SELECT,
     TASK_LIST_SELECT,
     WEBHOOK_URL_ENV,
     Bitrix24Client,
 )
-from agentsfera_mcp.runtime import USER_AGENT, ConfigError, ConnectorError
+from openrubot_mcp.runtime import USER_AGENT, ConfigError, ConnectorError
 
 
 @pytest.fixture

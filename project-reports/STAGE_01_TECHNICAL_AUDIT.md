@@ -27,7 +27,7 @@
 
 - Рабочая директория: `D:/AI/OpenMausBot-RU`; `git status` — `nothing to commit, working tree clean` (на момент начала; после работы добавлен только неотслеживаемый `project-reports/`).
 - Ветка: `russian-edition` → `b121c5e` «Show and tell: recording mode (triple-tap ⌃) (#9741)»; `main` и `origin/main` → `b121c5e`.
-- `origin`: `https://github.com/pavelvladimirovich258614-sys/AgentSfera.git`; `upstream`: `https://github.com/milind-soni/OpenMausBot.git`.
+- `origin`: `https://github.com/pavelvladimirovich258614-sys/Open_Ru_bot.git`; `upstream`: `https://github.com/milind-soni/OpenMausBot.git`.
 - `git worktree list`: основное дерево `D:/AI/OpenMausBot-RU` (`russian-edition`) и дерево CLODEx `C:/Users/vin-m/.clodex-code/worktrees/OpenMausBot-RU/clodex-03855520-...` (ветка `clodex/03855520/...`) — не использовалось, не изменялось, не удалялось.
 - `git stash`: пусто. Отслеживаемых файлов: 11 904.
 - Локальные настройки: `.npmrc` в `.git/info/exclude` (store/cache/electron на `D:/AI/_cache/openmausbot-ru`); `core.hooksPath=scripts/git-hooks` (установлен скриптом `prepare`).

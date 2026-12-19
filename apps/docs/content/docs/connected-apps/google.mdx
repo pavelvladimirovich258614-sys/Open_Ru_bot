@@ -4,7 +4,7 @@ description: Connect Gmail, Calendar, Drive and other Google services through Go
 icon: Mail
 ---
 
-The **Google** card in **Apps** connects your bots to Google's own MCP servers. You sign in to Google once, and every service you turn on uses that sign-in. AgentSfera adds no Gmail, Calendar or Drive tools of its own: the tools your bots see are the ones Google publishes.
+The **Google** card in **Apps** connects your bots to Google's own MCP servers. You sign in to Google once, and every service you turn on uses that sign-in. Open_Ru_bot adds no Gmail, Calendar or Drive tools of its own: the tools your bots see are the ones Google publishes.
 
 The services on the card are Gmail, Calendar, Drive, Docs, Sheets, Slides, Tasks, Chat and Contacts. Each one has its own switch.
 
@@ -21,9 +21,9 @@ The Google card is separate from the Gmail and Google Calendar tiles that connec
 
 ## What the built-in Google app can and can't do
 
-One-click sign-in with AgentSfera's own Google app is for **personal AgentSfera Clouds**. On the Cloud, choose **Connect**, allow access on Google's page, then choose **Continue** on AgentSfera's page, and you're back on the Cloud. There's nothing to set up in Google Cloud. The desktop app, self-hosted servers and Team Clouds use your own Google app instead, as described below.
+One-click sign-in with Open_Ru_bot's own Google app is for **personal Open_Ru_bot Clouds**. On the Cloud, choose **Connect**, allow access on Google's page, then choose **Continue** on Open_Ru_bot's page, and you're back on the Cloud. There's nothing to set up in Google Cloud. The desktop app, self-hosted servers and Team Clouds use your own Google app instead, as described below.
 
-Signing in with AgentSfera's Google app passes through AgentSfera's sign-in service, which keeps none of your tokens and only remembers which Cloud each sign-in belongs to. Your own Google app talks to Google directly. If the service can't serve the Cloud right now, the card says AgentSfera's Google app isn't available and offers your own Google app instead.
+Signing in with Open_Ru_bot's Google app passes through Open_Ru_bot's sign-in service, which keeps none of your tokens and only remembers which Cloud each sign-in belongs to. Your own Google app talks to Google directly. If the service can't serve the Cloud right now, the card says Open_Ru_bot's Google app isn't available and offers your own Google app instead.
 
 Google checks every permission an app asks for, so the built-in app asks only for the ones Google has approved for it:
 
@@ -33,11 +33,11 @@ Google checks every permission an app asks for, so the built-in app asks only fo
 - **Chat** can see your spaces and send messages, but can't read message history.
 - **Gmail** isn't offered with the built-in app for now. Use the **Email** card with a Gmail app password (made with 2-step verification on), or set up your own Google app.
 
-Your own Google app always asks for each service's full set of permissions. To switch, choose **Use your own Google app** on the card, and **Use AgentSfera's Google app** to switch back.
+Your own Google app always asks for each service's full set of permissions. To switch, choose **Use your own Google app** on the card, and **Use Open_Ru_bot's Google app** to switch back.
 
 ## Set up your own Google app
 
-To sign in, Google needs an app, called an OAuth client, that you create in your own Google Cloud project. If your copy of AgentSfera has no Google app built in, the card shows only these steps. Otherwise you can choose **Use your own Google app** on the card.
+To sign in, Google needs an app, called an OAuth client, that you create in your own Google Cloud project. If your copy of Open_Ru_bot has no Google app built in, the card shows only these steps. Otherwise you can choose **Use your own Google app** on the card.
 
 1. Open the [Google Cloud console](https://console.cloud.google.com/) and create a project.
 2. In **APIs & Services → Library**, turn on the MCP API of each service you want, such as **Gmail MCP API**, and the service's own API, such as **Gmail API**. A service whose APIs are off refuses your bots' requests.
@@ -47,7 +47,7 @@ To sign in, Google needs an app, called an OAuth client, that you create in your
    If you make a **Web application** client instead, add the redirect URI the Google card shows under the steps.
 5. Copy the client ID and client secret, paste them into the Google card, and choose **Save and connect**.
 
-AgentSfera keeps the client secret on the server, next to your other MCP sign-ins, and never shows it again. To change apps, choose **Change Google app** on the card. Changing apps signs you out of Google, and you sign in again with the new app.
+Open_Ru_bot keeps the client secret on the server, next to your other MCP sign-ins, and never shows it again. To change apps, choose **Change Google app** on the card. Changing apps signs you out of Google, and you sign in again with the new app.
 
 Google's own guide is at [Configure the Google MCP servers](https://developers.google.com/workspace/guides/configure-mcp-servers).
 
@@ -55,7 +55,7 @@ Google's own guide is at [Configure the Google MCP servers](https://developers.g
 
 If the sign-in works but the bots' requests are refused, the card says so. The usual cause is an OAuth client without **Use this client for an AI-powered agent** ticked. Edit the client in Google Cloud and tick it, or create a new client if Google won't let you, then paste its ID and secret and connect again.
 
-When you sign in from another device, such as a phone or a AgentSfera Cloud you reach through a browser, Google can't send you back to AgentSfera by itself. Copy the address of the page Google leaves you on and paste it into the card.
+When you sign in from another device, such as a phone or a Open_Ru_bot Cloud you reach through a browser, Google can't send you back to Open_Ru_bot by itself. Copy the address of the page Google leaves you on and paste it into the card.
 
 ## Limits
 

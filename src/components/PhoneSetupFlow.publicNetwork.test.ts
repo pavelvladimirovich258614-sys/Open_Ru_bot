@@ -88,8 +88,8 @@ describe("the pairing code", () => {
     for (const over of [{}, { state: e2e }]) {
       const html = render(over);
       expect(qrCodes(html)).toBe(1);
-      expect(html).toContain("Install AgentSfera on your phone from the App Store or Google Play, then scan this code in the app.");
-      expect(html).toContain("Scan it from inside the AgentSfera app, not the camera.");
+      expect(html).toContain("Install Open_Ru_bot on your phone from the App Store or Google Play, then scan this code in the app.");
+      expect(html).toContain("Scan it from inside the Open_Ru_bot app, not the camera.");
     }
   });
 

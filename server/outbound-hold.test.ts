@@ -255,7 +255,7 @@ describe("Full access with no sending rule of its own", () => {
     expect(held.appended[0].message.card).toMatchObject({ title: "Get a file?", heldCode: "approval.held.fileLink" });
     held.outboundRequests.resolve({ threadId: "t1", requestId: held.appended[0].message.card!.requestId as string, behavior: "deny" });
     const declined = await pending;
-    expect(declined).toEqual({ ok: false, text: expect.stringMatching(/^AgentSfera did not fetch this file: the user declined/) });
+    expect(declined).toEqual({ ok: false, text: expect.stringMatching(/^Open_Ru_bot did not fetch this file: the user declined/) });
     expect(JSON.stringify([declined, held.appended[0].message.card!.title, held.appended[0].message.card!.held])).not.toMatch(/\bsend/i);
   });
 

@@ -21,12 +21,12 @@ describe("where a routine runs", () => {
     expect(routineRunsOn({ roomGoal: false, computer: "vm", cloudHome: true }).label).toBe("The Cloud");
   });
 
-  it("on a desktop, a routine starts while AgentSfera is open there", () => {
+  it("on a desktop, a routine starts while Open_Ru_bot is open there", () => {
     expect(routineRunsOn({ roomGoal: false, cloudHome: false })).toEqual({
-      label: "This computer", hint: "Starts while AgentSfera is open here.",
+      label: "This computer", hint: "Starts while Open_Ru_bot is open here.",
     });
     expect(routineRunsOn({ roomGoal: false, runOn: "cloud", cloudHome: false })).toEqual({
-      label: "Cloud desktop", hint: "Runs the whole job on the bot's cloud desktop while AgentSfera is open.",
+      label: "Cloud desktop", hint: "Runs the whole job on the bot's cloud desktop while Open_Ru_bot is open.",
     });
     expect(routineRunsOn({ roomGoal: false, computer: "vm", cloudHome: false }).label).toBe("The bot's private desktop");
     expect(routineRunsOn({ roomGoal: true, cloudHome: false }).label).toBe("This computer, with the whole group");

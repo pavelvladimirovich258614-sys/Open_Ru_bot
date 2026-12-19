@@ -17,7 +17,7 @@ describe("BuiltinMcpConnectors", () => {
 
   it("marks an already enabled connector as connected", () => {
     const html = renderToStaticMarkup(createElement(BuiltinMcpConnectors, {
-      servers: [{ name: "agentsfera-telegram", command: "python", args: [], envKeys: ["TELEGRAM_BOT_TOKEN"], enabled: true } as never],
+      servers: [{ name: "openrubot-telegram", command: "python", args: [], envKeys: ["TELEGRAM_BOT_TOKEN"], enabled: true } as never],
       onServers: () => {},
     }));
     expect(html).toContain('data-builtin-connector="telegram"');

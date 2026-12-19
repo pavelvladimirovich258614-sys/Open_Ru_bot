@@ -51,7 +51,7 @@ describe("updateClaudeCli", () => {
     };
 
     await expect(updateClaudeCli("claude", {}, execute, noAppCopy)).rejects.toThrow(
-      "Claude finished updating, but AgentSfera could not verify",
+      "Claude finished updating, but Open_Ru_bot could not verify",
     );
   });
 

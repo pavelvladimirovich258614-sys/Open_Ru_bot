@@ -45,7 +45,7 @@ describe("the server and the credential", () => {
 
   it("refuses control-omb's changes on a server it merely found", async () => {
     await expect(openClient({}, { env: {}, requireExplicitForMutations: true }, true))
-      .rejects.toMatchObject({ message: "mutating commands require an explicit AgentSfera instance", exitCode: 2 });
+      .rejects.toMatchObject({ message: "mutating commands require an explicit Open_Ru_bot instance", exitCode: 2 });
   });
 });
 
@@ -58,18 +58,18 @@ describe("explain", () => {
     const signedIn = { identity: { kind: "saved" as const, name: "local", label: "x", scopes: ["admin", "client"], expiresAt: 0 } };
     expect(await explain(status(403, "admin scope required"), undefined, signedIn)).toMatchObject({ exitCode: 5, message: "not allowed: admin scope required" });
     expect(await explain(status(403, "admin scope required"), undefined, { botShell: true })).toMatchObject({ exitCode: 5, hint: expect.stringContaining("your own terminal") });
-    expect(await explain(status(403, "AgentSfera refused this request because the installed desktop app requires a paired session token.")))
+    expect(await explain(status(403, "Open_Ru_bot refused this request because the installed desktop app requires a paired session token.")))
       .toMatchObject({ exitCode: 4, message: "not allowed: a change from a program on this computer needs you signed in", hint: expect.stringContaining("openmausbot login") });
     expect(await explain(status(403, "admin scope required"), undefined, { identity: { kind: "saved", name: "local", label: "x", scopes: ["client"], expiresAt: 0 } }))
       .toMatchObject({ hint: expect.stringContaining("chat only") });
     expect(await explain(status(409, "stop this bot's turn first"))).toMatchObject({ exitCode: 6, message: "stop this bot's turn first" });
-    expect(await explain(status(409, 'AgentSfera API error (409): {"error":"stop this bot\'s turn first","code":"thread_busy"}')))
+    expect(await explain(status(409, 'Open_Ru_bot API error (409): {"error":"stop this bot\'s turn first","code":"thread_busy"}')))
       .toMatchObject({ exitCode: 6, message: "stop this bot's turn first" });
-    expect(await explain(status(403, 'AgentSfera API error (403): {"error":"admin scope required"}'))).toMatchObject({ message: "not allowed: admin scope required" });
-    expect(await explain(status(502, "AgentSfera API error (502): <html>Bad gateway</html>"))).toMatchObject({ message: "AgentSfera API error (502): <html>Bad gateway</html>" });
-    expect(await explain(status(404, 'AgentSfera API error (404): {"error":"no such bot"}'))).toMatchObject({ exitCode: 7, message: "no such bot" });
-    expect(await explain(status(404, "AgentSfera API error (404): not found"))).toMatchObject({ exitCode: 1 });
-    expect(await explain(new TypeError("fetch failed"), "http://127.0.0.1:1")).toMatchObject({ exitCode: 5, message: "cannot reach AgentSfera at http://127.0.0.1:1" });
+    expect(await explain(status(403, 'Open_Ru_bot API error (403): {"error":"admin scope required"}'))).toMatchObject({ message: "not allowed: admin scope required" });
+    expect(await explain(status(502, "Open_Ru_bot API error (502): <html>Bad gateway</html>"))).toMatchObject({ message: "Open_Ru_bot API error (502): <html>Bad gateway</html>" });
+    expect(await explain(status(404, 'Open_Ru_bot API error (404): {"error":"no such bot"}'))).toMatchObject({ exitCode: 7, message: "no such bot" });
+    expect(await explain(status(404, "Open_Ru_bot API error (404): not found"))).toMatchObject({ exitCode: 1 });
+    expect(await explain(new TypeError("fetch failed"), "http://127.0.0.1:1")).toMatchObject({ exitCode: 5, message: "cannot reach Open_Ru_bot at http://127.0.0.1:1" });
     expect(await explain(Object.assign(new Error("The operation was aborted due to timeout"), { name: "TimeoutError" }))).toMatchObject({ exitCode: 5 });
     const kept = new HeadlessError("as it was", 4, "hint");
     expect(await explain(kept)).toBe(kept);

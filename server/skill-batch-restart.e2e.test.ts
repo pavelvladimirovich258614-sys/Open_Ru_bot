@@ -60,7 +60,7 @@ globalThis.fetch = async (input, init) => {
     return result;
   };
   const pairOwner = async () => {
-    const body = JSON.stringify({ label: "AgentSfera batch restart fixture", ttlSeconds: 300 });
+    const body = JSON.stringify({ label: "Open_Ru_bot batch restart fixture", ttlSeconds: 300 });
     const timestamp = String(Math.floor(Date.now() / 1000)), nonce = randomBytes(16).toString("base64url");
     const granted = await fetch(`${url}/api/cloud/pairing`, { method: "POST", headers: {
       host: HOST, "x-forwarded-for": "203.0.113.9", "x-forwarded-proto": "https", "content-type": "application/json",

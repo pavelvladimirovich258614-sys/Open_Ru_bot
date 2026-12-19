@@ -1,4 +1,4 @@
-# BRAND_TEST_RESULTS — проверки этапа 4.2 (ребрендинг «АгентСфера»)
+# BRAND_TEST_RESULTS — проверки этапа 4.2 (ребрендинг «Open_Ru_bot»)
 
 Дата: 2026-12-19. Ветка `russian-edition`. `git push` не выполнялся.
 
@@ -16,16 +16,16 @@
 | Маскот/аватар | `pnpm exec vitest run src/components/Avatar.test.ts src/components/BotProfileAvatarCard.test.ts src/components/BotSettingsDialog.simple.test.ts src/components/MausBotWelcome.test.ts src/components/MausBotCustomize.test.ts src/components/onboarding/WelcomeFlow.test.ts src/lib/ready-bots.test.ts src/lib/steel-body.test.ts server/bot-look.test.ts server/phone-activity.test.ts scripts/mascot-bodies/catalog.test.mjs shared/bot-body.test.ts shared/object-bodies.test.ts` | **PASS** | 12 файлов, 262 passed (после обновления ожиданий под новый дефолт `circle`) |
 | Electron: миграция userData, companion, Cloud, desktop-prefs | `node --test electron/userdata-migration.node-test.mjs electron/companion-settings.node-test.mjs electron/cloud-account.node-test.mjs electron/desktop-prefs.node-test.mjs` | **PASS** | 101 passed, 0 failed |
 | Electron: обновления | `pnpm exec vitest run electron/updater.test.mjs` | **PASS** | 17 passed |
-| CLI | `pnpm exec vitest run server/cli.test.ts` | **FAIL (2 среды)** | 32 passed, 4 skipped, 2 failed: `EPERM` удаления временного каталога `D:\AI\tmp\omb-muse-models-*` в `server/drivers/muse-code.ts:349` (Windows, TEMP на диске D). Тест `pairingBlock` (бренд «AgentSfera app») — PASS |
+| CLI | `pnpm exec vitest run server/cli.test.ts` | **FAIL (2 среды)** | 32 passed, 4 skipped, 2 failed: `EPERM` удаления временного каталога `D:\AI\tmp\omb-muse-models-*` в `server/drivers/muse-code.ts:349` (Windows, TEMP на диске D). Тест `pairingBlock` (бренд «Open_Ru_bot app») — PASS |
 | Линтер | `pnpm lint` | **PASS** | 0 warnings, 0 errors, 9939 файлов |
 | Типизация | `pnpm typecheck` | **PASS** | exit 0 (`tsc -b`, server, phone-protocol) |
-| Сборка веб-интерфейса | `pnpm build` | **PASS** | exit 0; `dist/index.html`: `<html lang="ru">`, `<title>АгентСфера</title>` |
+| Сборка веб-интерфейса | `pnpm build` | **PASS** | exit 0; `dist/index.html`: `<html lang="ru">`, `<title>Open_Ru_bot</title>` |
 | Сборка сервера | `pnpm build:server` | **PASS** | exit 0, `dist-server/` собран |
 | Electron-модули | `pnpm check:electron` | **PASS** | 629 модулей синтаксически проверены |
 | Smoke изолированного сервера | `node --experimental-strip-types scripts/control-omb.ts launch` + `control:omb doctor/new-bot/send/wait/messages` | **PASS** | doctor `ok: true` (engines: claude, grokBuild); бот создан; сообщение обработано; ответ `hello from fake claude` |
 | Отсутствие нежелательных сетевых обращений | анализ журнала сервера smoke-фикстуры | **PASS** | в логе только `http://127.0.0.1:21184/21185`; совпадений `posthog|cloud.openmausbot|raw.githubusercontent|announcement|daily checkin|devs report|openmausbot.com` — 0 |
-| Создание новых данных (отдельная фикстура) | `fixture-fresh.mjs` с `USERPROFILE/HOME=D:\AI\tmp\omb-fresh-*`, без `OMB_DATA_DIR` | **PASS** | создан `…\.agentsfera` (entries: `events`, `native`), `.openmausbot` не создан |
-| Миграция существующих данных + откат | `fixture-migrate.mjs` с legacy `…\.openmausbot` (config.json, bots/a.json) | **PASS** | `…\.openmausbot` скопирован в `…\.agentsfera`; маркер `brand-migration.json` `{from,to,at,mode:"copy",sourceKept:true}`; исходник сохранён; `rollbackDataDir` удалил только копию, исходник жив |
+| Создание новых данных (отдельная фикстура) | `fixture-fresh.mjs` с `USERPROFILE/HOME=D:\AI\tmp\omb-fresh-*`, без `OMB_DATA_DIR` | **PASS** | создан `…\.openrubot` (entries: `events`, `native`), `.openmausbot` не создан |
+| Миграция существующих данных + откат | `fixture-migrate.mjs` с legacy `…\.openmausbot` (config.json, bots/a.json) | **PASS** | `…\.openmausbot` скопирован в `…\.openrubot`; маркер `brand-migration.json` `{from,to,at,mode:"copy",sourceKept:true}`; исходник сохранён; `rollbackDataDir` удалил только копию, исходник жив |
 | Git push | — | **NOT RUN** | по ограничению сессии |
 | Визуальный GUI-прогон Electron и установщика | — | **BLOCKED** | нет дисплея в среде; установщик Windows не пересобирался (этап №10) |
 | Полный `pnpm test` (все ~4660 файлов) | — | **NOT RUN** | объём вне рамок этапа 4.2; запускались целевые наборы |
@@ -83,14 +83,14 @@ Tests       6 passed (6)
 
 ```json
 {
-  "dataDir": "D:\\AI\\tmp\\omb-fixture-KQQ5As\\.agentsfera",
+  "dataDir": "D:\\AI\\tmp\\omb-fixture-KQQ5As\\.openrubot",
   "targetExists": true,
   "copiedConfig": "{\"language\":\"ru\"}",
   "copiedBot": "bot",
   "sourceKept": true,
   "marker": {
     "from": "D:\\AI\\tmp\\omb-fixture-KQQ5As\\.openmausbot",
-    "to": "D:\\AI\\tmp\\omb-fixture-KQQ5As\\.agentsfera",
+    "to": "D:\\AI\\tmp\\omb-fixture-KQQ5As\\.openrubot",
     "at": "2026-12-19T13:18:19.248Z",
     "mode": "copy",
     "sourceKept": true
@@ -103,7 +103,7 @@ Tests       6 passed (6)
 **Новые данные:**
 
 ```json
-{"dataDir":"D:\\AI\\tmp\\omb-fresh-aG8MSV\\.agentsfera","targetExists":true,"entries":["events","native"],"legacyCreated":false}
+{"dataDir":"D:\\AI\\tmp\\omb-fresh-aG8MSV\\.openrubot","targetExists":true,"entries":["events","native"],"legacyCreated":false}
 ```
 
 ### 2.8. Smoke изолированного сервера

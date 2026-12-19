@@ -14,8 +14,8 @@ BOT_ID = 42
 BOT_PROFILE: dict[str, Any] = {
     "id": BOT_ID,
     "is_bot": True,
-    "first_name": "AgentSfera Test",
-    "username": "agentsfera_test_bot",
+    "first_name": "Open_Ru_bot Test",
+    "username": "openrubot_test_bot",
     "can_join_groups": True,
     "can_read_all_group_messages": False,
     "supports_inline_queries": False,

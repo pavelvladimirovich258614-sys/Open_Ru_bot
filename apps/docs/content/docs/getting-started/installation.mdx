@@ -1,34 +1,34 @@
 ---
 title: Installation
-description: Install AgentSfera on macOS, Windows, or Ubuntu.
+description: Install Open_Ru_bot on macOS, Windows, or Ubuntu.
 icon: Download
 ---
 
 ## Download a released build
 
-Release builds are published on the project's [GitHub Releases page](https://github.com/pavelvladimirovich258614-sys/AgentSfera/releases). When a build is available, choose your computer below; until the first verified release, [build from source](#build-from-source).
+Release builds are published on the project's [GitHub Releases page](https://github.com/pavelvladimirovich258614-sys/Open_Ru_bot/releases). When a build is available, choose your computer below; until the first verified release, [build from source](#build-from-source).
 
 | Platform | Recommended package | Notes |
 |---|---|---|
-| macOS Apple silicon | [Download `.dmg`](https://github.com/pavelvladimirovich258614-sys/AgentSfera/releases/latest/download/AgentSfera.dmg) | Not code-signed or notarized yet. Drag to Applications. |
-| macOS Intel | [Download `.dmg`](https://github.com/pavelvladimirovich258614-sys/AgentSfera/releases/latest/download/AgentSfera-intel.dmg) | Not code-signed or notarized yet. |
-| Windows x64 | [Download installer](https://github.com/pavelvladimirovich258614-sys/AgentSfera/releases/latest/download/AgentSfera-setup.exe) | Per-user installer; not code-signed. |
-| Ubuntu 24.04 x64 | [Download `.deb`](https://github.com/pavelvladimirovich258614-sys/AgentSfera/releases/latest/download/AgentSfera-amd64.deb) · [AppImage](https://github.com/pavelvladimirovich258614-sys/AgentSfera/releases/latest/download/AgentSfera.AppImage) | The `.deb` is recommended; the AppImage is portable. |
-| Fedora x64 | [Download `.rpm`](https://github.com/pavelvladimirovich258614-sys/AgentSfera/releases/latest/download/AgentSfera-x86_64.rpm) | Community-supported; install with `sudo dnf install ./AgentSfera-x86_64.rpm`. |
+| macOS Apple silicon | [Download `.dmg`](https://github.com/pavelvladimirovich258614-sys/Open_Ru_bot/releases/latest/download/Open_Ru_bot.dmg) | Not code-signed or notarized yet. Drag to Applications. |
+| macOS Intel | [Download `.dmg`](https://github.com/pavelvladimirovich258614-sys/Open_Ru_bot/releases/latest/download/Open_Ru_bot-intel.dmg) | Not code-signed or notarized yet. |
+| Windows x64 | [Download installer](https://github.com/pavelvladimirovich258614-sys/Open_Ru_bot/releases/latest/download/Open_Ru_bot-setup.exe) | Per-user installer; not code-signed. |
+| Ubuntu 24.04 x64 | [Download `.deb`](https://github.com/pavelvladimirovich258614-sys/Open_Ru_bot/releases/latest/download/Open_Ru_bot-amd64.deb) · [AppImage](https://github.com/pavelvladimirovich258614-sys/Open_Ru_bot/releases/latest/download/Open_Ru_bot.AppImage) | The `.deb` is recommended; the AppImage is portable. |
+| Fedora x64 | [Download `.rpm`](https://github.com/pavelvladimirovich258614-sys/Open_Ru_bot/releases/latest/download/Open_Ru_bot-x86_64.rpm) | Community-supported; install with `sudo dnf install ./Open_Ru_bot-x86_64.rpm`. |
 
 <Callout type="warn" title="Unsigned builds">
   Builds in this edition are not code-signed or notarized on any platform. macOS Gatekeeper may block the app and Windows SmartScreen may show “Unknown publisher.” Download only from the project's official GitHub repository, then allow the app through the warning (for example **More info → Run anyway** on Windows, or **Open Anyway** under Privacy & Security on macOS).
 </Callout>
 
 <Callout title="Windows install folder">
-  By default the Windows app installs to `%LOCALAPPDATA%\Programs\AgentSfera`, and the installer remembers that folder. Keep it where the installer put it: a copy moved by hand (for example from C: to D:) is left behind, and the next install lands in the recorded folder again.
+  By default the Windows app installs to `%LOCALAPPDATA%\Programs\Open_Ru_bot`, and the installer remembers that folder. Keep it where the installer put it: a copy moved by hand (for example from C: to D:) is left behind, and the next install lands in the recorded folder again.
 </Callout>
 
 ## Connect an AI
 
 Your bots need at least one AI. You connect it inside the app.
 
-1. Open AgentSfera. When no AI works yet, the welcome's **Connect an AI** step offers Claude, ChatGPT and OpenCode first, and every other way under **Other ways to connect**.
+1. Open Open_Ru_bot. When no AI works yet, the welcome's **Connect an AI** step offers Claude, ChatGPT and OpenCode first, and every other way under **Other ways to connect**.
 2. Choose one. If what it needs isn't installed yet, its card installs it for you, or shows the one command to run when it can't. Then sign in on the provider's own page, in your browser.
 3. Later, or for another AI, open **Settings → AI → Providers**. Each provider there shows whether it is installed and signed in, and what is missing.
 
@@ -36,16 +36,16 @@ An AI you already installed and signed in to on this computer is found by itself
 
 See [Agent engines](../providers/index.mdx) for the complete list and explicit path overrides.
 
-## Using AgentSfera at work
+## Using Open_Ru_bot at work
 
-If your company uses OpenMaus Admin, you can sign in with your organization to use the AI models it provides, alongside your own. It is optional. See [Use AgentSfera at work](./organisation.mdx).
+If your company uses OpenMaus Admin, you can sign in with your organization to use the AI models it provides, alongside your own. It is optional. See [Use Open_Ru_bot at work](./organisation.mdx).
 
 ## Build from source
 
 Requirements: Node.js 24 or newer, pnpm 10.33.0, and at least one authenticated agent CLI.
 
 ```bash
-git clone https://github.com/pavelvladimirovich258614-sys/AgentSfera.git
+git clone https://github.com/pavelvladimirovich258614-sys/Open_Ru_bot.git
 cd OpenMausBot
 corepack enable
 pnpm install --frozen-lockfile
@@ -61,4 +61,4 @@ pnpm dev:desktop
 
 ## Where data lives
 
-AgentSfera stores its application data under `~/.agentsfera` (`OMB_DATA_DIR` names another folder). On first launch a legacy `~/.openmausbot` folder is copied to the new location and the original is kept as a backup. Workspaces you add are in `~/.agentsfera-profiles/`. Electron window and browser data use the `AgentSfera` folder in the normal per-platform application data directory; a legacy `OpenMausBot` folder is copied there on first launch. The companion store is `~/.agentsfera-companion`, falling back to an existing legacy `~/.openmausbot-companion`. On a server, see [Data and backups](/docs/self-hosting/data-and-backups) for the Docker and installer folders.
+Open_Ru_bot stores its application data under `~/.openrubot` (`OMB_DATA_DIR` names another folder). On first launch a legacy `~/.openmausbot` folder is copied to the new location and the original is kept as a backup. Workspaces you add are in `~/.openrubot-profiles/`. Electron window and browser data use the `Open_Ru_bot` folder in the normal per-platform application data directory; a legacy `OpenMausBot` folder is copied there on first launch. The companion store is `~/.openrubot-companion`, falling back to an existing legacy `~/.openmausbot-companion`. On a server, see [Data and backups](/docs/self-hosting/data-and-backups) for the Docker and installer folders.

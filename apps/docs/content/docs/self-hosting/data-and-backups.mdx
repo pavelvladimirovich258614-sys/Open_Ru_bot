@@ -1,12 +1,12 @@
 ---
 title: Data and backups
-description: Know what AgentSfera stores locally and what to preserve.
+description: Know what Open_Ru_bot stores locally and what to preserve.
 icon: DatabaseBackup
 ---
 
-AgentSfera keeps its application state in its data folder, including configuration, transcripts, message attachments, device pairing state, and the SQLite message store. Where that folder is:
+Open_Ru_bot keeps its application state in its data folder, including configuration, transcripts, message attachments, device pairing state, and the SQLite message store. Where that folder is:
 
-- The desktop app and an npm install: `~/.agentsfera` (`OMB_DATA_DIR` names another). On first launch a legacy `~/.openmausbot` folder is copied there safely and the original is kept as a backup. In the desktop app, workspaces you add are in `~/.agentsfera-profiles/` (`<that folder>-profiles` with `OMB_DATA_DIR`); once this computer's bots have moved to My Cloud (an upstream hosted service, off by default in this edition), This Mac's (or This PC's) is there too, as `default`, and `~/.agentsfera` keeps the copy from before the move.
+- The desktop app and an npm install: `~/.openrubot` (`OMB_DATA_DIR` names another). On first launch a legacy `~/.openmausbot` folder is copied there safely and the original is kept as a backup. In the desktop app, workspaces you add are in `~/.openrubot-profiles/` (`<that folder>-profiles` with `OMB_DATA_DIR`); once this computer's bots have moved to My Cloud (an upstream hosted service, off by default in this edition), This Mac's (or This PC's) is there too, as `default`, and `~/.openrubot` keeps the copy from before the move.
 - The Docker image: `/data/.openmausbot` inside the container, on its `data` volume (named `deploy_data` with path B's `deploy/docker-compose.yml`, `openmausbot_data` with the repository's root `compose.yaml`).
 - A server set up with the installer: `/opt/openmausbot/data/.openmausbot` on the server, a folder rather than a volume.
 
@@ -70,7 +70,7 @@ replaced. Type **REPLACE** to confirm, then fully quit and reopen the desktop ap
 or restart the hosted server process. Closing a desktop window is not enough.
 
 Restore **replaces**, rather than combines, workspace data. The previous data is
-kept under `.agentsfera/.backups/safety-<restore-id>/`. A failed or interrupted
+kept under `.openrubot/.backups/safety-<restore-id>/`. A failed or interrupted
 replacement recovers the previous files before the server loads them. Keep that
 safety directory until you have checked the restored workspace. It contains
 private data; do not share it.
@@ -116,7 +116,7 @@ to My Cloud, are kept as they were; check them when moving between computers.
 
 ## Filesystem-level backups
 
-Close AgentSfera before taking a filesystem-level backup so SQLite and configuration files are captured consistently. Preserve the entire data folder (`.agentsfera`, or the folder `OMB_DATA_DIR` names) rather than selecting individual database files.
+Close Open_Ru_bot before taking a filesystem-level backup so SQLite and configuration files are captured consistently. Preserve the entire data folder (`.openrubot`, or the folder `OMB_DATA_DIR` names) rather than selecting individual database files.
 
 Raw filesystem snapshots differ from Settings exports: they may include saved
 credentials, CLI homes and browser sessions. A Docker snapshot of the whole
@@ -128,7 +128,7 @@ Restore with the server stopped, preserving the original paths and ownership, th
 
 ## The settings file and its dated copies
 
-Every save of `~/.agentsfera/config.json` keeps a copy of the file as it was,
+Every save of `~/.openrubot/config.json` keeps a copy of the file as it was,
 named `config.json.bak.YYYYMMDD-HHMMSS`, beside it; the last ten are kept. A
 save never replaces a settings file it could not read or understand: it fails
 and says so, so a file that cannot be read is never overwritten by a partial

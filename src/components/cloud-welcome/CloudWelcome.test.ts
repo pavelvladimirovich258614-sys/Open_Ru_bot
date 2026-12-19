@@ -101,11 +101,11 @@ afterEach(() => {
 });
 
 describe("CloudWelcome on a Team Cloud", () => {
-  const OWN = { id: "mine", threadId: "tm", name: "AgentSfera", defaultBot: { person: "nuno@acme.test" } };
+  const OWN = { id: "mine", threadId: "tm", name: "Open_Ru_bot", defaultBot: { person: "nuno@acme.test" } };
   const FIRST = { id: "b2", threadId: "t2", name: "Poppy", chiefOfStaff: true };
   beforeEach(() => { fixture.state.config.team = { id: "team-acme", name: "Acme" }; fixture.state.bots = [OWN, FIRST]; });
 
-  it("an empty team isn't told its bots are already here: the Owner's own AgentSfera and the first bot are no work", async () => {
+  it("an empty team isn't told its bots are already here: the Owner's own Open_Ru_bot and the first bot are no work", async () => {
     render();
     await vi.waitFor(() => expect(host.querySelector('[data-bring-choice="fresh"]')).not.toBeNull());
     expect(text()).not.toContain("Your bots are already here");
@@ -142,7 +142,7 @@ describe("CloudWelcome", () => {
     render();
     await vi.waitFor(() => expect(text()).toContain("What should Studio Cloud start with?"));
     expect(text()).toContain("Welcome to Studio Cloud");
-    expect(text()).toContain("Bots on your computer come here by themselves from the AgentSfera app.");
+    expect(text()).toContain("Bots on your computer come here by themselves from the Open_Ru_bot app.");
     expect(host.querySelector('[data-bring-choice="fresh"]')).not.toBeNull();
     expect(host.querySelector("[data-bring-desktop]"), "this is the desktop app already").toBeNull();
     expect(host.querySelector("[data-bring-update]")).toBeNull();
@@ -159,7 +159,7 @@ describe("CloudWelcome", () => {
     fixture.state.bots = [fixture.state.bots[0]];
     window.ogb = { ...window.ogb!, cloudMove: {} } as unknown as typeof window.ogb;
     render();
-    await vi.waitFor(() => expect(host.querySelector("[data-bring-update]")?.textContent).toBe("Update AgentSfera to bring your bots here by itself."));
+    await vi.waitFor(() => expect(host.querySelector("[data-bring-update]")?.textContent).toBe("Update Open_Ru_bot to bring your bots here by itself."));
     expect([...host.querySelectorAll("button")].some((node) => node.textContent?.startsWith("Copy"))).toBe(false);
   });
 
@@ -353,7 +353,7 @@ describe("CloudWelcome", () => {
     render();
     await vi.waitFor(() => expect(text()).toContain("Welcome to Studio Cloud"));
     const folders = host.querySelector('[data-welcome-files="folders"]')!;
-    expect(folders.textContent).toContain("Bots on Studio Cloud use the files on this computer by themselves while it's awake and AgentSfera is open. There's nothing to set up.");
+    expect(folders.textContent).toContain("Bots on Studio Cloud use the files on this computer by themselves while it's awake and Open_Ru_bot is open. There's nothing to set up.");
     expect(folders.querySelector("button")).toBeNull();
   });
 

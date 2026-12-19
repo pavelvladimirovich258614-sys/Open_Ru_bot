@@ -162,7 +162,7 @@ describe("following a notification", () => {
     expect(unread("finished")).toBe(false);
   });
 
-  it("opens the brief in AgentSfera's chat while AgentSfera is hidden from the sidebar", async () => {
+  it("opens the brief in Open_Ru_bot's chat while Open_Ru_bot is hidden from the sidebar", async () => {
     await threadsShown(true);
     server = { ...server, defaultBot: {}, sidebarHidden: true };
     stream().send({ kind: "bot", bot: structuredClone(server) });

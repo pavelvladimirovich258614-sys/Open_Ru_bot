@@ -1,5 +1,5 @@
 // The server's data folder moves with the brand: a first launch copies the inherited folder into
-// `~/.agentsfera` and leaves the original untouched, so a rollback only has to drop the copy (or set
+// `~/.openrubot` and leaves the original untouched, so a rollback only has to drop the copy (or set
 // OMB_DATA_DIR to the old folder). Never moves, never overwrites existing data, never half-writes:
 // the copy is staged beside the target and renamed into place once complete.
 import { cpSync, existsSync, readdirSync, renameSync, rmSync, statSync, writeFileSync } from "node:fs";

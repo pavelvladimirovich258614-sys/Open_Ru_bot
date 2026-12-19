@@ -35,7 +35,7 @@ it("a Cloud home, a Cloud team or a hosted workspace keeps the plan's 100 bots a
   const selfHosted = (env: NodeJS.ProcessEnv) => !cloudHomeConfigured(env) && !hostedWorkspaceConfigured(env);
   for (const env of [cloudHome, cloudTeam, hosted]) {
     expect(selfHosted(env)).toBe(false);
-    expect(workspaceBotLimit(env, selfHosted(env))).toMatchObject({ limit: 100, ignored: expect.stringContaining("ignored on a AgentSfera Cloud or hosted workspace") });
+    expect(workspaceBotLimit(env, selfHosted(env))).toMatchObject({ limit: 100, ignored: expect.stringContaining("ignored on a Open_Ru_bot Cloud or hosted workspace") });
   }
   expect(workspaceBotLimit({ OMB_CLOUD_ROLE: "home" }, false)).toEqual({ limit: 100, ignored: null });
   const own = { OMB_MAX_WORKSPACE_BOTS: "5000" };

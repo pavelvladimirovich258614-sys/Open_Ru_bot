@@ -76,11 +76,11 @@ if (!teamFixture) console.info("skipping the team own-chat e2e: the cloud fixtur
 
   it("an Admin on a second device reopens their own chat: the server names the conversations they opened", async () => {
     const opened = (await team.as(tokens.ben!, "GET", "/api/auth/session")).body.openedThreads as string[];
-    // His own AgentSfera's main chat is his as well (server/host/mausbot-own-chat.ts); besides it, he opened one with Scout.
+    // His own Open_Ru_bot's main chat is his as well (server/host/mausbot-own-chat.ts); besides it, he opened one with Scout.
     const bots = (await team.as(tokens.ben!, "GET", "/api/bots")).body.bots as Array<{ threadId: string; defaultBot?: { person?: string } }>;
-    const hisAgentSfera = bots.find((bot) => bot.defaultBot?.person === "ben@acme.test")!.threadId;
-    expect([...opened].sort(), "his AgentSfera's main chat and the one he opened with Scout").toEqual([hisAgentSfera, ownChatOf(await scoutAs("ben"), await chatsOf("ben"))].sort());
-    const mine = opened.filter((threadId) => threadId !== hisAgentSfera);
+    const hisOpen_Ru_bot = bots.find((bot) => bot.defaultBot?.person === "ben@acme.test")!.threadId;
+    expect([...opened].sort(), "his Open_Ru_bot's main chat and the one he opened with Scout").toEqual([hisOpen_Ru_bot, ownChatOf(await scoutAs("ben"), await chatsOf("ben"))].sort());
+    const mine = opened.filter((threadId) => threadId !== hisOpen_Ru_bot);
     const second = (await team.pair({ email: "ben@acme.test", role: "admin" })).token!;
     // Another device: a page of its own that never made a conversation, signed in as Ben.
     const session = (await team.as(second, "GET", "/api/auth/session")).body as { scopes: string[]; openedThreads: string[] };

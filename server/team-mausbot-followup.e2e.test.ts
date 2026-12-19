@@ -1,4 +1,4 @@
-// A real Team Cloud: what a User's own AgentSfera says about connecting an AI, and that it names the owner once the owner has
+// A real Team Cloud: what a User's own Open_Ru_bot says about connecting an AI, and that it names the owner once the owner has
 // opened the team.
 import { randomBytes } from "node:crypto";
 import { afterAll, beforeAll, expect, it } from "vitest";

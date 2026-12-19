@@ -278,7 +278,7 @@ describe("ClaudeDriver turns (fake CLI)", () => {
     expect(fx.recorder.events).toContainEqual(expect.objectContaining({
       type: "request.resolved", requestId: opened.requestId, behavior: "deny", source: "system",
     }));
-    await expect.poll(() => askAnswers(log)[0]?.answer).toMatchObject({ behavior: "deny", message: "AgentSfera: the turn ended" });
+    await expect.poll(() => askAnswers(log)[0]?.answer).toMatchObject({ behavior: "deny", message: "Open_Ru_bot: the turn ended" });
     await expect(fx.instance.adapter.respondToRequest(threadId, opened.requestId, { behavior: "allow" })).resolves.toBe("unavailable");
     expect(await fx.recorder.until((e) => e.type === "turn.completed" && e.turnId === running.turnId)).toMatchObject({ ok: false, stopReason: "interrupted" });
     expect(fx.recorder.events.filter((e) => e.type === "request.opened")).toHaveLength(openedBefore);
@@ -817,7 +817,7 @@ describe("ClaudeDriver turns (fake CLI)", () => {
     expect(dumpedPid(dump)).not.toBe(failedLaunch);
   });
 
-  it("reports which of the turn's own MCP servers did not connect, and none of AgentSfera's", async () => {
+  it("reports which of the turn's own MCP servers did not connect, and none of Open_Ru_bot's", async () => {
     await fx.create(undefined, { FAKE_CLAUDE_MCP_FAILED: "agents,blender,stranger" });
     const custom = { blender: { command: "/usr/bin/python3", args: ["/srv/blender.py"], env: {} }, notes: { command: "npx", args: ["notes-mcp"], env: {} } };
     const turn = await fx.instance.adapter.sendTurn({ threadId: "t-custom-failed", text: "one", integrations: { custom } });

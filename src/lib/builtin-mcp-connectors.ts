@@ -126,7 +126,7 @@ export const BUILTIN_MCP_CONNECTORS: readonly BuiltinMcpConnector[] = [
   },
 ];
 
-export const builtinConnectorServerName = (id: string) => `agentsfera-${id}`;
+export const builtinConnectorServerName = (id: string) => `openrubot-${id}`;
 
 export const builtinConnectorRequired = (connector: BuiltinMcpConnector, values: Record<string, string> | undefined): boolean =>
   connector.fields.every((field) => field.required === false || Boolean(values?.[field.env]?.trim()));

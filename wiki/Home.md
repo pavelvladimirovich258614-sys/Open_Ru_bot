@@ -1,8 +1,8 @@
-# АгентСфера — Wiki
+# Open_Ru_bot — Wiki
 
-Добро пожаловать в вики проекта **АгентСфера (AgentSfera)** — открытой платформы ИИ-агентов для работы и бизнеса.
+Добро пожаловать в вики проекта **Open_Ru_bot (Open_Ru_bot)** — открытой платформы ИИ-агентов для работы и бизнеса.
 
-![АгентСфера](https://raw.githubusercontent.com/pavelvladimirovich258614-sys/AgentSfera/main/docs/assets/agentsfera-banner.svg)
+![Open_Ru_bot](https://raw.githubusercontent.com/pavelvladimirovich258614-sys/Open_Ru_bot/main/docs/assets/openrubot-banner.svg)
 
 ## Разделы
 
@@ -15,8 +15,8 @@
 
 ## О проекте
 
-- Репозиторий: <https://github.com/pavelvladimirovich258614-sys/AgentSfera>
-- Releases: <https://github.com/pavelvladimirovich258614-sys/AgentSfera/releases>
-- Issues: <https://github.com/pavelvladimirovich258614-sys/AgentSfera/issues>
+- Репозиторий: <https://github.com/pavelvladimirovich258614-sys/Open_Ru_bot>
+- Releases: <https://github.com/pavelvladimirovich258614-sys/Open_Ru_bot/releases>
+- Issues: <https://github.com/pavelvladimirovich258614-sys/Open_Ru_bot/issues>
 
-АгентСфера — российская редакция открытого проекта OpenMausBot (Apache 2.0). Название «АгентСфера» является рабочим до проверки товарных знаков. Проект не связан с xAI, Meta, OpenAI, Manus или Supamaus Software Private Limited.
+Open_Ru_bot — российская редакция открытого проекта OpenMausBot (Apache 2.0). Название «Open_Ru_bot» является рабочим до проверки товарных знаков. Проект не связан с xAI, Meta, OpenAI, Manus или Supamaus Software Private Limited.

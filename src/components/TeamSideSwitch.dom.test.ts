@@ -36,7 +36,7 @@ const bot = (overrides: Partial<Bot> = {}): Bot => ({
   id: "scout", threadId: "scout-main", mainThreadId: "scout-main", name: "Scout", title: "", description: "", notifications: true, color: "green", unread: false,
   modelSelection: { instanceId: "claude", model: "test" }, messages: [], tasks: [MAIN, OWN], ...overrides,
 } as Bot);
-const MINE = bot({ id: "mine", name: "AgentSfera", threadId: "mine-main", mainThreadId: "mine-main", defaultBot: { person: "ada@acme.test" } as never, tasks: [task("mine-main", "Inbox")] });
+const MINE = bot({ id: "mine", name: "Open_Ru_bot", threadId: "mine-main", mainThreadId: "mine-main", defaultBot: { person: "ada@acme.test" } as never, tasks: [task("mine-main", "Inbox")] });
 const ROOM = { id: "room-1", name: "Relaunch", threadId: "room-thread", unread: false, members: [], messages: [] } as unknown as Group;
 const acme = (extra: Partial<AppState> = {}): AppState =>
   ({ ...initialState, config: { team: { id: "team-acme", name: "Acme" } }, bots: [bot(), MINE], groups: [ROOM], selectedId: "scout", activeView: "chat", ...extra }) as unknown as AppState;
@@ -206,7 +206,7 @@ describe("the switch follows the conversation by the message box", () => {
     expect(checked()).toBe("team");
     expect(savedTeamSide()).toBe("team");
     box(acme({ selectedId: "mine" }), { bot: MINE });
-    expect(checked(), "their own AgentSfera, picked from search").toBe("me");
+    expect(checked(), "their own Open_Ru_bot, picked from search").toBe("me");
     expect(savedTeamSide()).toBe("me");
     expect(fixture.dispatch).not.toHaveBeenCalled();
   });

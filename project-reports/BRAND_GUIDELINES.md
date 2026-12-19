@@ -1,4 +1,4 @@
-# BRAND_GUIDELINES — «АгентСфера» (AgentSfera)
+# BRAND_GUIDELINES — «Open_Ru_bot» (Open_Ru_bot)
 
 Статус названия: рабочее, до проверки товарных знаков (Роспатент и международные базы). Дата: 2026-12-19.
 
@@ -6,15 +6,15 @@
 
 | Контекст | Написание |
 |---|---|
-| Русский интерфейс, пользовательские тексты | «АгентСфера» (с заглавной, в кавычках только в тексте при необходимости) |
-| Латинское имя в метаданных, PWA `short_name`, английские строки | `AgentSfera` |
-| Технический идентификатор (пакет, appId, протокол) | `agentsfera` |
-| appId / desktopName | `com.agentsfera.app` / `com.agentsfera.app.desktop` |
-| Протокол глубоких ссылок | `agentsfera://` (legacy-алиас `openmausbot://` принимается) |
-| Каталог данных сервера | `~/.agentsfera` (legacy: `~/.openmausbot`, `~/.opengrokbot`) |
-| userData Electron | `AgentSfera` (legacy: `OpenMausBot`) |
-| Companion | `~/.agentsfera-companion` (legacy fallback: `~/.openmausbot-companion`) |
-| Имя бота по умолчанию | `AgentSfera` |
+| Русский интерфейс, пользовательские тексты | «Open_Ru_bot» (с заглавной, в кавычках только в тексте при необходимости) |
+| Латинское имя в метаданных, PWA `short_name`, английские строки | `Open_Ru_bot` |
+| Технический идентификатор (пакет, appId, протокол) | `openrubot` |
+| appId / desktopName | `com.openrubot.app` / `com.openrubot.app.desktop` |
+| Протокол глубоких ссылок | `openrubot://` (legacy-алиас `openmausbot://` принимается) |
+| Каталог данных сервера | `~/.openrubot` (legacy: `~/.openmausbot`, `~/.opengrokbot`) |
+| userData Electron | `Open_Ru_bot` (legacy: `OpenMausBot`) |
+| Companion | `~/.openrubot-companion` (legacy fallback: `~/.openmausbot-companion`) |
+| Имя бота по умолчанию | `Open_Ru_bot` |
 
 Не использовать: OpenMausBot, MausBot, OpenGrokBot, SupaMaus, SupaMaus Software, курсор-маскот upstream, логотип/иконки upstream. Исключения — только обязательная атрибуция в `LICENSE`, `NOTICE`, `third_party/`, `LICENSING.md` и исторические технические идентификаторы, перечисленные в `STAGE_04_REBRANDING.md` (раздел 8).
 
@@ -26,14 +26,14 @@
 - `src/lib/brand.ts`, `server/brand.ts` — `DEFAULT_BRAND`, `PRODUCT_NAME` из `BRAND`.
 - Иконки и знак: `build/icon.svg` → `build/icon.{png,ico,icns}`, `build/icon.iconset/*`; веб: `public/app-icon.svg` → `app-icon-192.png`, `app-icon-512.png`, `apple-touch-icon.png`. Исходник — `build/icon.svg` и `public/app-icon.svg` (один и тот же знак; в `build/` — с сеткой macOS `translate(100 100) scale(0.8046875)`, в `public/` — полный тайл `rx=224`).
 - DMG-фон: `build/dmg/background.svg` → `node build/dmg/render.mjs` → `build/background*.png`.
-- Локали: `AgentSfera` в английских ключах, «АгентСфера» в русских (и согласованные формы в других языках — по существующей практике каталога).
+- Локали: `Open_Ru_bot` в английских ключах, «Open_Ru_bot» в русских (и согласованные формы в других языках — по существующей практике каталога).
 
 ### Как заменить бренд в будущем
 
 1. Изменить значения в `shared/brand.json` (имя, id, appId, протокол, каталоги, репозиторий).
 2. Обновить `electron-builder.yml` (productName, artifactName, shortcutName, лицензии, publish) и `package.json` (`name`, `desktopName`, `author`, `homepage`, `repository`).
 3. Заменить иконки в `build/` и `public/` (SVG → PNG/ICO/ICNS/иконсет).
-4. Пройти по локалям поиском `АгентСфера|AgentSfera` и обновить `source-hashes.json` (`pnpm i18n:check` подскажет устаревшие хеши).
+4. Пройти по локалям поиском `Open_Ru_bot|Open_Ru_bot` и обновить `source-hashes.json` (`pnpm i18n:check` подскажет устаревшие хеши).
 5. Обновить `README.md`, `NOTICE` (свой copyright и уведомление об изменениях), отчёты.
 6. Запустить `pnpm i18n:check`, тесты локализации/бренда, `pnpm lint`, `pnpm typecheck`, `pnpm build`, `pnpm build:server`, `pnpm check:electron`.
 
@@ -77,9 +77,9 @@
 ## 5. Обязательная атрибуция
 
 - `LICENSE` — Apache License 2.0 (не изменять).
-- `NOTICE` — исходный copyright OpenMausBot (Milind Soni and OpenMausBot contributors), новый блок AgentSfera edition (Pavel Novopoltsev) и все сторонние уведомления; не удалять существующие разделы.
-- `LICENSING.md`, `third_party/` — сохраняются; товарные знаки OpenMausBot/MausBot/Supamaus принадлежат Supamaus Software Private Limited и в бренде АгентСфера не используются.
-- Рабочее название «АгентСфера» требует проверки на товарные знаки перед коммерческим релизом.
+- `NOTICE` — исходный copyright OpenMausBot (Milind Soni and OpenMausBot contributors), новый блок Open_Ru_bot edition (Pavel Novopoltsev) и все сторонние уведомления; не удалять существующие разделы.
+- `LICENSING.md`, `third_party/` — сохраняются; товарные знаки OpenMausBot/MausBot/Supamaus принадлежат Supamaus Software Private Limited и в бренде Open_Ru_bot не используются.
+- Рабочее название «Open_Ru_bot» требует проверки на товарные знаки перед коммерческим релизом.
 
 ## 6. Чего не делать
 

@@ -1,5 +1,5 @@
-// The native Antigravity CLI's session budget over every server of a session: AgentSfera's own, the connected apps and
-// the person's own servers behind AgentSfera's relays. The CLI leaves out a session's largest tools first once their
+// The native Antigravity CLI's session budget over every server of a session: Open_Ru_bot's own, the connected apps and
+// the person's own servers behind Open_Ru_bot's relays. The CLI leaves out a session's largest tools first once their
 // definitions pass its budget (kept about 58,700 bytes of ~100 tools on 1.5.16 to 1.5.18), which reads as "every tool
 // over about 950 bytes is dropped" once a connected-apps server adds dozens of tools.
 import { mkdtempSync } from "node:fs";
@@ -276,12 +276,12 @@ describe("the session's tool budget over every server", () => {
     const notes: Stdio = { name: "notes", command: "npx", args: ["notes-mcp"], env: [] };
     const { planned, logged } = plan([agents, notes], mkdtempSync(join(tmpdir(), "stb-")));
     expect(planned[1]).toBe(notes);
-    expect(logged).toContain(`[mcp] notes: not relayed by AgentSfera, so not fitted to the session's tool budget (${UNKNOWN_LIST_RESERVE} bytes set aside each)`);
+    expect(logged).toContain(`[mcp] notes: not relayed by Open_Ru_bot, so not fitted to the session's tool budget (${UNKNOWN_LIST_RESERVE} bytes set aside each)`);
   });
 
   it("sizes the computer's bridge wherever the computer runs (this computer, Local VM, VPS), from source or the built app", () => {
     const recordsDir = mkdtempSync(join(tmpdir(), "stb-"));
-    const built = (name: string) => `C:\\Program Files\\AgentSfera\\resources\\server\\${name}.js`;
+    const built = (name: string) => `C:\\Program Files\\Open_Ru_bot\\resources\\server\\${name}.js`;
     const bridges = [SPAWNED_PROXIES.localComputer, SPAWNED_PROXIES.containerMcp, SPAWNED_PROXIES.vpsContainerMcp, built("container-mcp"), built("vps-container-mcp")];
     for (const script of bridges) {
       const { planned, logged } = plan([agents, { ...relay("computer", script), args: [script, "docker", "omb-local-vm"] }], recordsDir);

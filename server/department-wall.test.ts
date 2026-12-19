@@ -117,8 +117,8 @@ describe("the team's own rules from its admin portal", () => {
     expect(teamCoordinationRules()).toEqual({ reach: "chiefs", bots: { [scout.id]: { never: [atlas.id] } } });
   });
 
-  it("reports names only: no hidden bot, no person's own AgentSfera, nobody who made one", () => {
-    const roster = teamRosterOf([...bots, { id: "own-1", name: "AgentSfera", defaultBot: true, createdBy: "a@acme.test" } as never, { id: "gone-1", name: "Gone", hidden: true }], ["Engineering", " Research "]);
+  it("reports names only: no hidden bot, no person's own Open_Ru_bot, nobody who made one", () => {
+    const roster = teamRosterOf([...bots, { id: "own-1", name: "Open_Ru_bot", defaultBot: true, createdBy: "a@acme.test" } as never, { id: "gone-1", name: "Gone", hidden: true }], ["Engineering", " Research "]);
     expect(roster.departments).toEqual(["Engineering", "Research"]);
     expect(roster.bots.map((bot) => bot.id)).toEqual(bots.map((bot) => bot.id));
     expect(roster.bots.find((bot) => bot.id === atlas.id)).toEqual({ id: atlas.id, name: "Atlas", department: "Engineering", chief: true });

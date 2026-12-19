@@ -1,23 +1,23 @@
 <p align="center">
-  <img src="docs/assets/agentsfera-banner.svg" alt="АгентСфера — открытая платформа ИИ-агентов" width="100%">
+  <img src="docs/assets/openrubot-banner.svg" alt="Open_Ru_bot — открытая платформа ИИ-агентов" width="100%">
 </p>
 
-# АгентСфера (AgentSfera)
+# Open_Ru_bot (Open_Ru_bot)
 
 **Открытая платформа ИИ-агентов для работы и бизнеса: своя команда ботов в чат-интерфейсе, на вашей машине или на вашем сервере.**
 
-[Репозиторий](https://github.com/pavelvladimirovich258614-sys/AgentSfera) · [Wiki](https://github.com/pavelvladimirovich258614-sys/AgentSfera/wiki) · [Releases](https://github.com/pavelvladimirovich258614-sys/AgentSfera/releases) · [Issues](https://github.com/pavelvladimirovich258614-sys/AgentSfera/issues)
+[Репозиторий](https://github.com/pavelvladimirovich258614-sys/Open_Ru_bot) · [Wiki](https://github.com/pavelvladimirovich258614-sys/Open_Ru_bot/wiki) · [Releases](https://github.com/pavelvladimirovich258614-sys/Open_Ru_bot/releases) · [Issues](https://github.com/pavelvladimirovich258614-sys/Open_Ru_bot/issues)
 
-> Рабочее название продукта — **«АгентСфера»** (латинское написание AgentSfera, технический идентификатор `agentsfera`). Название используется до проверки товарных знаков.
+> Рабочее название продукта — **«Open_Ru_bot»** (латинское написание Open_Ru_bot, технический идентификатор `openrubot`). Название используется до проверки товарных знаков.
 
-АгентСфера — российская редакция открытого проекта [OpenMausBot](https://github.com/milind-soni/OpenMausBot) (лицензия Apache 2.0). Каждый бот в списке слева — настоящий агент со своей моделью, памятью беседы, инструментами и доступом к подключённым сервисам. С ним общаются как с сотрудником: ставят задачи, смотрят ход работы, подтверждают важные действия.
+Open_Ru_bot — российская редакция открытого проекта [OpenMausBot](https://github.com/milind-soni/OpenMausBot) (лицензия Apache 2.0). Каждый бот в списке слева — настоящий агент со своей моделью, памятью беседы, инструментами и доступом к подключённым сервисам. С ним общаются как с сотрудником: ставят задачи, смотрят ход работы, подтверждают важные действия.
 
 **Статус сборки:** ранняя рабочая сборка. Установщики не подписаны цифровым сертификатом — операционная система может показать предупреждение. Автоматические обновления отключены до первого проверенного релиза; обновления будут публиковаться в собственном канале GitHub Releases этого репозитория.
 
 ## Что уже есть
 
 - **Своя модель для каждого бота.** Локальные CLI-движки (Claude, Codex, Kimi и другие ACP-совместимые), Grok Build, а также OpenAI-совместимые провайдеры и пользовательские API-интеграции. Ключи и настройки хранятся локально.
-- **Локальный сервер.** Один процесс на `127.0.0.1` (или на вашем сервере) управляет агентами, историей бесед и инструментами. Данные хранятся в `~/.agentsfera` (Windows: `%USERPROFILE%\.agentsfera`).
+- **Локальный сервер.** Один процесс на `127.0.0.1` (или на вашем сервере) управляет агентами, историей бесед и инструментами. Данные хранятся в `~/.openrubot` (Windows: `%USERPROFILE%\.openrubot`).
 - **Навыки и автоматизации.** Каталог готовых сценариев и «Конструктор навыков» для сборки собственных действий без программирования.
 - **MCP-коннекторы и инструменты.** Подключение внешних MCP-серверов и сервисов, работа с браузером и компьютером.
 - **Русский интерфейс.** Все 19 языковых пакетов сохранены, русская локализация — 100 % (см. `project-reports/STAGE_02_LOCALIZATION.md`).
@@ -82,35 +82,35 @@ node --test electron/userdata-migration.node-test.mjs electron/companion-setting
 node --test electron/updater.test.mjs
 ```
 
-Сборка настольного приложения выполняется через `electron-builder` (конфигурация `electron-builder.yml`: `appId com.agentsfera.app`, продукт `AgentSfera`, артефакты `AgentSfera-<версия>-<арх>.*`).
+Сборка настольного приложения выполняется через `electron-builder` (конфигурация `electron-builder.yml`: `appId com.openrubot.app`, продукт `Open_Ru_bot`, артефакты `Open_Ru_bot-<версия>-<арх>.*`).
 
 Правила изолированной проверки сервера и бесед — в `docs/verification/README.md`. Никогда не проверяйте изменения на рабочей копии данных пользователя.
 
 ## Данные пользователя и переход со старой версии
 
-Каталог данных по умолчанию — `~/.agentsfera`. При первом запуске новой версии, если каталог `~/.agentsfera` ещё пуст, а рядом есть каталог предыдущей версии (`~/.openmausbot` или более старый `~/.opengrokbot`), сервер **копирует** его в `~/.agentsfera`:
+Каталог данных по умолчанию — `~/.openrubot`. При первом запуске новой версии, если каталог `~/.openrubot` ещё пуст, а рядом есть каталог предыдущей версии (`~/.openmausbot` или более старый `~/.opengrokbot`), сервер **копирует** его в `~/.openrubot`:
 
 - исходный каталог остаётся на месте как резервная копия и не изменяется;
-- существующие данные в `~/.agentsfera` никогда не перезаписываются;
+- существующие данные в `~/.openrubot` никогда не перезаписываются;
 - копия сначала собирается во временном каталоге рядом и переименовывается только после успешного завершения;
 - в новый каталог записывается отметка `brand-migration.json` (`from`, `to`, `at`, `mode: "copy"`, `sourceKept: true`);
 - откат удаляет только созданную миграцией копию (`rollbackDataDir`) и не затрагивает исходные данные; можно также задать `OMB_DATA_DIR` со старым каталогом.
 
-Настольное приложение аналогично переносит каталог `userData` (`OpenMausBot` → `AgentSfera`) копированием с сохранением исходного каталога. Хранилище сопряжённых устройств companion использует `~/.agentsfera-companion`, сохраняя старый `~/.openmausbot-companion` до появления нового.
+Настольное приложение аналогично переносит каталог `userData` (`OpenMausBot` → `Open_Ru_bot`) копированием с сохранением исходного каталога. Хранилище сопряжённых устройств companion использует `~/.openrubot-companion`, сохраняя старый `~/.openmausbot-companion` до появления нового.
 
-Переменные окружения `OMB_*`, HTTP API, протоколы MCP/ACP, форматы баз данных и существующие файлы конфигурации сохранены для совместимости. Протокол глубоких ссылок — `agentsfera://`; старый `openmausbot://` принимается как алиас.
+Переменные окружения `OMB_*`, HTTP API, протоколы MCP/ACP, форматы баз данных и существующие файлы конфигурации сохранены для совместимости. Протокол глубоких ссылок — `openrubot://`; старый `openmausbot://` принимается как алиас.
 
 ## Лицензия и атрибуция
 
-Код распространяется по лицензии [Apache License 2.0](LICENSE). Исходный проект — OpenMausBot, Copyright 2026 Milind Soni and OpenMausBot contributors. Атрибуция сторонних компонентов и уведомление об изменениях — в [NOTICE](NOTICE) и каталоге [`third_party/`](third_party/). Названия OpenMausBot/MausBot и исходный маскот являются товарными знаками Supamaus Software Private Limited и в этой редакции не используются; собственный бренд «АгентСфера» — рабочее название (см. `project-reports/BRAND_GUIDELINES.md`).
+Код распространяется по лицензии [Apache License 2.0](LICENSE). Исходный проект — OpenMausBot, Copyright 2026 Milind Soni and OpenMausBot contributors. Атрибуция сторонних компонентов и уведомление об изменениях — в [NOTICE](NOTICE) и каталоге [`third_party/`](third_party/). Названия OpenMausBot/MausBot и исходный маскот являются товарными знаками Supamaus Software Private Limited и в этой редакции не используются; собственный бренд «Open_Ru_bot» — рабочее название (см. `project-reports/BRAND_GUIDELINES.md`).
 
 ## Репозиторий, вики и релизы
 
-Это отдельный независимый проект «АгентСфера» (не GitHub-форк): исходная кодовая база OpenMausBot распространяется под Apache 2.0, атрибуция сохранена в [NOTICE](NOTICE). Материалы проекта:
+Это отдельный независимый проект «Open_Ru_bot» (не GitHub-форк): исходная кодовая база OpenMausBot распространяется под Apache 2.0, атрибуция сохранена в [NOTICE](NOTICE). Материалы проекта:
 
-- [Wiki](https://github.com/pavelvladimirovich258614-sys/AgentSfera/wiki) — руководства по установке, провайдерам, MCP-коннекторам, обновлениям и развёртыванию; исходники страниц лежат в `wiki/`.
-- [Releases](https://github.com/pavelvladimirovich258614-sys/AgentSfera/releases) — сборки и заметки к релизам; автообновления используют канал этого репозитория.
-- [Issues](https://github.com/pavelvladimirovich258614-sys/AgentSfera/issues) — обратная связь и ошибки.
+- [Wiki](https://github.com/pavelvladimirovich258614-sys/Open_Ru_bot/wiki) — руководства по установке, провайдерам, MCP-коннекторам, обновлениям и развёртыванию; исходники страниц лежат в `wiki/`.
+- [Releases](https://github.com/pavelvladimirovich258614-sys/Open_Ru_bot/releases) — сборки и заметки к релизам; автообновления используют канал этого репозитория.
+- [Issues](https://github.com/pavelvladimirovich258614-sys/Open_Ru_bot/issues) — обратная связь и ошибки.
 - Новые релизы upstream OpenMausBot отслеживаются workflow «Upstream release watch»: в Releases появляется предварительный релиз `upstream-*`, а в Issues — задача на синхронизацию (автоматическая замена приложения upstream-сборкой не выполняется).
 
 ## Документация проекта
@@ -124,4 +124,4 @@ node --test electron/updater.test.mjs
 - `docs/localization-ru.md` — глоссарий и правила русской локализации;
 - `docs/verification/README.md` — как безопасно проверять изменения.
 
-Вопросы и сообщения об ошибках — в GitHub Issues этого репозитория: <https://github.com/pavelvladimirovich258614-sys/AgentSfera/issues>.
+Вопросы и сообщения об ошибках — в GitHub Issues этого репозитория: <https://github.com/pavelvladimirovich258614-sys/Open_Ru_bot/issues>.

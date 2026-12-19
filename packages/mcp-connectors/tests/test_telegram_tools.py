@@ -6,8 +6,8 @@ import pytest
 
 from fake_telegram import TEST_TOKEN
 from helpers import call_tool, list_tools
-from agentsfera_mcp.telegram.client import TelegramClient
-from agentsfera_mcp.telegram.server import build_server
+from openrubot_mcp.telegram.client import TelegramClient
+from openrubot_mcp.telegram.server import build_server
 
 ALL_TOOLS = {"telegram_get_me", "telegram_send_message", "telegram_get_chat", "telegram_get_updates"}
 
@@ -73,8 +73,8 @@ def test_get_me_returns_compact_bot_profile(telegram_server, fake_telegram):
     assert json.loads(text) == {
         "id": 42,
         "is_bot": True,
-        "first_name": "AgentSfera Test",
-        "username": "agentsfera_test_bot",
+        "first_name": "Open_Ru_bot Test",
+        "username": "openrubot_test_bot",
         "can_join_groups": True,
         "can_read_all_group_messages": False,
     }
@@ -228,5 +228,5 @@ def test_default_server_reads_env_and_api_base(fake_telegram, monkeypatch):
     server = build_server()
     is_error, text = call_tool(server, "telegram_get_me")
     assert is_error is False
-    assert json.loads(text)["username"] == "agentsfera_test_bot"
+    assert json.loads(text)["username"] == "openrubot_test_bot"
     assert fake_telegram.requests[-1].path == f"/bot{TEST_TOKEN}/getMe"

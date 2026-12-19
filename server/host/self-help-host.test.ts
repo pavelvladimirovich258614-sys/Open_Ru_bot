@@ -57,7 +57,7 @@ function fixture(over: Partial<SelfHelpHostDeps> & { features?: AppConfig["featu
     instances: () => [{ instanceId: "claude", displayName: "Claude", driverKind: "claude" }, { instanceId: "codex", displayName: "Codex", driverKind: "codex" }],
     snapshot: (id) => snapshots[id],
     latest: async () => ({ current: "0.1.195", install: "npm", latest: "0.1.195", available: false }),
-    guide: () => "---\nname: openmausbot-docs\n---\n# AgentSfera, documented\n\nRead config.json.\n\n## Where a question goes\n\n| Memory | `memory.md` |",
+    guide: () => "---\nname: openmausbot-docs\n---\n# Open_Ru_bot, documented\n\nRead config.json.\n\n## Where a question goes\n\n| Memory | `memory.md` |",
     owner: (turn) => turn.threadId === "owner-thread",
     computers: (turn) => { computerTurns.push(turn.threadId); return turn.threadId === "owner-thread" ? [{ name: "Studio Mac", online: true, lent: true }] : []; },
     places: () => [{ name: "My Cloud", kind: "cloud", seen: Date.parse("2026-12-04T23:00:00Z") }],
@@ -72,7 +72,7 @@ const memberTurn = { botId: "kiwi", threadId: "member-thread", generation: "g2" 
 describe("app_settings about and doctor on this server", () => {
   it("about leads with this version and carries the built-in guide", () => {
     const text = fixture().host.about();
-    expect(text).toMatch(/^This is AgentSfera 0\.1\.195\./);
+    expect(text).toMatch(/^This is Open_Ru_bot 0\.1\.195\./);
     expect(text).toContain("## Where a question goes");
     expect(text).not.toContain("Read config.json.");
     expect(text).not.toContain("Turned on here:");

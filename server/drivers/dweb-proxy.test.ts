@@ -37,7 +37,7 @@ beforeAll(async () => {
     if (req.method === "GET" && req.url === "/api/repo/status") {
       res.statusCode = repoStatus;
       return res.end(
-        JSON.stringify(repoStatus === 200 ? { repo: "AgentSfera", branch: "main", commit: "abc123" } : { error: "offline" }),
+        JSON.stringify(repoStatus === 200 ? { repo: "Open_Ru_bot", branch: "main", commit: "abc123" } : { error: "offline" }),
       );
     }
     if (req.method === "GET" && req.url === "/api/opencode/models") {

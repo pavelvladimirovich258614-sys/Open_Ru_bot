@@ -40,7 +40,7 @@ beforeEach(() => {
   reach = "connected";
   calls = [];
   f.dispatch.mockReset();
-  f.state = { config: {}, bots: [{ id: "chief", name: "AgentSfera", threadId: "t0", tasks: [{ threadId: "t1" }, { threadId: "t2" }] }], groups: [] };
+  f.state = { config: {}, bots: [{ id: "chief", name: "Open_Ru_bot", threadId: "t0", tasks: [{ threadId: "t1" }, { threadId: "t2" }] }], groups: [] };
   f.api.mockReset();
   f.api.mockImplementation(async (path: string, init?: { method?: string }) => {
     calls.push(`${init?.method ?? "GET"} ${path}`);
@@ -58,11 +58,11 @@ afterEach(async () => {
   vi.unstubAllGlobals();
 });
 
-describe("Settings → Import & export: AgentSfera MCP", () => {
+describe("Settings → Import & export: Open_Ru_bot MCP", () => {
   it("is off until turned on, then shows the link, its Copy and where to paste it, and turns off", async () => {
     await render();
-    expect(shown()).toContain("AgentSfera MCP");
-    expect(shown()).toContain("Lets your agents, like Claude Code, Codex, Cursor or Grok Bot, hand tasks to AgentSfera.");
+    expect(shown()).toContain("Open_Ru_bot MCP");
+    expect(shown()).toContain("Lets your agents, like Claude Code, Codex, Cursor or Grok Bot, hand tasks to Open_Ru_bot.");
     expect(host.querySelector('input[aria-label="Your MCP link"]')).toBeNull();
     await act(async () => button("Get the link")!.click());
     await tick();
@@ -95,7 +95,7 @@ describe("Settings → Import & export: AgentSfera MCP", () => {
     on = true;
     reach = "connecting";
     await render();
-    expect(shown()).toContain("On, but AgentSfera can't get online right now, so your agents can't reach it. It keeps trying, and the link stays the same.");
+    expect(shown()).toContain("On, but Open_Ru_bot can't get online right now, so your agents can't reach it. It keeps trying, and the link stays the same.");
     expect(host.querySelector<HTMLInputElement>('input[aria-label="Your MCP link"]')!.value).toBe(LINK);
     expect(button("Use it here")).toBeUndefined();
   });
@@ -104,7 +104,7 @@ describe("Settings → Import & export: AgentSfera MCP", () => {
     on = true;
     reach = "elsewhere";
     await render();
-    expect(shown()).toContain("Another copy of AgentSfera is using this link, so what your agents send goes there.");
+    expect(shown()).toContain("Another copy of Open_Ru_bot is using this link, so what your agents send goes there.");
     reach = "connected";
     await act(async () => button("Use it here")!.click());
     await tick();
@@ -152,8 +152,8 @@ describe("Settings → Import & export: AgentSfera MCP", () => {
     place();
     await render();
     expect(f.api).not.toHaveBeenCalled();
-    expect(shown()).toContain("AgentSfera MCP");
-    expect(shown()).toContain("Your link comes from the AgentSfera desktop app on your computer. Open Settings for This computer there, then Import & export.");
+    expect(shown()).toContain("Open_Ru_bot MCP");
+    expect(shown()).toContain("Your link comes from the Open_Ru_bot desktop app on your computer. Open Settings for This computer there, then Import & export.");
     expect(host.querySelector("[data-settings-inert]")).not.toBeNull();
   });
 });

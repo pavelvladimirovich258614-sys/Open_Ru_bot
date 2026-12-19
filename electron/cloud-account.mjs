@@ -10,7 +10,7 @@ const { englishText } = nativeText;
 
 export const CLOUD_ORIGIN = process.env.OMB_CLOUD_ORIGIN || "https://cloud.openmausbot.com";
 const CLOUD_ON = new Set(["1", "true", "on", "yes"]);
-/** AgentSfera edition: the inherited hosted Cloud is off unless explicitly enabled (OMB_CLOUD_SERVICES=1). */
+/** Open_Ru_bot edition: the inherited hosted Cloud is off unless explicitly enabled (OMB_CLOUD_SERVICES=1). */
 export function cloudServicesEnabled(env = process.env) {
   return typeof env.OMB_CLOUD_SERVICES === "string" && CLOUD_ON.has(env.OMB_CLOUD_SERVICES.trim().toLowerCase());
 }

@@ -98,8 +98,8 @@ describe("a Fish Audio call's relay", () => {
     ]);
     await expect(result).resolves.toBe("It is booked for 7pm.");
     await vi.waitFor(() => expect(session.sendUserMessage).toHaveBeenCalledTimes(2));
-    expect(session.sendUserMessage).toHaveBeenNthCalledWith(1, "[AgentSfera] The confirmation email arrived.", { audio: true });
-    expect(session.sendUserMessage).toHaveBeenNthCalledWith(2, "[AgentSfera] Looking at the calendar", { audio: false });
+    expect(session.sendUserMessage).toHaveBeenNthCalledWith(1, "[Open_Ru_bot] The confirmation email arrived.", { audio: true });
+    expect(session.sendUserMessage).toHaveBeenNthCalledWith(2, "[Open_Ru_bot] Looking at the calendar", { audio: false });
   });
 
   it("holds the bot's update while the person is mid-sentence, and gives it to the agent once they finish", async () => {
@@ -110,9 +110,9 @@ describe("a Fish Audio call's relay", () => {
       { type: "append", kind: "thinking", content: "Still working", delegationId: null },
     ]);
     await vi.waitFor(() => expect(session.sendUserMessage).toHaveBeenCalledTimes(1));
-    expect(session.sendUserMessage).toHaveBeenCalledWith("[AgentSfera] Still working", { audio: false });
+    expect(session.sendUserMessage).toHaveBeenCalledWith("[Open_Ru_bot] Still working", { audio: false });
     session.on.onUserTranscript({ segmentId: "u1", text: "and one more thing", final: true });
-    expect(session.sendUserMessage).toHaveBeenLastCalledWith("[AgentSfera] Bo sent the report.", { audio: true });
+    expect(session.sendUserMessage).toHaveBeenLastCalledWith("[Open_Ru_bot] Bo sent the report.", { audio: true });
     expect(session.sendUserMessage).toHaveBeenCalledTimes(2);
   });
 
@@ -124,7 +124,7 @@ describe("a Fish Audio call's relay", () => {
     await vi.advanceTimersByTimeAsync(HOLD_WHILE_HEARD_MS - 100);
     expect(session.sendUserMessage).not.toHaveBeenCalled();
     await vi.advanceTimersByTimeAsync(100);
-    expect(session.sendUserMessage).toHaveBeenCalledWith("[AgentSfera] Done.", { audio: true });
+    expect(session.sendUserMessage).toHaveBeenCalledWith("[Open_Ru_bot] Done.", { audio: true });
   });
 
   it("keeps the delegation id to the relay's alphabet and never forwards the agent's arguments", async () => {

@@ -277,16 +277,16 @@ describe("sign in with your email on a hosted server", () => {
   });
 });
 
-describe("AgentSfera's app sign-in for a self-hosted member", () => {
+describe("Open_Ru_bot's app sign-in for a self-hosted member", () => {
   const app = { origin: EXTENSION };
   const from = "198.51.100.77";
   const appVerify = async (email: string, headers: Record<string, string> = app, extra: Record<string, unknown> = {}) => {
     expect((await call("/api/auth/email/start", { body: { email }, from })).status).toBe(200);
-    return call("/api/auth/email/app-verify", { body: { email, code: stub.otp, label: "AgentSfera (Chrome)", installation: MBX, platform: "chrome", ...extra }, headers, from });
+    return call("/api/auth/email/app-verify", { body: { email, code: stub.otp, label: "Open_Ru_bot (Chrome)", installation: MBX, platform: "chrome", ...extra }, headers, from });
   };
   const bearer = (token: string) => ({ authorization: `Bearer ${token}` });
 
-  it("advertises the app sign-in, and gives AgentSfera a bearer token in the body and never a cookie", async () => {
+  it("advertises the app sign-in, and gives Open_Ru_bot a bearer token in the body and never a cookie", async () => {
     const probe = await call("/.well-known/openmausbot/environment");
     expect(probe.body.capabilities.extension).toMatchObject({ login: false, emailApp: true, hostedApp: false });
     const signedIn = await appVerify("staff@example.test");
@@ -310,7 +310,7 @@ describe("AgentSfera's app sign-in for a self-hosted member", () => {
     const member = (await appVerify("staff@example.test")).body.token as string;
     const made = await call("/api/auth/member-code", { body: { scopes: ["admin", "client"], installation: MBX, renewal: true }, headers: bearer(member) });
     expect(made).toMatchObject({ status: 200, body: { member: true } });
-    const paired = await call("/api/auth/pair", { body: { code: made.body.credential, label: "AgentSfera (Chrome)", installation: MBX } });
+    const paired = await call("/api/auth/pair", { body: { code: made.body.credential, label: "Open_Ru_bot (Chrome)", installation: MBX } });
     expect(paired.status).toBe(200);
     expect(paired.body.session).toMatchObject({ scopes: ["client"], email: "staff@example.test", installation: MBX });
     expect((await call("/api/auth/member-code", { body: { installation: "mbx_" + "Q".repeat(22) }, headers: bearer(member) })).status, "a copy makes a code for itself only").toBe(403);
@@ -328,7 +328,7 @@ describe("AgentSfera's app sign-in for a self-hosted member", () => {
   });
 });
 
-describe("the one-click page for AgentSfera", () => {
+describe("the one-click page for Open_Ru_bot", () => {
   const verifier = randomBytes(32).toString("base64url");
   const challenge = createHash("sha256").update(verifier).digest("base64url");
   const query = new URLSearchParams({ challenge, id: EXTENSION_ID, installation: MBX }).toString();
@@ -339,13 +339,13 @@ describe("the one-click page for AgentSfera", () => {
     req.on("error", reject); req.end(body);
   });
 
-  it("asks a signed-in person, then sends a code bound to the challenge to AgentSfera's own address", async () => {
+  it("asks a signed-in person, then sends a code bound to the challenge to Open_Ru_bot's own address", async () => {
     expect((await call(`/pair/extension?${query}`)).status).toBe(401);
     expect((await call(`/pair/extension?${new URLSearchParams({ challenge, id: "a".repeat(32), installation: MBX })}`)).status, "an extension ID not let in").toBe(400);
     const cookie = await signIn("her@example.test");
     const shown = await call(`/pair/extension?${query}`, { headers: { cookie } });
     expect(shown.status).toBe(200);
-    expect(shown.body).toContain("Connect AgentSfera?");
+    expect(shown.body).toContain("Connect Open_Ru_bot?");
     expect(String(shown.headers["content-security-policy"])).toContain("frame-ancestors 'none'");
     expect((await form(cookie, `${query}&answer=connect`, "https://evil.test")).status, "a cross-site form").toBe(403);
     const target = (reply: Reply) => String(reply.body).match(/http-equiv="refresh" content="0;url=([^"]+)"/)?.[1]?.replace(/&#35;/g, "#") ?? "";
@@ -356,10 +356,10 @@ describe("the one-click page for AgentSfera", () => {
     const location = new URL(target(sent));
     expect(location.origin).toBe(`https://${EXTENSION_ID}.chromiumapp.org`);
     const code = new URLSearchParams(location.hash.slice(1)).get("code")!;
-    const without = await call("/api/auth/pair", { body: { code, label: "AgentSfera (Chrome)", installation: MBX }, from: "198.51.100.90" });
+    const without = await call("/api/auth/pair", { body: { code, label: "Open_Ru_bot (Chrome)", installation: MBX }, from: "198.51.100.90" });
     expect(without.status, "no verifier, no session").toBe(401);
-    const traded = await call("/api/auth/pair", { body: { code, label: "AgentSfera (Chrome)", installation: MBX, verifier }, from: "198.51.100.90" });
+    const traded = await call("/api/auth/pair", { body: { code, label: "Open_Ru_bot (Chrome)", installation: MBX, verifier }, from: "198.51.100.90" });
     expect(traded.status).toBe(200);
-    expect(traded.body.session).toMatchObject({ label: "AgentSfera (Chrome)", installation: MBX, scopes: ["admin", "client"] });
+    expect(traded.body.session).toMatchObject({ label: "Open_Ru_bot (Chrome)", installation: MBX, scopes: ["admin", "client"] });
   });
 });

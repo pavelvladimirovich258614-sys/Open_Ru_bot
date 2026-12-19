@@ -37,7 +37,7 @@ test("a check sorts a server into connected, a passing problem, or one that need
   assert.deepEqual(ok, { kind: "ok", version: "0.1.140", install: "docker" });
   assert.deepEqual(await checkServer("https://maus.example.com", fetchFrom({})), { kind: "transient", cause: "refused" });
   assert.deepEqual(await checkServer("https://maus.example.com", fetchFrom({ "/.well-known/openmausbot/environment": () => new Response("", { status: 502 }) })), { kind: "transient", cause: "proxy" });
-  assert.deepEqual(await checkServer("https://maus.example.com", fetchFrom({ "/.well-known/openmausbot/environment": () => new Response("<html>", { status: 200 }) })), { kind: "transient", cause: "notAgentSfera" });
+  assert.deepEqual(await checkServer("https://maus.example.com", fetchFrom({ "/.well-known/openmausbot/environment": () => new Response("<html>", { status: 200 }) })), { kind: "transient", cause: "notOpen_Ru_bot" });
   const failing = (error) => async () => { throw error; };
   assert.deepEqual(await checkServer("http://studio.tail4c2e.ts.net:8799", failing(new Error("net::ERR_NAME_NOT_RESOLVED"))), { kind: "transient", cause: "dns" });
   assert.deepEqual(await checkServer("http://192.168.1.20:8799", failing(Object.assign(new Error("timed out"), { name: "TimeoutError" }))), { kind: "transient", cause: "timeout" });

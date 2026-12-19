@@ -3,15 +3,15 @@
 The app can show a card in its corner (a sponsor's offer, product news, a tip) that nobody shipped in a release. The cards
 live in one file in this repository, [`announcements/announcements.json`](../announcements/announcements.json). Merge a
 change to it on `main` and every install that runs this version or later picks it up within about an hour. In the
-AgentSfera edition the feed is off by default: nothing is downloaded unless `OMB_DISABLE_ANNOUNCEMENTS=0` is set.
+Open_Ru_bot edition the feed is off by default: nothing is downloaded unless `OMB_DISABLE_ANNOUNCEMENTS=0` is set.
 
 ## How it works
 
 - **One file on `main`.** The app's server downloads
-  `https://raw.githubusercontent.com/pavelvladimirovich258614-sys/AgentSfera/main/announcements/announcements.json` when a page of the app
+  `https://raw.githubusercontent.com/pavelvladimirovich258614-sys/Open_Ru_bot/main/announcements/announcements.json` when a page of the app
   asks for the cards: at launch, then about hourly while the app is in use. Whoever can merge to `main` can publish a card;
   there is no other sign-in and no backend.
-- **The server fetches, the page decides.** The desktop app's own server, a AgentSfera Cloud and a self-hosted server all
+- **The server fetches, the page decides.** The desktop app's own server, a Open_Ru_bot Cloud and a self-hosted server all
   download the file the same way (`server/announcements/feed.ts`) and hand the cards to their pages at
   `GET /api/announcements`. Each page then decides, from what it already knows, whether a card is for the person looking
   at it (`src/lib/announcements.ts`). Nothing about the person goes anywhere.
@@ -81,7 +81,7 @@ shows it again to everyone.
       "kind": "sponsor",
       "label": "Sponsor",
       "title": "Acme Inference: $5 of free credit",
-      "body": "Acme Inference sponsors AgentSfera. New accounts get $5 of credit for any model they serve.",
+      "body": "Acme Inference sponsors Open_Ru_bot. New accounts get $5 of credit for any model they serve.",
       "primary": { "label": "Get a key", "action": { "open_url": "https://example.com/acme?utm_source=openmausbot&utm_medium=sponsorship" } },
       "secondary": { "label": "Add a key", "action": { "open": "api_keys" } },
       "starts": "2026-12-01T00:00:00Z",
@@ -143,7 +143,7 @@ so a card written for a newer app never reaches an older one by accident):
 | --- | --- | --- |
 | `minVersion`, `maxVersion` | `"0.1.153"` | The page's app version, inclusive. A Cloud's page has its Cloud's version. |
 | `platforms` | `mac`, `windows`, `linux`, `ios`, `android` | The device the page is open on. |
-| `surfaces` | `desktop`, `cloud`, `server` | The desktop app's own page; a AgentSfera Cloud's page (in a browser or in the desktop's window); any other server's page (self-hosted, or the app in a browser). |
+| `surfaces` | `desktop`, `cloud`, `server` | The desktop app's own page; a Open_Ru_bot Cloud's page (in a browser or in the desktop's window); any other server's page (self-hosted, or the app in a browser). |
 | `plans` | `none`, `cloud`, `team` | `none`: no Cloud plan of one's own (signed out, or a free account); `cloud`: a Cloud of one's own, or its page; `team`: a Team Cloud's page. Known on the desktop app's page and on a Cloud's page; a card with `plans` never shows on another server's page. |
 | `people` | `new`, `existing` | `existing`: a bot here has answered someone before this launch; `new`: none has. |
 | `languages` | the language codes above | The app's language, or its language without the region. |
@@ -166,7 +166,7 @@ that use it.
   that launch and follows it there.
 - **At most one remote card a launch**, and **at most one `sponsor` card in any 7 days** per person (counted from the day
   one was shown).
-- **Never** in the launch whose welcome just finished, over AgentSfera's first-launch card, during a live call, or while a
+- **Never** in the launch whose welcome just finished, over Open_Ru_bot's first-launch card, during a live call, or while a
   move to My Cloud is under way.
 - **Never on a branded build** (`brandStatus().source === "file"`), any kind, as the What's new popup.
 - **Sponsor cards** also skip a desktop whose organization's policy limits the AI providers (company models only, or a
@@ -216,7 +216,7 @@ update's own row never raises it.
 reaches installs within the hour, and a bump that never ships would list a release nobody can get):
 
 ```sh
-gh release view v0.1.176 -R pavelvladimirovich258614-sys/AgentSfera --json body,publishedAt > /tmp/release.json
+gh release view v0.1.176 -R pavelvladimirovich258614-sys/Open_Ru_bot --json body,publishedAt > /tmp/release.json
 jq -r .body /tmp/release.json > /tmp/notes.md
 node scripts/release-notes-feed.mjs 0.1.176 /tmp/notes.md --date "$(jq -r .publishedAt /tmp/release.json)"
 ```
@@ -245,7 +245,7 @@ the list newest first and moves `updatedAt` forward. Read the diff, then merge i
   desktop app's own server inherits the app's environment, so it holds there when the app is started with it set.
 - **The upgrade prompts have a file of their own**, `announcements/prompts.json` (server/announcements/prompts.ts), kept the
   same way and asked for with the cards: `{"updatedAt": "…", "off": []}`. A name in `off` (`upgrade-cards`: the card in a
-  chat at a limit; `cloud-popup`: the AgentSfera Cloud popup coming back, and its upgrade form) stops that prompt on every
+  chat at a limit; `cloud-popup`: the Open_Ru_bot Cloud popup coming back, and its upgrade form) stops that prompt on every
   server at its pages' next ask after it merges with a newer `updatedAt` (they ask at launch and hourly, and this one
   file is waited for when the server's copy is past its hour); it can only turn a prompt off, and a server that can't
   fetch it keeps the copy it has. An operator stops

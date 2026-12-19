@@ -1,4 +1,4 @@
-# Глоссарий и правила русской локализации AgentSfera-RU
+# Глоссарий и правила русской локализации Open_Ru_bot-RU
 
 Документ задаёт единую терминологию и стиль для `src/locales/ru.json`, серверных строк (`server.*`), меню Electron (`native.*`) и всех будущих русских текстов редакции.
 
@@ -32,7 +32,7 @@
 | Remote Server | удалённый сервер | |
 | Thread / Conversation | беседа / переписка | «Тред» не используем; «беседа» — ветка общения с ботом |
 | Channel | канал | |
-| Cloud | Облако | AgentSfera Cloud — «AgentSfera Cloud» (название сервиса не переводим) |
+| Cloud | Облако | Open_Ru_bot Cloud — «Open_Ru_bot Cloud» (название сервиса не переводим) |
 | Vault | хранилище | Секретное хранилище (Vault — только если это название функции) |
 | Sign in / Sign out | Войти / Выйти | «Вход»/«Выход» — существительные |
 | Send | Отправить | |
@@ -56,7 +56,7 @@
 
 ## 2. Что не переводится
 
-- Названия продуктов, сервисов и брендов: AgentSfera, AgentSfera, AgentSfera Cloud, Boat, Claude, Claude Code, Codex, ChatGPT, OpenAI, Anthropic, Gemini, Grok, Grok Build, Kimi, Qwen, MiniMax, Mistral, Mistral Vibe, Hermes, Cline, OpenCode, GitHub, GitHub Copilot, Composio, Telegram, Slack, Gmail, Google, Yandex, GigaChat, DeepSeek, OpenRouter, ElevenLabs, Fish Audio, Tailscale, Cloudflare, Docker, Ubuntu, Windows, macOS, Linux, PostHog, 1Password, Bitwarden, Whop, AgentMail, AgentPhone, Vapi, Telnyx, Postiz, X (Twitter) и т. п.
+- Названия продуктов, сервисов и брендов: Open_Ru_bot, Open_Ru_bot, Open_Ru_bot Cloud, Boat, Claude, Claude Code, Codex, ChatGPT, OpenAI, Anthropic, Gemini, Grok, Grok Build, Kimi, Qwen, MiniMax, Mistral, Mistral Vibe, Hermes, Cline, OpenCode, GitHub, GitHub Copilot, Composio, Telegram, Slack, Gmail, Google, Yandex, GigaChat, DeepSeek, OpenRouter, ElevenLabs, Fish Audio, Tailscale, Cloudflare, Docker, Ubuntu, Windows, macOS, Linux, PostHog, 1Password, Bitwarden, Whop, AgentMail, AgentPhone, Vapi, Telnyx, Postiz, X (Twitter) и т. п.
 - Технические аббревиатуры и протоколы: API, MCP, ACP, CLI, JSON, YAML, HTTP, HTTPS, URL, SSE, WebSocket, OAuth, TLS, SSH, VPS, VM, GPU, CPU, RAM, SQL, CSV, TSV, PDF, PNG, SVG, WAV, MP3, ZIP, SDK, UI, UX, ID, UUID, IPC, MIME, UTF-8, CORS, CSP, DNS, TTL, CRON, Git, Docker Compose, systemd, PowerShell.
 - Имена файлов, пути, команды, ключи конфигурации, значения `enum`, технические идентификаторы, имена моделей (`claude-sonnet-5-5`, `gpt-5.6` и т. п.).
 - Имена ролей и сущностей в фиксированных значениях, если они являются идентификаторами.

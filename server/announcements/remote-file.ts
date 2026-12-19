@@ -65,7 +65,7 @@ export class RemoteJsonFile<T> {
     (this.options.log ?? ((line: string) => console.warn(line)))(`[${this.spec.name}] ${text}`);
   }
 
-  /** Announcements come from the inherited upstream feed, so the AgentSfera edition keeps them off unless explicitly enabled ("0"). */
+  /** Announcements come from the inherited upstream feed, so the Open_Ru_bot edition keeps them off unless explicitly enabled ("0"). */
   get disabled(): boolean {
     const value = (this.options.env ?? process.env)[ANNOUNCEMENTS_DISABLE_ENV];
     return value === undefined ? true : !["0", "false", "off", "no"].includes(value.trim().toLowerCase());

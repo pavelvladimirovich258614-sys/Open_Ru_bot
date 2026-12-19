@@ -214,11 +214,11 @@ describe("LentChromeDoors", () => {
   it("guidance names the computer and what to do", () => {
     const text = lentChromeGuidance("offline", { name: "Omkar's MacBook", device: "Mac", online: false });
     expect(text).toContain("Omkar's MacBook");
-    expect(text).toContain("open AgentSfera on that Mac");
+    expect(text).toContain("open Open_Ru_bot on that Mac");
     expect(lentChromeGuidance("no-chrome", null)).toContain("chrome://inspect/#remote-debugging");
     const notLent = lentChromeGuidance("not-lent", null);
-    expect(notLent, "the app lends its Chrome by itself, and an older one needs updating").toContain("open AgentSfera on their Mac or PC, which lends its Chrome by itself (updating AgentSfera there if it is an older version)");
-    expect(notLent, "no switch to send the person to").not.toMatch(/turn on|Settings → AgentSfera Cloud/u);
+    expect(notLent, "the app lends its Chrome by itself, and an older one needs updating").toContain("open Open_Ru_bot on their Mac or PC, which lends its Chrome by itself (updating Open_Ru_bot there if it is an older version)");
+    expect(notLent, "no switch to send the person to").not.toMatch(/turn on|Settings → Open_Ru_bot Cloud/u);
     expect(notLent, "or the way back to the built-in browser").toContain("switch this profile to Built-in under Settings → Desktops & browser");
   });
 

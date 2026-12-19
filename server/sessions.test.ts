@@ -961,12 +961,12 @@ describe("whether someone other than the server's own person has signed in", () 
   });
 });
 
-describe("a copy of AgentSfera (an installation)", () => {
+describe("a copy of Open_Ru_bot (an installation)", () => {
   const MBX = "mbx_" + "A".repeat(22), OTHER = "mbx_" + "B".repeat(22);
   type Open = Parameters<SessionRegistry["openPairing"]>[0];
   /** `presents`: the installation the exchange names; null names none. */
   const pair = (opts: Open = {}, presents: string | null = opts.installation ?? null) => {
-    const { code } = registry.openPairing({ label: "AgentSfera (Chrome)", ...opts });
+    const { code } = registry.openPairing({ label: "Open_Ru_bot (Chrome)", ...opts });
     return registry.exchange({ code, label: "", source: "a", ...(presents === null ? {} : { installation: presents }) });
   };
   const token = (result: ReturnType<typeof pair>) => { if (!result.ok) throw new Error(result.error); return result.token; };
@@ -975,17 +975,17 @@ describe("a copy of AgentSfera (an installation)", () => {
     return false;
   };
 
-  it("redeems a bound code only for its own installation, and an ordinary code never makes a AgentSfera session", () => {
+  it("redeems a bound code only for its own installation, and an ordinary code never makes a Open_Ru_bot session", () => {
     expect(pair({ installation: MBX }, OTHER)).toMatchObject({ ok: false, status: 401, code: "pairing_code_wrong" });
     expect(pair({ installation: MBX }, null)).toMatchObject({ ok: false, code: "pairing_code_wrong" });
     const paired = pair({ installation: MBX });
     expect(paired.ok && paired.session.installation).toBe(MBX);
     const unbound = pair({}, OTHER);
     expect(unbound.ok, "the device pairs").toBe(true);
-    expect(unbound.ok && unbound.session.installation, "but claiming a copy's ID on redeem makes it no copy of AgentSfera").toBeUndefined();
+    expect(unbound.ok && unbound.session.installation, "but claiming a copy's ID on redeem makes it no copy of Open_Ru_bot").toBeUndefined();
     const { code } = registry.openPairing({ label: "Pasted" });
     const pasted = registry.exchange({ code, label: "", source: "a", installation: MBX, fromExtension: true });
-    expect(pasted.ok && pasted.session.installation, "a pasted code redeemed from AgentSfera's own origin is that copy's, so its gate holds").toBe(MBX);
+    expect(pasted.ok && pasted.session.installation, "a pasted code redeemed from Open_Ru_bot's own origin is that copy's, so its gate holds").toBe(MBX);
     registry.revokeInstallation(OTHER);
     const again = registry.openPairing({ label: "Pasted" });
     expect(registry.exchange({ code: again.code, label: "", source: "a", installation: OTHER, fromExtension: true }), "and a removed copy can't come back that way").toMatchObject({ ok: false, code: "installation_removed" });
@@ -1056,7 +1056,7 @@ describe("a copy of AgentSfera (an installation)", () => {
 
   it("an account sign-in this place makes itself lifts the removal for that person", () => {
     registry.revokeInstallation(MBX);
-    registry.issue({ label: "AgentSfera (Chrome)", scopes: ["client"], email: "a@example.com", installation: MBX });
+    registry.issue({ label: "Open_Ru_bot (Chrome)", scopes: ["client"], email: "a@example.com", installation: MBX });
     expect(pair({ installation: MBX, account: { email: "A@example.com" }, renewal: true }).ok).toBe(true);
     expect(refusedAsRemoved(() => registry.openPairing({ installation: MBX, renewal: true })), "not for anyone else").toBe(true);
   });

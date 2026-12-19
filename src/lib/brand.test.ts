@@ -39,10 +39,10 @@ describe("brand", () => {
     expect(brand()).toEqual(DEFAULT_BRAND);
   });
 
-  it("names the product AgentSfera, or a white-label brand file by its own name", () => {
+  it("names the product Open_Ru_bot, or a white-label brand file by its own name", () => {
     applyBrand({ brand: DEFAULT_BRAND, source: "default", file: "" });
-    expect(productName()).toBe("AgentSfera");
-    expect(brand().name).toBe("AgentSfera");
+    expect(productName()).toBe("Open_Ru_bot");
+    expect(brand().name).toBe("Open_Ru_bot");
     applyBrand({ brand: { name: "Acme Bots" }, source: "file", file: "/data/brand.json" });
     expect(productName()).toBe("Acme Bots");
     applyBrand({ brand: DEFAULT_BRAND, source: "default", file: "" });

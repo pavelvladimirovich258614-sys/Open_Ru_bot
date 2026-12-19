@@ -535,7 +535,7 @@ describe("ClaudeDriver turns (fake CLI)", () => {
       expect(Object.entries(seen.settings.skillOverrides).filter(([, listing]) => listing === "off")).toEqual([["workflow-authoring", "off"]]);
     });
 
-    it("reaches a turn in a thread's own folder, beside AgentSfera's own settings", async () => {
+    it("reaches a turn in a thread's own folder, beside Open_Ru_bot's own settings", async () => {
       const dump = join(fx.scratch, "bot-settings.json");
       process.env.FAKE_CLAUDE_DUMP = dump;
       await fx.create();
@@ -656,7 +656,7 @@ describe("ClaudeDriver turns (fake CLI)", () => {
     expect(seen.argv).toContain("--strict-mcp-config");
     expect(seen.argv[seen.argv.indexOf("--setting-sources") + 1]).toBe("project");
     expect(seen.settings.claudeMdExcludes).toEqual(personalMemory());
-    // A bot's memory is AgentSfera's: the CLI's per-folder one would split notes by thread and break the cached prompt.
+    // A bot's memory is Open_Ru_bot's: the CLI's per-folder one would split notes by thread and break the cached prompt.
     expect(seen.settings.env.CLAUDE_CODE_DISABLE_AUTO_MEMORY).toBe("1");
   });
 

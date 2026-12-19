@@ -1,7 +1,7 @@
 # The bot box
 
-On a AgentSfera Cloud home every bot turn runs in a box: the engine (Claude Code, Codex, Grok Build, OpenCode, the ACP agents),
-every shell command it runs, the MCP servers it starts and AgentSfera's own helper proxies all live inside one
+On a Open_Ru_bot Cloud home every bot turn runs in a box: the engine (Claude Code, Codex, Grok Build, OpenCode, the ACP agents),
+every shell command it runs, the MCP servers it starts and Open_Ru_bot's own helper proxies all live inside one
 unprivileged [bubblewrap](https://github.com/containers/bubblewrap) sandbox for that process's lifetime. The server,
 its database, its settings, other bots' folders and other turns' processes are not in it. Code: `server/bot-box/`.
 
@@ -11,7 +11,7 @@ its database, its settings, other bots' folders and other turns' processes are n
 |---|---|
 | `/usr`, `/etc`, the bots' browser folders under `/opt`, the server's own code folder, read-only | The image: engine CLIs, node, python, git, the bots' browser. `/opt` and `/var/lib` are not bound whole: on a self-hosted host they hold other services' files a bot must not read; the browser's own folders (`/opt/openmausbot-browser`, `/opt/google/chrome`) and a server installed under `/opt` are what is shown |
 | `HOME`, read-write | What bots and engines keep there: settings, tools, caches, git config. Of the engines' sign-in files (`~/.claude/.credentials.json`, `~/.codex/auth.json`, the rest of `ENGINE_FOLDERS` in `server/engine-homes/layout.ts`) only the one of the engine account the process runs is there, bound over itself so a refresh writes in place; every other engine's and account's is an empty read-only file; every folder between HOME and those files is bound over itself, so a bot cannot rename one away; and a process that names no engine (a shell step, an MCP server) has none (`server/bot-box/sign-in-masks.ts`). Grok Build's sign-in is not in HOME at all: it stays in the server's data folder and reaches the engine process only in ACP `authenticate`. The edge's certificate folder (`~/.omb-edge`) is an empty private folder. On a Team Cloud this is the turn's audience's engine home instead, with the team's engine sign-in files bound into it, and the server's HOME is not there at all ([team-cloud.md](team-cloud.md#engine-homes)) |
-| the data folder (`~/.agentsfera`), **an empty private folder** | `messages.db`, `config.json`, logins, the server's sockets, every other bot's folders are not there |
+| the data folder (`~/.openrubot`), **an empty private folder** | `messages.db`, `config.json`, logins, the server's sockets, every other bot's folders are not there |
 | put back inside it: the turn's working folder and the bot's own folder (`workspaces/<bot>`), read-write | What the turn works on, and the bot's memory and skills. On a Team Cloud a turn that is not the team's has the bot's own folder read-only, and its own memory layer read-write ([team-cloud.md](team-cloud.md#the-audience-rule)) |
 | put back: this turn's permission socket (the engine's question and approval helper reaches the server through it), and, read-only, the conversation's own hook token folder (the hook helper's bearer, renewed each turn) and the files its command line names (MCP config, system prompt) | What the driver made for this one process |
 | private `/tmp`, `/var/tmp`, `/run`, `/dev`, `/proc` | Its own PID namespace: other turns' processes do not exist for it |
@@ -19,7 +19,7 @@ its database, its settings, other bots' folders and other turns' processes are n
 | a network namespace with loopback only | Two loopback ports are bridged to unix sockets from outside (below); nothing else on the machine's loopback is reachable, and there is no route out |
 
 The environment is an allow-list (`server/bot-box/env.ts`): the engine's own settings and keys, the harness capability
-tokens and a few names a shell expects. Of AgentSfera's own `OMB_*` variables only those a bot's engine, hooks and MCP
+tokens and a few names a shell expects. Of Open_Ru_bot's own `OMB_*` variables only those a bot's engine, hooks and MCP
 proxies read pass (`BOX_ENV_OMB_NAMES`); every other one an operator sets on the server, such as `OMB_SIGNIN_SMTP_URL`,
 stays out. Every `OMB_CLOUD_*` setting, the server's own placement (`OMB_DATA_DIR`, `OMB_PORT`), the CLI's session
 token and server address (`OPENMAUSBOT_TOKEN`, `OPENMAUSBOT_URL`) and the workspace credentials are refused whatever
@@ -106,7 +106,7 @@ lands in one folder, `cache` in the box's HOME, instead of all over it:
   arguments are the same with the switch on or off (pinned by a test). The app's own rebuildable files stay in the data
   folder's `cache/` (`NODE_COMPILE_CACHE`), which the box hides.
 - **Only a folder the server made.** On the first spawn for a HOME (never at start), the server makes `cache` there and
-  writes a `CACHEDIR.TAG` (the standard signature, plus a line naming AgentSfera). A `cache` that is already there
+  writes a `CACHEDIR.TAG` (the standard signature, plus a line naming Open_Ru_bot). A `cache` that is already there
   without that tag and with anything in it is the person's own: nothing is written in it, and that HOME's tools keep
   their own places. An empty one is marked and used (a start that made it may have stopped before writing the tag). A link
   named `cache` is never the server's. The cache cap (below) works only in a tagged folder.

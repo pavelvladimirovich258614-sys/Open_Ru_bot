@@ -382,7 +382,7 @@ describe("fitting one tool schema to Gemini's per-tool limit", () => {
   });
 });
 
-describe("AgentSfera's own tools", () => {
+describe("Open_Ru_bot's own tools", () => {
   const catalogs: Array<[string, ReadonlyArray<{ name: string; inputSchema: unknown }>]> = [
     ["agents (full)", fullAgents.tools], ["agents (bridged)", bridgedAgents.tools], ["browser", BROWSER_TOOLS],
     ["data", DATA_TOOLS], ["cloud computer", CLOUD_COMPUTER_TOOLS],

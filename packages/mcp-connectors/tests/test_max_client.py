@@ -6,8 +6,8 @@ import socket
 import pytest
 
 from fake_max import TEST_TOKEN, FakeMaxServer
-from agentsfera_mcp.max.client import API_BASE_ENV, DEFAULT_API_BASE, TOKEN_ENV, MaxClient
-from agentsfera_mcp.runtime import ConfigError, ConnectorError, USER_AGENT
+from openrubot_mcp.max.client import API_BASE_ENV, DEFAULT_API_BASE, TOKEN_ENV, MaxClient
+from openrubot_mcp.runtime import ConfigError, ConnectorError, USER_AGENT
 
 
 @pytest.fixture
@@ -27,7 +27,7 @@ def test_get_me_sends_get_with_authorization_header(fake_max):
     finally:
         client.close()
     assert me["user_id"] == 7001
-    assert me["username"] == "agentsfera_test_bot"
+    assert me["username"] == "openrubot_test_bot"
     assert len(fake_max.requests) == 1
     request = fake_max.requests[0]
     assert request.http_method == "GET"

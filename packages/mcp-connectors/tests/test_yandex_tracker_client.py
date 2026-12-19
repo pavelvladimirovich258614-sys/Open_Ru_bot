@@ -6,8 +6,8 @@ import socket
 import pytest
 
 from fake_yandex_tracker import API_PREFIX, TEST_ORG_ID, TEST_TOKEN, FakeYandexTrackerServer
-from agentsfera_mcp.runtime import USER_AGENT, ConfigError, ConnectorError
-from agentsfera_mcp.yandex_tracker.client import (
+from openrubot_mcp.runtime import USER_AGENT, ConfigError, ConnectorError
+from openrubot_mcp.yandex_tracker.client import (
     API_BASE_ENV,
     AUTH_SCHEME_ENV,
     CLOUD_ORG_HEADER,

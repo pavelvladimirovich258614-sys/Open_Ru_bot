@@ -309,7 +309,7 @@ describe("a dropped channel recovers by itself", () => {
     broker.complete(computer.id, alice.session, secret, job!.id, "back");
     await expect(waiting).resolves.toBe("back");
     await vi.advanceTimersByTimeAsync(45_000);
-    const offline = expect(broker.request({ computer_id: computer.id, action: "computer_tools" }, alice.person, () => true)).rejects.toThrow(/^Desktop is lent but has been offline for 1 min: AgentSfera on it is closed/);
+    const offline = expect(broker.request({ computer_id: computer.id, action: "computer_tools" }, alice.person, () => true)).rejects.toThrow(/^Desktop is lent but has been offline for 1 min: Open_Ru_bot on it is closed/);
     await vi.advanceTimersByTimeAsync(15_000);
     await offline;
     broker.close();
@@ -530,7 +530,7 @@ describe("server-side scope check (audit M1)", () => {
   it("on the person's own Cloud, a folder that isn't lent says where it is lent from, and never asks a card that can't lend one", () => {
     const refusal = sharedComputerScopeRefusal(lent, { action: "read_file", folder_id: randomUUID() }, "ask_for_computer");
     expect(refusal).toMatch(/^That folder isn't lent to this Cloud: use a folder_id list_shared_computers gives\./u);
-    expect(refusal).toContain("share it from the AgentSfera desktop app, under Files");
+    expect(refusal).toContain("share it from the Open_Ru_bot desktop app, under Files");
     expect(refusal).not.toContain("ask_for_computer");
     expect(sharedComputerScopeRefusal(lent, { action: "read_file", folder_id: readOnly.id }, "ask_for_computer")).toBeNull();
   });
@@ -540,7 +540,7 @@ describe("server-side scope check (audit M1)", () => {
       expect(sharedComputerScopeRefusal(current, { action, folder_id: readOnly.id })).toMatch(/read-only/);
       expect(sharedComputerScopeRefusal(current, { action, folder_id: randomUUID() })).toMatch(/not been shared/);
       expect(sharedComputerScopeRefusal(current, { action, folder_id: writable.id })).toBeNull();
-      expect(sharedComputerScopeRefusal(lent, { action, folder_id: writable.id })).toMatch(/older AgentSfera .* write_file/);
+      expect(sharedComputerScopeRefusal(lent, { action, folder_id: writable.id })).toMatch(/older Open_Ru_bot .* write_file/);
     }
   });
   it("names the computer when its terminal isn't lent, sends the bot to no switch, and tells it not to run the command another way", () => {
@@ -551,9 +551,9 @@ describe("server-side scope check (audit M1)", () => {
     expect(sharedComputerScopeRefusal({ ...lent, terminal: true }, { action: "run_command" })).toBeNull();
   });
   it("says where the person lends apps and screen, in the refusal and in the list a bot reads", () => {
-    const steps = "AgentSfera on that Mac lends them by itself once macOS allows it Accessibility and Screen Recording: tell the person in one sentence to allow both for AgentSfera in System Settings → Privacy & Security on that Mac, and to update AgentSfera there if it is an older version.";
+    const steps = "Open_Ru_bot on that Mac lends them by itself once macOS allows it Accessibility and Screen Recording: tell the person in one sentence to allow both for Open_Ru_bot in System Settings → Privacy & Security on that Mac, and to update Open_Ru_bot there if it is an older version.";
     expect(sharedComputerScopeRefusal({ ...lent, platform: "darwin" }, { action: "computer_call" })).toBe(`Apps and screen are not lent to this server. ${steps}`);
-    expect(sharedComputerScopeRefusal({ ...lent, platform: "win32" }, { action: "computer_call" })).toContain("AgentSfera on that PC lends them by itself once its computer control works");
+    expect(sharedComputerScopeRefusal({ ...lent, platform: "win32" }, { action: "computer_call" })).toContain("Open_Ru_bot on that PC lends them by itself once its computer control works");
     expect(sharedComputerScopeRefusal(lent, { action: "computer_call" })).not.toMatch(/Settings|use-my-computer/u);
     const broker = new SharedComputers(() => true);
     const mac = { ...registration(), platform: "darwin" as const };
@@ -643,8 +643,8 @@ describe("MCP servers a lent computer runs for this server", () => {
   });
 
   it("refuses a desktop too old to run them, and a command server where the terminal isn't lent; an address needs no terminal", () => {
-    expect(sharedComputerScopeRefusal({ ...lender(), mcpServers: undefined }, { action: "mcp_tools", server: address })).toContain("older AgentSfera");
-    expect(sharedComputerScopeRefusal(lender(), { action: "mcp_call", server: command })).toBe("notes starts a program on Ada's Mac, which doesn't let this server run programs right now. Tell the person in one sentence that they can turn on \"Let Clouds run commands on this Mac\" from the AgentSfera icon in its menu bar.");
+    expect(sharedComputerScopeRefusal({ ...lender(), mcpServers: undefined }, { action: "mcp_tools", server: address })).toContain("older Open_Ru_bot");
+    expect(sharedComputerScopeRefusal(lender(), { action: "mcp_call", server: command })).toBe("notes starts a program on Ada's Mac, which doesn't let this server run programs right now. Tell the person in one sentence that they can turn on \"Let Clouds run commands on this Mac\" from the Open_Ru_bot icon in its menu bar.");
     expect(sharedComputerScopeRefusal(lender(), { action: "mcp_call", server: command }, "ask_for_computer")).toContain('Call ask_for_computer with need "terminal"');
     expect(sharedComputerScopeRefusal(lender({ terminal: true }), { action: "mcp_call", server: command })).toBeNull();
     expect(sharedComputerScopeRefusal(lender(), { action: "mcp_tools", server: address })).toBeNull();

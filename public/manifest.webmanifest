@@ -1,7 +1,7 @@
 {
   "id": "/",
-  "name": "АгентСфера",
-  "short_name": "AgentSfera",
+  "name": "Open_Ru_bot",
+  "short_name": "Open_Ru_bot",
   "lang": "ru",
   "start_url": "/",
   "scope": "/",

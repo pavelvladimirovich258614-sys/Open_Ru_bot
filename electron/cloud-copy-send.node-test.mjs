@@ -452,7 +452,7 @@ test("a copy never sends which bot is Chief or what it manages, when a bot first
   assert.ok(fields.find(([key]) => key === "bot:ember")[1].includes("chiefOfStaff"), "a move still carries the Chief");
 });
 
-test("a copy offers the Chief's role only with this computer's own AgentSfera arriving for the first time, and only to a Cloud that knows the rule", async () => {
+test("a copy offers the Chief's role only with this computer's own Open_Ru_bot arriving for the first time, and only to a Cloud that knows the rule", async () => {
   const here = [bot("maus", { soul: "s", chief: "c1", pinned: "p1" }), bot("ember", { soul: "s", chief: "c2" })];
   const run = async ({ knows = true, there = [], reason = "copy", kept = null, apps = {} } = {}) => {
     const sentFields = [];
@@ -474,11 +474,11 @@ test("a copy offers the Chief's role only with this computer's own AgentSfera ar
   assert.deepEqual(await run(), {
     "bot:maus": { chief: true, manages: true, copy: true, first: true, bringing: ["maus"] },
     "bot:ember": { chief: false, manages: false, copy: true, first: undefined },
-  }, "the AgentSfera's first arrival carries the Chief's fields and the bots this copy made, for My Cloud to decide; another bot's never does");
+  }, "the Open_Ru_bot's first arrival carries the Chief's fields and the bots this copy made, for My Cloud to decide; another bot's never does");
   await assert.rejects(run({ knows: false }), (error) => error.code === "outdated" && error.message === OUTDATED,
-    "a Cloud that would take the copy for a move is sent nothing: its own AgentSfera would stay Chief beside this computer's");
+    "a Cloud that would take the copy for a move is sent nothing: its own Open_Ru_bot would stay Chief beside this computer's");
   assert.deepEqual(await run({ there: [bot("maus", { soul: "s", chief: "c0", pinned: "p0" })] }), { "bot:ember": { chief: false, manages: false, copy: true, first: undefined } },
-    "already on My Cloud, the AgentSfera is not arriving: nothing of the Chief's goes, whatever differs");
+    "already on My Cloud, the Open_Ru_bot is not arriving: nothing of the Chief's goes, whatever differs");
   const made = { soul: "starter", chief: "c0", pinned: "p0" }; // read back right after it was made (cloud-send.mjs madeAs): proof
   assert.deepEqual((await run({ there: [bot("maus", made)], kept: { sent: { "bot:maus": {} }, created: { "bot:maus": true }, brought: { "bot:maus": true }, proof: { "bot:maus": made } } }))["bot:maus"],
     { chief: true, manages: true, copy: true, first: true, bringing: ["maus"] }, "made by a copy that was cut short before its fields went, it is still arriving");
@@ -514,14 +514,14 @@ test("a copy to a Cloud that takes a move but does not say it knows a copy (ever
   for (const field of ["sent", "created", "brought", "proof", "creating", "theirs"]) assert.deepEqual(Object.keys(kept[field] ?? {}), [], `nothing recorded as ${field}`);
   await assert.rejects(send.check({ copy: true }), (error) => error.code === "outdated" && error.message === OUTDATED, "a check of a copy says the same");
 
-  // My Cloud updates by itself: the copy that follows is a copy's first, this computer's AgentSfera arriving for the first time.
+  // My Cloud updates by itself: the copy that follows is a copy's first, this computer's Open_Ru_bot arriving for the first time.
   knows = true;
   s.calls.length = 0;
   const outcome = await send.send({ reason: "copy" });
   assert.deepEqual(outcome.result.failed, []);
   assert.deepEqual(s.calls.filter((call) => call === "POST /api/bots").length, 2, "both bots are made");
   assert.deepEqual(Object.fromEntries(sentFields.map(({ key, ...rest }) => [key, rest])), { "bot:maus": { chief: true, first: true }, "bot:ember": { chief: false, first: undefined } },
-    "the AgentSfera is offered the Chief's role, as to a Cloud that always knew the rule");
+    "the Open_Ru_bot is offered the Chief's role, as to a Cloud that always knew the rule");
 });
 
 test("a copy that stops once it began writing to My Cloud says so (`began`), and one that stops before does not", async () => {

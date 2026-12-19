@@ -130,11 +130,11 @@ describe("environment identity", () => {
         extension: { protocol: { min: 1, max: 1 }, minExtensionVersion: MIN_EXTENSION_VERSION, login: true, link: false, emailApp: false, hostedApp: false, bind: false },
       },
     });
-    expect(environmentDescriptor({ environmentId: "abc", desktopManaged: false, cloudHome: true }).capabilities, "AgentSfera signs in through a desktop app only").not.toHaveProperty("extension");
-    expect(environmentDescriptor({ environmentId: "abc", desktopManaged: true }).capabilities, "no trusted extension ID: nothing about AgentSfera is advertised").not.toHaveProperty("extension");
-    expect(environmentDescriptor({ environmentId: "abc", desktopManaged: false, cloudHome: true, extensionTrusted: true }).capabilities.extension, "a Cloud that trusts it binds AgentSfera's codes")
+    expect(environmentDescriptor({ environmentId: "abc", desktopManaged: false, cloudHome: true }).capabilities, "Open_Ru_bot signs in through a desktop app only").not.toHaveProperty("extension");
+    expect(environmentDescriptor({ environmentId: "abc", desktopManaged: true }).capabilities, "no trusted extension ID: nothing about Open_Ru_bot is advertised").not.toHaveProperty("extension");
+    expect(environmentDescriptor({ environmentId: "abc", desktopManaged: false, cloudHome: true, extensionTrusted: true }).capabilities.extension, "a Cloud that trusts it binds Open_Ru_bot's codes")
       .toMatchObject({ bind: true, login: false });
-    expect(environmentDescriptor({ environmentId: "abc", desktopManaged: true, extensionLogin: false, link: true }).capabilities.extension?.login, "a link alone never says AgentSfera can sign in here").toBe(false);
+    expect(environmentDescriptor({ environmentId: "abc", desktopManaged: true, extensionLogin: false, link: true }).capabilities.extension?.login, "a link alone never says Open_Ru_bot can sign in here").toBe(false);
     expect(environmentDescriptor({ environmentId: "abc", desktopManaged: false }).capabilities.selfUpdate).toBe("operator");
     expect(environmentDescriptor({ environmentId: "abc", desktopManaged: true }).capabilities, "the desktop updates its own server").not.toHaveProperty("install");
     const none = () => false;

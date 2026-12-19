@@ -26,7 +26,7 @@ They do not prove the user workflow — the recipe does.
 - A packaged desktop installation of this branch, signed in on This
   computer with at least one bot so the bot list is visibly non-empty.
 - The registry lives in the app's user-data folder: on macOS
-  `~/Library/Application Support/AgentSfera/environments.json`.
+  `~/Library/Application Support/Open_Ru_bot/environments.json`.
 - The app log (`server.log` in the app's logs directory) records every
   switch decision; keep it open.
 
@@ -35,7 +35,7 @@ They do not prove the user workflow — the recipe does.
 1. Open **Settings → This app → Your computers**. Under "Environments on this computer",
    enter the name `APRS Chat`, leave the data folder empty, choose
    **Create**.
-2. Expect: a row `APRS Chat` with path `~/.agentsfera-aprs-chat`, a
+2. Expect: a row `APRS Chat` with path `~/.openrubot-aprs-chat`, a
    **Switch** button and a Forget (trash) affordance. No restart happens,
    and "This computer" still shows **Current**. Nothing is written to the
    new directory yet — creating registers the entry; the directory is
@@ -55,12 +55,12 @@ They do not prove the user workflow — the recipe does.
 3. Expect on arrival: an **empty bot list** (fresh environment), the sidebar
    pill reading `APRS Chat`, and "APRS Chat" marked Current in
    Settings → This app → Your computers.
-4. Expect from a terminal: `~/.agentsfera-aprs-chat/environment-id` exists
-   and is a UUID **different** from `~/.agentsfera/environment-id` — the
+4. Expect from a terminal: `~/.openrubot-aprs-chat/environment-id` exists
+   and is a UUID **different** from `~/.openrubot/environment-id` — the
    two environments are distinct servers, and every state file lives under
    its own directory. `environments.json` now has `activeId` set to the
    entry's id.
-5. Create a throwaway bot here, then confirm `~/.agentsfera/` gained no
+5. Create a throwaway bot here, then confirm `~/.openrubot/` gained no
    trace of it.
 
 ## 3. Switch back
@@ -101,7 +101,7 @@ Make the **active** environment unbootable:
    cannot create its data dir exits quickly; a hung child burns the full
    probe timeout per attempt), then:
    - the installation comes up on This computer with normal data,
-   - a dialog titled **"The environment was unhealthy"** says AgentSfera
+   - a dialog titled **"The environment was unhealthy"** says Open_Ru_bot
      "came up on this computer's default data folder instead" and to choose
      the environment again once it is available,
    - `environments.json` shows `activeId` reset to `"local"`, and the entry

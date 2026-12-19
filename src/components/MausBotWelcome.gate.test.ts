@@ -1,5 +1,5 @@
 // @vitest-environment happy-dom
-// When AgentSfera's first-launch card may open: like the Cloud Pro popup and the product-updates question, never over the
+// When Open_Ru_bot's first-launch card may open: like the Cloud Pro popup and the product-updates question, never over the
 // first chat before a reply, never in the launch the welcome finished, never while the app tour runs, and never in the
 // same launch as those two.
 import { act, createElement } from "react";
@@ -17,11 +17,11 @@ vi.mock("@/lib/default-bot", async (original) => ({
   useViewerEmail: () => null,
   setWelcomingBot: (id: string | null) => f.welcoming(id),
 }));
-vi.mock("./AgentSferaCustomize", () => ({ AgentSferaCustomize: () => null }));
+vi.mock("./Open_Ru_botCustomize", () => ({ Open_Ru_botCustomize: () => null }));
 const { MausBotWelcome } = await import("./MausBotWelcome");
 
 (globalThis as { IS_REACT_ACT_ENVIRONMENT?: boolean }).IS_REACT_ACT_ENVIRONMENT = true;
-const maus = (turns: number) => ({ id: "maus", threadId: "t1", name: "AgentSfera", title: "", description: "", notifications: true, color: "chrome",
+const maus = (turns: number) => ({ id: "maus", threadId: "t1", name: "Open_Ru_bot", title: "", description: "", notifications: true, color: "chrome",
   mascotBody: null, avatarUrl: null, unread: false, modelSelection: { instanceId: "claude", model: "sonnet" }, createdAt: 1, defaultBot: {}, messages: [],
   tasks: [{ threadId: "t1", title: "", createdAt: 1, ...(turns ? { usage: { input: 1, output: 1, costUsd: null, turns } } : {}) }] });
 let host: HTMLDivElement, root: Root;
@@ -112,7 +112,7 @@ it("Escape keeps the card as seen, so it does not come back and claim every late
   expect(document.querySelector("[data-mausbot-welcome]"), "closed").toBeNull();
 });
 
-it("never comes after a first run that met the Chief, which already introduced AgentSfera; an older install still gets it once", async () => {
+it("never comes after a first run that met the Chief, which already introduced Open_Ru_bot; an older install still gets it once", async () => {
   f.state = { ...f.state, bots: [{ ...maus(1), welcomed: true }] };
   await show();
   expect(opened()).toBe(false);

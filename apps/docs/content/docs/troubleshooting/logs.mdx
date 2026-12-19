@@ -1,6 +1,6 @@
 ---
 title: Where are my logs?
-description: Where AgentSfera writes its logs on Windows, macOS and Linux, what each file holds, and how to share them safely.
+description: Where Open_Ru_bot writes its logs on Windows, macOS and Linux, what each file holds, and how to share them safely.
 ---
 
 The quickest way: **Settings → This app → Help → Logs and diagnostics**, then **Open logs folder**. It opens
@@ -10,14 +10,14 @@ the folder in Explorer or Finder and shows its path.
 
 | | Windows | macOS | Linux |
 |---|---|---|---|
-| **App logs** | `%APPDATA%\AgentSfera\logs` (that is `C:\Users\<you>\AppData\Roaming\AgentSfera\logs`) | `~/Library/Logs/AgentSfera` | `~/.config/AgentSfera/logs` |
-| **Bots, chats and their history** | `%USERPROFILE%\.agentsfera` (`C:\Users\<you>\.agentsfera`) | `~/.agentsfera` | `~/.agentsfera` |
+| **App logs** | `%APPDATA%\Open_Ru_bot\logs` (that is `C:\Users\<you>\AppData\Roaming\Open_Ru_bot\logs`) | `~/Library/Logs/Open_Ru_bot` | `~/.config/Open_Ru_bot/logs` |
+| **Bots, chats and their history** | `%USERPROFILE%\.openrubot` (`C:\Users\<you>\.openrubot`) | `~/.openrubot` | `~/.openrubot` |
 
-Workspaces you add are in `.agentsfera-profiles`, next to `.agentsfera`. A legacy `.openmausbot` folder is copied to `.agentsfera` on first launch and kept untouched as a backup; `OMB_DATA_DIR` overrides the location.
+Workspaces you add are in `.openrubot-profiles`, next to `.openrubot`. A legacy `.openmausbot` folder is copied to `.openrubot` on first launch and kept untouched as a backup; `OMB_DATA_DIR` overrides the location.
 
 In the app logs folder:
 
-- **`server.log`**: the app's own messages and everything AgentSfera's local server
+- **`server.log`**: the app's own messages and everything Open_Ru_bot's local server
   prints: engines starting and stopping, sign-in problems, errors. This is the one
   support asks for.
 - **`desktop-crashes.log`**: crashes of the app itself. It is emptied when it reaches
@@ -25,7 +25,7 @@ In the app logs folder:
 - **`updater.log`**: what the updater checked, downloaded and installed.
 
 `%APPDATA%` is a hidden folder: paste the path into the address bar of File
-Explorer, or press <kbd>Win</kbd>+<kbd>R</kbd> and type `%APPDATA%\AgentSfera\logs`.
+Explorer, or press <kbd>Win</kbd>+<kbd>R</kbd> and type `%APPDATA%\Open_Ru_bot\logs`.
 
 The data folder holds your bots and conversations, including each conversation's
 event history in `events\`. It is not a log to share: it contains what you and your
@@ -44,4 +44,4 @@ for a specific one.
 
 ## My Cloud
 
-My Cloud belongs to the upstream AgentSfera Cloud service, which is disabled by default in this edition. When that service is enabled, My Cloud keeps its own logs on the Cloud machine, and nothing on your computer holds them; AgentSfera Cloud support can read them for My Cloud: tell them what went wrong and roughly when.
+My Cloud belongs to the upstream Open_Ru_bot Cloud service, which is disabled by default in this edition. When that service is enabled, My Cloud keeps its own logs on the Cloud machine, and nothing on your computer holds them; Open_Ru_bot Cloud support can read them for My Cloud: tell them what went wrong and roughly when.

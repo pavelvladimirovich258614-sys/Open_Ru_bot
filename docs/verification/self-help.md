@@ -1,4 +1,4 @@
-# Bots that know AgentSfera
+# Bots that know Open_Ru_bot
 
 Run the isolated recipe:
 

@@ -77,7 +77,7 @@ async function startHangingBrowser() {
 }
 
 describe("in-process direct MCP transport for built-in proxies", () => {
-  it("matches only AgentSfera's own agents and harnessMcp proxies", () => {
+  it("matches only Open_Ru_bot's own agents and harnessMcp proxies", () => {
     expect(tryCreateDirectMcpClient({ command: process.execPath, args: [SPAWNED_PROXIES.agents], env: {} }, {})).toBeInstanceOf(InProcessMcpClient);
     for (const kind of ["browser", "computer", "data", "email", "device"]) {
       expect(tryCreateDirectMcpClient({ command: process.execPath, args: [SPAWNED_PROXIES.harnessMcp, kind], env: {} }, {})).toBeInstanceOf(InProcessMcpClient);

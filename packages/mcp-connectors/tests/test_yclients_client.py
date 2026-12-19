@@ -18,8 +18,8 @@ from fake_yclients import (
     TEST_USER_TOKEN,
     FakeYClientsServer,
 )
-from agentsfera_mcp.runtime import USER_AGENT, ConfigError, ConnectorError
-from agentsfera_mcp.yclients.client import (
+from openrubot_mcp.runtime import USER_AGENT, ConfigError, ConnectorError
+from openrubot_mcp.yclients.client import (
     ACCEPT as CLIENT_ACCEPT,
     API_BASE_ENV,
     DEFAULT_API_BASE,

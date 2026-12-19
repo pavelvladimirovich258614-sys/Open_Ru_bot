@@ -460,7 +460,7 @@ describe("taking control of a Local VM", () => {
     await settle();
     expect(releases()).toHaveLength(1);
     expect(liveDesktop()).toBeNull();
-    expect(document.body.textContent).toContain("AgentSfera couldn't open the live desktop. Try again.");
+    expect(document.body.textContent).toContain("Open_Ru_bot couldn't open the live desktop. Try again.");
   });
 });
 

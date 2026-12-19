@@ -32,7 +32,7 @@ def fake_yookassa():
 
 
 def test_main_runs_stdio_without_banner(monkeypatch):
-    entry = importlib.import_module("agentsfera_mcp.yookassa.__main__")
+    entry = importlib.import_module("openrubot_mcp.yookassa.__main__")
     calls = []
     monkeypatch.setattr(entry.mcp, "run", lambda **kwargs: calls.append(kwargs))
     entry.main()
@@ -50,7 +50,7 @@ def test_python_module_starts_over_stdio_and_calls_tool(fake_yookassa):
     async def session():
         transport = StdioTransport(
             command=sys.executable,
-            args=["-m", "agentsfera_mcp.yookassa"],
+            args=["-m", "openrubot_mcp.yookassa"],
             env=env,
             cwd=str(SRC_DIR),
             keep_alive=False,

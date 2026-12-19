@@ -41,7 +41,7 @@ function linuxFixture() {
     launch(file, args, options) {
       assert.equal(file, "/usr/bin/systemd-inhibit");
       assert.deepEqual(args, [
-        "--what=sleep", "--mode=block", "--who=AgentSfera", "--why=Keep this computer awake",
+        "--what=sleep", "--mode=block", "--who=Open_Ru_bot", "--why=Keep this computer awake",
         "--", "/usr/bin/cat",
       ]);
       assert.deepEqual(options.stdio, ["pipe", "ignore", "ignore"]);

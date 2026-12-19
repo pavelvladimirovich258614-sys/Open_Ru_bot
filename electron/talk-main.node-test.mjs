@@ -249,7 +249,7 @@ test("a press, an open or a dismiss that throws is logged, never thrown at Elect
   h.talk.close();
 });
 
-test("clicking the box opens its chat by a link with both ids escaped, or else just shows AgentSfera", async () => {
+test("clicking the box opens its chat by a link with both ids escaped, or else just shows Open_Ru_bot", async () => {
   const h = harness({ serve: route => {
     if (route === "/api/bots?messages=0") return json({ bots: [{ id: "b?1&x", defaultBot: {}, tasks: [] }] });
     if (route === "/api/bots/b%3F1%26x/tasks") return json({ task: { threadId: "t 1/x" } });
@@ -298,7 +298,7 @@ test("a press while this computer's server is still starting says so", async () 
   h.start();
   h.press();
   await settle();
-  assert.deepEqual((await h.painted()).at(-1), { state: "error", text: "AgentSfera is still starting. Try again in a moment.", ...englishLabels });
+  assert.deepEqual((await h.painted()).at(-1), { state: "error", text: "Open_Ru_bot is still starting. Try again in a moment.", ...englishLabels });
   h.talk.close();
 });
 

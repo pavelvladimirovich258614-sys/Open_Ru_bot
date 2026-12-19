@@ -116,7 +116,7 @@ describe("a place's link to the person's other places in a workspace backup", ()
   });
 });
 
-describe("the AgentSfera MCP link in a workspace backup", () => {
+describe("the Open_Ru_bot MCP link in a workspace backup", () => {
   it("carries the addresses of links turned off, never the secret, and a restore keeps the destination's own secret", async () => {
     expect(omittedFromWorkspaceBackup("grok-connector-key")).toBe(true);
     expect(omittedFromWorkspaceBackup("grok-connector-ended.json")).toBe(false);

@@ -106,7 +106,7 @@ it("an older database stops the start with exit 78 and one last line; restarts p
   const stopped = await boot(home);
   expect(stopped.exitCode, stopped.output()).toBe(REGISTRY_STOP_EXIT_CODE);
   const last = stopped.output().trim().split("\n").at(-1)!;
-  expect(last).toMatch(/^AgentSfera startup failed: the conversation database is 7 changes behind/);
+  expect(last).toMatch(/^Open_Ru_bot startup failed: the conversation database is 7 changes behind/);
   expect(last).toContain("openmausbot doctor --data --recover registry-keep-rows");
   const stop = readRegistryStop(home)!;
   expect(stop).toMatchObject({ reason: "newer_generation", gap: 7, choices: ["keep-rows"] });

@@ -1,9 +1,9 @@
 # Welcome flow and guided tour
 
-The first run lands in the chat. With an AI working, there is no screen at all: AgentSfera is introduced as the Chief of
+The first run lands in the chat. With an AI working, there is no screen at all: Open_Ru_bot is introduced as the Chief of
 Staff where there is none, and its chat opens with its three lines, its follow-up (written once by the server,
 `POST /api/bots/:id/helper-followup`, from what the app found, never by asking an AI) and chips that offer only what is
-still missing. With no AI working, one screen comes first, "Welcome to AgentSfera": the sign-ins (Claude, ChatGPT and
+still missing. With no AI working, one screen comes first, "Welcome to Open_Ru_bot": the sign-ins (Claude, ChatGPT and
 OpenCode) with "Other ways to connect · Set up later" under them; once an AI answers its one test message, or Set up
 later is pressed, the same chat opens. Someone new (no welcome finished before, no reply yet) has What's new counted as
 seen, so it never covers their first reply; someone upgrading keeps it. The app tour starts only from Settings → Replay
@@ -26,7 +26,7 @@ first-run onboarding through the fixture-only `?onboarding=1` entry. It uses
 the real renderer and fake-engine server. No provider login, real phone
 pairing, native permissions or user workspace is involved.
 
-Assertions cover the chat a first run lands in: no welcome screen with an AI working, AgentSfera introduced so its old
+Assertions cover the chat a first run lands in: no welcome screen with an AI working, Open_Ru_bot introduced so its old
 first-launch card never comes, its first messages and one saved follow-up, the completion saved with `met-chief-v1` and
 What's new counted as seen; no app tour after the welcome or a reload; automatic starter-model selection and a
 successful first composer message without opening the model picker; every app tour step from Settings, persistence after
@@ -44,9 +44,9 @@ The rules behind it run offline:
 pnpm exec vitest run src/components/onboarding/WelcomeFlow.test.ts src/components/onboarding/WelcomeGate.test.ts src/components/onboarding/ConnectAi.test.ts src/components/HelperIntro.test.ts src/lib/default-bot.test.ts server/routes/helper-followup.test.ts electron/system-name.test.mjs src/components/CardHint.test.ts
 ```
 
-They cover when the first run shows its one screen and when it goes straight to the chat, when AgentSfera is introduced
+They cover when the first run shows its one screen and when it goes straight to the chat, when Open_Ru_bot is introduced
 as the Chief, What's new counted as seen for someone new only, the chips' order and cap, the follow-up written once and
-only by AgentSfera's own person, the default profile name's guards, and the Advanced intro and spotlights kept as they were.
+only by Open_Ru_bot's own person, the default profile name's guards, and the Advanced intro and spotlights kept as they were.
 
 ## Providers connected after first launch
 
@@ -74,7 +74,7 @@ What each first-run surface depends on, and how it was checked:
 |---|---|---|
 | Desktop app, own server (full bridge, `remoteClient` present) | The two-screen first run, decided without a new request | `src/components/onboarding/WelcomeGate.test.ts`, `src/components/onboarding/WelcomeFlow.test.ts` |
 | Hosted workspace opened inside the desktop app (reduced bridge, no `remoteClient`) | Treated like a browser: the server is asked | `src/components/onboarding/WelcomeGate.test.ts` |
-| Packaged desktop with the organization bridge | An optional "Using AgentSfera at work?" row under Other ways in Connect an AI; a signed-in Company engine counts as ready | `src/components/onboarding/beats/OrganisationRow.test.ts`, `src/components/onboarding/ConnectAi.test.ts` (fake bridge) |
+| Packaged desktop with the organization bridge | An optional "Using Open_Ru_bot at work?" row under Other ways in Connect an AI; a signed-in Company engine counts as ready | `src/components/onboarding/beats/OrganisationRow.test.ts`, `src/components/onboarding/ConnectAi.test.ts` (fake bridge) |
 | Browser, admin of a hosted workspace | The first screen only, with the shared-workspace line, then the chat | `src/components/onboarding/WelcomeGate.test.ts`, `src/components/onboarding/WelcomeFlow.test.ts`, `src/lib/onboarding.test.ts` |
 | Browser, hosted member (no admin scope) | No welcome flow; one dismissible note kept in browser storage; no first-conversation spotlights | `src/components/onboarding/WelcomeGate.test.ts`, `src/components/onboarding/FirstConversationTour.test.ts` |
 | Browser, client-scope session on a server that is not hosted | Nothing new: the flow does not open itself (it could not be saved); Settings replay and spotlights as before | `src/components/onboarding/WelcomeGate.test.ts`, `src/lib/onboarding.test.ts` |
@@ -133,7 +133,7 @@ desktop's preload bridge are not exercised here; they are covered by
 ## Bring what you already use (Oct 16 2026)
 
 Skills and MCP servers another AI tool keeps on this computer, brought in with
-one button: in Settings → Import & export, and offered by AgentSfera's first messages as a
+one button: in Settings → Import & export, and offered by Open_Ru_bot's first messages as a
 "Bring in your skills" chip when its look around finds some within two seconds.
 Desktop app only.
 
@@ -161,11 +161,11 @@ window itself.
 ## Straight into the chat
 
 ```sh
-pnpm exec vitest run src/lib/onboarding.test.ts src/lib/default-bot.test.ts src/lib/corner-popup.test.ts src/components/onboarding src/components/HelperIntro.test.ts src/components/AppNotices.test.ts src/components/AgentSferaWelcome.gate.test.ts src/components/TeamWelcome.test.ts
+pnpm exec vitest run src/lib/onboarding.test.ts src/lib/default-bot.test.ts src/lib/corner-popup.test.ts src/components/onboarding src/components/HelperIntro.test.ts src/components/AppNotices.test.ts src/components/Open_Ru_botWelcome.gate.test.ts src/components/TeamWelcome.test.ts
 ```
 
 - `src/components/onboarding/WelcomeFlow.test.ts` renders the flow in
-  happy-dom: with an AI working, no screen and no test message, AgentSfera
+  happy-dom: with an AI working, no screen and no test message, Open_Ru_bot
   introduced as the Chief where there is none and its first messages staged;
   waiting for the bots, the AIs and the session before deciding; with none, the
   one screen with the sign-ins and no fake composer, landing once an AI answers
@@ -173,13 +173,13 @@ pnpm exec vitest run src/lib/onboarding.test.ts src/lib/default-bot.test.ts src/
   straight to the chat; What's new counted as seen for someone new only.
 - `src/components/onboarding/ConnectAi.test.ts` covers the recommended sign-in,
   Other ways and the failed check.
-- `src/components/HelperIntro.test.ts` covers AgentSfera's first messages: the
+- `src/components/HelperIntro.test.ts` covers Open_Ru_bot's first messages: the
   three bubbles, the look around, chips for only what is missing, and the
   staged arrival.
 - `src/lib/corner-popup.test.ts` and `src/components/AppNotices.test.ts` keep
   every corner notice out of the first conversation until a reply;
   `src/components/onboarding/FirstConversationTour.test.ts` keeps its
-  spotlights off; `src/components/AgentSferaWelcome.gate.test.ts` keeps AgentSfera's
+  spotlights off; `src/components/Open_Ru_botWelcome.gate.test.ts` keeps Open_Ru_bot's
   first-launch card for older installs only.
 - `src/components/TeamWelcome.test.ts` checks a teammate's finished welcome
   counts What's new as seen.

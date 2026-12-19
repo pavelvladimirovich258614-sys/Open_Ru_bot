@@ -4,7 +4,7 @@ import { basename, dirname, join, sep } from "node:path";
 
 export const LATEST_RELEASE_URL = "https://api.github.com/repos/milind-soni/OpenMausBot/releases/latest";
 /** Written by .github/workflows/promote-stable.yml: the released version our own Clouds have run for 48 hours. */
-export const STABLE_CHANNEL_URL = "https://raw.githubusercontent.com/pavelvladimirovich258614-sys/AgentSfera/channels/stable.json";
+export const STABLE_CHANNEL_URL = "https://raw.githubusercontent.com/pavelvladimirovich258614-sys/Open_Ru_bot/channels/stable.json";
 const CACHE_MS = 60 * 60_000;
 /** A press of Check for updates looks again unless the last lookup is younger than this. Any session may press it, and
  * GitHub allows a server 60 lookups an hour without a token: presses keep to 12 of them. */

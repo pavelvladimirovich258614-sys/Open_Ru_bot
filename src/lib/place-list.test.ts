@@ -71,7 +71,7 @@ describe("the pill's choice", () => {
 
 describe("one place's group", () => {
   const bot = (id: string, section?: string, chief = false) => ({ id, section, chief });
-  it("is laid out as its own page lays it: its AgentSfera, its bots, then its departments in its order", () => {
+  it("is laid out as its own page lays it: its Open_Ru_bot, its bots, then its departments in its order", () => {
     const laid = layPlaceGroup([bot("forge", "Studio"), bot("scout"), bot("mausbot", undefined, true), bot("ledger", "Finance"), bot("render", "Studio"), bot("odd", "Lab")], ["Finance", "Studio", "Empty"], (entry) => entry.chief);
     expect(laid.loose.map((entry) => entry.id)).toEqual(["mausbot", "scout"]);
     expect(laid.departments.map((department) => [department.name, department.bots.map((entry) => entry.id)])).toEqual([["Finance", ["ledger"]], ["Studio", ["forge", "render"]], ["Lab", ["odd"]]]);

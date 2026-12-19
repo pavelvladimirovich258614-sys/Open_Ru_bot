@@ -13,7 +13,7 @@ import { FAKE_CLI, askAnswers, personalMemory, useClaudeTurns } from "../testing
 describe("ClaudeDriver turns (fake CLI)", () => {
   const fx = useClaudeTurns();
 
-  it("loads third-party MCP tools on demand and keeps AgentSfera's own servers loaded", async () => {
+  it("loads third-party MCP tools on demand and keeps Open_Ru_bot's own servers loaded", async () => {
     await fx.create();
     const dump = join(fx.scratch, "tool-search.json");
     process.env.FAKE_CLAUDE_DUMP = dump;
@@ -31,7 +31,7 @@ describe("ClaudeDriver turns (fake CLI)", () => {
       const { turnId } = await fx.instance.adapter.sendTurn({ threadId, text: "hi", cwd: fx.scratch, preloadBrowserTools, integrations });
       await fx.recorder.until((e) => e.type === "turn.completed" && e.turnId === turnId);
       const seen = JSON.parse(readFileSync(dump, "utf8")) as { settings: { env: Record<string, string> }; mcpConfig: { mcpServers: Record<string, { alwaysLoad?: boolean }> } };
-      // AgentSfera's question tool is the SDK's in-process server, always loaded (claude-asks.ts).
+      // Open_Ru_bot's question tool is the SDK's in-process server, always loaded (claude-asks.ts).
       const servers = Object.entries(seen.mcpConfig.mcpServers).filter(([, server]) => (server as { type?: string }).type !== "sdk");
       return {
         toolSearch: seen.settings.env.ENABLE_TOOL_SEARCH,
@@ -555,7 +555,7 @@ describe("ClaudeDriver turns (fake CLI)", () => {
     expect(claudeCliUpdate("2.1.321 (Claude Code)", "claude")).toBeUndefined();
     expect(claudeCliUpdate("2.1.281 (Claude Code)", "/opt/bin/claude")).toEqual({
       title: "Update Claude Code for smaller turns",
-      message: expect.stringContaining("Claude Code 2.1.281 predates 2.1.285, so every Claude turn sends all of AgentSfera's tools in full"),
+      message: expect.stringContaining("Claude Code 2.1.281 predates 2.1.285, so every Claude turn sends all of Open_Ru_bot's tools in full"),
       command: "/opt/bin/claude update",
     });
     expect(claudeCliUpdate("2.1.267 (Claude Code)", "claude")?.title).toBe("Update Claude Code for smaller turns");
@@ -634,7 +634,7 @@ describe("ClaudeDriver turns (fake CLI)", () => {
     expect(shop.env.OMB_GATE_NAME).toBe("shop");
     expect(Number(shop.env.OMB_GATE_BUDGET)).toBeGreaterThan(0);
     expect(JSON.stringify(seen.argv)).not.toContain("secret");
-    // AgentSfera's question tool is served in-process, never through the gate.
+    // Open_Ru_bot's question tool is served in-process, never through the gate.
     expect(seen.mcpConfig.mcpServers.ogb).toBeUndefined();
     expect(seen.sdkMcpServers).toEqual(["ogb"]);
     // The gate's own read-only query tool never asks; the server's tools still do.

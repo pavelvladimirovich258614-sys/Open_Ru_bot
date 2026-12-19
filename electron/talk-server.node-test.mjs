@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import test from "node:test";
-import { createReplyTracker, createTalkServer, findAgentSfera, readFrames } from "./talk-server.mjs";
+import { createReplyTracker, createTalkServer, findOpen_Ru_bot, readFrames } from "./talk-server.mjs";
 
 const flush = () => new Promise(resolve => setImmediate(resolve));
 const turn = turnId => (turnId ? { turnId } : {});
@@ -43,14 +43,14 @@ function fakeServer({ bots, saved = null, sendStatus = 202, sendBody = { ok: tru
 const asking = (server, { signal = new AbortController().signal, onUpdate = () => {} } = {}) =>
   server.talk.ask({ chat: CHAT, text: "hi", sendId: "s1", signal, onUpdate });
 
-test("findAgentSfera picks this computer's AgentSfera, else the Chief of Staff", () => {
+test("findOpen_Ru_bot picks this computer's Open_Ru_bot, else the Chief of Staff", () => {
   const mine = { id: "m", defaultBot: {} }, member = { id: "p", defaultBot: { person: "a@b.test" } }, chief = { id: "c", chiefOfStaff: true };
-  assert.equal(findAgentSfera([member, chief, mine]).id, "m");
-  assert.equal(findAgentSfera([member, chief]).id, "c");
-  assert.equal(findAgentSfera([{ id: "x" }, { ...chief, hidden: true }]), null);
+  assert.equal(findOpen_Ru_bot([member, chief, mine]).id, "m");
+  assert.equal(findOpen_Ru_bot([member, chief]).id, "c");
+  assert.equal(findOpen_Ru_bot([{ id: "x" }, { ...chief, hidden: true }]), null);
 });
 
-test("prepare reuses the saved Quick asks chat while AgentSfera still has it", async () => {
+test("prepare reuses the saved Quick asks chat while Open_Ru_bot still has it", async () => {
   const server = fakeServer({ bots: [{ id: "m", defaultBot: {}, tasks: [{ threadId: "t0" }, { threadId: "t1" }] }], saved: { botId: "m", threadId: "t1" } });
   assert.deepEqual(await server.talk.prepare(), { botId: "m", threadId: "t1" });
   assert.deepEqual(server.calls.map(([method]) => method), ["GET"]);
@@ -146,7 +146,7 @@ test("an ask steered into the running turn follows that turn to its end", () => 
   assert.deepEqual(track(completed("t1", true, "turn-1")), { kind: "done", ok: true, text: "Both done" });
 });
 
-test("a waiting card or an opened request means AgentSfera needs the person", () => {
+test("a waiting card or an opened request means Open_Ru_bot needs the person", () => {
   const track = createReplyTracker({ threadId: "t1", sendId: "s1" });
   track(userMessage("t1", "s1"));
   assert.equal(track(card("t1", { answered: "Allow" })), null);

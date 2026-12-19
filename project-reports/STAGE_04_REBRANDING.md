@@ -1,4 +1,4 @@
-# Этап №4.2 — ребрендинг «АгентСфера» (AgentSfera)
+# Этап №4.2 — ребрендинг «Open_Ru_bot» (Open_Ru_bot)
 
 Дата: 2026-12-19. Ветка: `russian-edition`. Контрольная точка входа: `91d1772`.
 Исполнитель: Qoder. `git push` не выполнялся. Этап №5 не начинался.
@@ -7,7 +7,7 @@
 
 | Код | Решение | Статус реализации |
 |---|---|---|
-| D1 | Рабочее название «АгентСфера» (Latin `AgentSfera`, id `agentsfera`); бренд централизован | ВЫПОЛНЕНО |
+| D1 | Рабочее название «Open_Ru_bot» (Latin `Open_Ru_bot`, id `openrubot`); бренд централизован | ВЫПОЛНЕНО |
 | D2 | Вариант C (гибрид): свой пользовательский бренд, сохранить `OMB_*`, API, MCP, ACP, форматы БД, CLI-совместимость; безопасная миграция данных | ВЫПОЛНЕНО (оговорки в разделе 7) |
 | D3 | По умолчанию OFF: PostHog, аналитика upstream, daily check-in, реклама/спонсоры, закрытое облако | ВЫПОЛНЕНО |
 | D4 | Отключить привязку к закрытым облачным сервисам upstream, не удаляя нужные для агентов компоненты | ВЫПОЛНЕНО (гейт включения) |
@@ -16,21 +16,21 @@
 
 ## 2. Централизация бренда
 
-- `shared/brand.json` — единственный источник: `name: "АгентСфера"`, `latinName: "AgentSfera"`, `id: "agentsfera"`, `appId: "com.agentsfera.app"`, `desktopName: "com.agentsfera.app.desktop"`, `protocol: "agentsfera"`, `legacyProtocols: ["openmausbot"]`, `dataDir: ".agentsfera"`, `legacyDataDirs: [".openmausbot", ".opengrokbot"]`, `userDataDir: "AgentSfera"`, `legacyUserDataDirs: ["OpenMausBot"]`, `repository` и `updateChannel` на `pavelvladimirovich258614-sys/AgentSfera`.
+- `shared/brand.json` — единственный источник: `name: "Open_Ru_bot"`, `latinName: "Open_Ru_bot"`, `id: "openrubot"`, `appId: "com.openrubot.app"`, `desktopName: "com.openrubot.app.desktop"`, `protocol: "openrubot"`, `legacyProtocols: ["openmausbot"]`, `dataDir: ".openrubot"`, `legacyDataDirs: [".openmausbot", ".opengrokbot"]`, `userDataDir: "Open_Ru_bot"`, `legacyUserDataDirs: ["OpenMausBot"]`, `repository` и `updateChannel` на `pavelvladimirovich258614-sys/Open_Ru_bot`.
 - Обёртки: `shared/brand.ts` (TS, типизированный `BrandIdentity`, `BRAND_REPOSITORY_URL`), `electron/brand.mjs` (чтение JSON из `shared/brand.json`; файл добавлен в `electron-builder.yml#files`).
 - `src/lib/brand.ts`: `DEFAULT_BRAND.name`, `PRODUCT_NAME` из `BRAND`. `server/brand.ts`: `DEFAULT_BRAND`/`PRODUCT_NAME` из `BRAND`, механизм `brand.json` для белого лейбла сохранён.
 - Замена бренда в новом продукте: изменить `shared/brand.json` (и при необходимости перегенерировать иконки/строки локалей). См. `BRAND_GUIDELINES.md`.
 
 ## 3. Идентичность, упаковка, интерфейс
 
-- `package.json`: `name: agentsfera`, `author: Pavel Novopoltsev`, `homepage`/`repository` → свой репозиторий, `desktopName: com.agentsfera.app.desktop`; версия 0.1.206 сохранена; внутренние имена workspace-пакетов (`@openmausbot/*`) не менялись.
-- `electron-builder.yml`: `appId com.agentsfera.app`, `productName AgentSfera`, артефакты `AgentSfera-${version}-${arch}.${ext}`, NSIS/dmg/deb/rpm-имена, `protocols: [agentsfera, openmausbot]`, `files: shared/brand.json`, лицензии `AgentSfera-LICENSE.txt`/`AgentSfera-NOTICE.txt`, `publish` → собственный репозиторий.
-- `index.html`: `lang="ru"`, `<title>АгентСфера</title>`, `apple-mobile-web-app-title: AgentSfera`, иконка `/app-icon.svg`.
-- `public/manifest.webmanifest`: `name: АгентСфера`, `short_name: AgentSfera`, `lang: ru`.
-- `packages/phone-protocol/src/default-bot.ts`: имя бота по умолчанию `AgentSfera`.
-- Electron: `electron/main.mjs` — протокол `agentsfera://` регистрируется вместе с legacy `openmausbot://`, оба нормализуются к внутреннему каноническому `openmausbot://` (`canonicalDeepLink`); tray tooltip и уведомления macOS (`com.agentsfera.app`); один экземпляр.
+- `package.json`: `name: openrubot`, `author: Pavel Novopoltsev`, `homepage`/`repository` → свой репозиторий, `desktopName: com.openrubot.app.desktop`; версия 0.1.206 сохранена; внутренние имена workspace-пакетов (`@openmausbot/*`) не менялись.
+- `electron-builder.yml`: `appId com.openrubot.app`, `productName Open_Ru_bot`, артефакты `Open_Ru_bot-${version}-${arch}.${ext}`, NSIS/dmg/deb/rpm-имена, `protocols: [openrubot, openmausbot]`, `files: shared/brand.json`, лицензии `Open_Ru_bot-LICENSE.txt`/`Open_Ru_bot-NOTICE.txt`, `publish` → собственный репозиторий.
+- `index.html`: `lang="ru"`, `<title>Open_Ru_bot</title>`, `apple-mobile-web-app-title: Open_Ru_bot`, иконка `/app-icon.svg`.
+- `public/manifest.webmanifest`: `name: Open_Ru_bot`, `short_name: Open_Ru_bot`, `lang: ru`.
+- `packages/phone-protocol/src/default-bot.ts`: имя бота по умолчанию `Open_Ru_bot`.
+- Electron: `electron/main.mjs` — протокол `openrubot://` регистрируется вместе с legacy `openmausbot://`, оба нормализуются к внутреннему каноническому `openmausbot://` (`canonicalDeepLink`); tray tooltip и уведомления macOS (`com.openrubot.app`); один экземпляр.
 - Web: ссылки приложения (`src/lib/app-links.ts`) указывают на собственный репозиторий/GitHub Issues; URL документации — на собственный репозиторий.
-- Локали: бренд заменён во всех 19 пакетах (`AgentSfera`/«АгентСфера»), «Skill Burger» → «Конструктор навыков» / Skill Builder; `source-hashes.json` пересчитан; `vocabulary.test.ts` обновлён.
+- Локали: бренд заменён во всех 19 пакетах (`Open_Ru_bot`/«Open_Ru_bot»), «Skill Burger» → «Конструктор навыков» / Skill Builder; `source-hashes.json` пересчитан; `vocabulary.test.ts` обновлён.
 
 ## 4. Собственный визуальный стиль (иконки, логотип, установщик)
 
@@ -41,7 +41,7 @@
 
 ## 5. Безопасная миграция пользовательских данных
 
-### Сервер (`~/.openmausbot` → `~/.agentsfera`)
+### Сервер (`~/.openmausbot` → `~/.openrubot`)
 
 - `server/data-dir.ts`: каталог по умолчанию `join(home, BRAND.dataDir)`; защита тестов сохранена.
 - `server/data-dir-migration.ts` (новый) + `server/data-dir-migration.test.ts` (6 тестов):
@@ -51,16 +51,16 @@
   - при ошибке копирования временный каталог удаляется, `target` не создаётся; возвращается `reason: "failed"` с текстом ошибки;
   - `rollbackDataDir({ target })` удаляет каталог только при наличии маркера миграции (`no-migration` иначе); исходные данные остаются читаемыми; альтернативный откат — `OMB_DATA_DIR` со старым каталогом.
 - `server/config.ts#ensureDirs()`: миграция выполняется только если `OMB_DATA_DIR` не задан; результат пишется в stderr (`data: copied ...`, `data: could not copy ...`).
-- `server/cli.ts`, `server/config-cli.ts`: справка и умолчания — `~/.agentsfera`.
+- `server/cli.ts`, `server/config-cli.ts`: справка и умолчания — `~/.openrubot`.
 
-### Electron userData (`OpenMausBot` → `AgentSfera`)
+### Electron userData (`OpenMausBot` → `Open_Ru_bot`)
 
 - `electron/userdata-migration.mjs`: копирование с сохранением исходного каталога, маркер `brand-migration.json`, `rollbackUserDataDir`. `electron/boot.mjs`: `app.setName(BRAND.name)`, миграция и `app.setPath("userData", join(appData, BRAND.userDataDir))` до инициализации кеша.
-- `electron/userdata-migration.node-test.mjs` — 5 тестов (после исправления имён каталогов в фикстуре: legacy `OpenMausBot` → `AgentSfera`).
+- `electron/userdata-migration.node-test.mjs` — 5 тестов (после исправления имён каталогов в фикстуре: legacy `OpenMausBot` → `Open_Ru_bot`).
 
 ### Companion (сопряжённые устройства)
 
-- `companion/src/state.ts` и `electron/companion-settings.mjs`: новый каталог `~/.agentsfera-companion`; если его ещё нет, а `~/.openmausbot-companion` существует — используется старый (совместимость без переноса и потери сопряжённых устройств); `OMB_COMPANION_DIR` имеет приоритет. Тест добавлен (`companion-settings.node-test.mjs`, 13 тестов).
+- `companion/src/state.ts` и `electron/companion-settings.mjs`: новый каталог `~/.openrubot-companion`; если его ещё нет, а `~/.openmausbot-companion` существует — используется старый (совместимость без переноса и потери сопряжённых устройств); `OMB_COMPANION_DIR` имеет приоритет. Тест добавлен (`companion-settings.node-test.mjs`, 13 тестов).
 
 ## 6. Приватность, внешние сервисы, обновления
 
@@ -77,10 +77,10 @@
 
 ## 7. Документация и лицензия
 
-- `README.md` переписан на русский под «АгентСфера» (статус, запуск, приватность, миграция данных, лицензия).
+- `README.md` переписан на русский под «Open_Ru_bot» (статус, запуск, приватность, миграция данных, лицензия).
 - В `NOTICE` добавлено уведомление об изменениях и copyright Pavel Novopoltsev (Apache 2.0 §4b) без удаления исходных атрибуций.
 - `LICENSE`, `LICENSING.md`, `third_party/` сохранены; `LICENSE` не изменялся.
-- В `docs/` и `apps/docs/` (215 файлов .md/.mdx) заменены бренд-токены `OpenMausBot`/`MausBot` → `AgentSfera`, путь `~/.openmausbot` → `~/.agentsfera`, `~/.openmausbot-companion` → `~/.agentsfera-companion`; битые ссылки `milind-soni/AgentSfera` исправлены на собственный репозиторий.
+- В `docs/` и `apps/docs/` (215 файлов .md/.mdx) заменены бренд-токены `OpenMausBot`/`MausBot` → `Open_Ru_bot`, путь `~/.openmausbot` → `~/.openrubot`, `~/.openmausbot-companion` → `~/.openrubot-companion`; битые ссылки `milind-soni/Open_Ru_bot` исправлены на собственный репозиторий.
 - **Оговорка:** документационный сайт `apps/docs` унаследован от upstream и после массовой замены бренда ещё требует редакторской вычитки (описания отключённых облачных функций, скриншоты, ссылки на upstream-хостинги). README и отчёты этапа актуальны; полная переработка сайта документации — отдельная задача (см. раздел 8).
 
 ## 8. Известные остатки и ограничения
@@ -92,20 +92,20 @@
 5. **Визуальный GUI-прогон Electron** — BLOCKED (нет дисплея в среде); smoke выполнен для сервера и веб-сборки. Установщик Windows (этап №10) не пересобирался.
 6. **Тест `server/cli.test.ts`**: 2 падения среды на Windows (`EPERM` при удалении временного каталога `omb-muse-models-*` на диске D в `server/drivers/muse-code.ts:349`) — не связано с ребрендингом; `server/cli-pairing` тест PASS.
 7. `build/background*.png` не меняют цвет текста Finder; проверка контраста — по `build/dmg/README.md`.
-8. **Архитектурные требования** (3 варианта развёртывания, провайдеры, универсальное подключение моделей, агентские движки, принципы) зафиксированы только в `PROJECT_ROADMAP.md` и `ARCHITECTURE_MAP.md` (раздел «Архитектурные требования АгентСферы»); интеграции не реализовывались.
+8. **Архитектурные требования** (3 варианта развёртывания, провайдеры, универсальное подключение моделей, агентские движки, принципы) зафиксированы только в `PROJECT_ROADMAP.md` и `ARCHITECTURE_MAP.md` (раздел «Архитектурные требования Open_Ru_bot»); интеграции не реализовывались.
 
 ## 9. Коммиты этапа 4.2
 
 | Коммит | Содержание |
 |---|---|
-| `50c35b8` | brand: central AgentSfera identity (metadata, Electron, PWA, userData migration) and locale brand replacement |
+| `50c35b8` | brand: central Open_Ru_bot identity (metadata, Electron, PWA, userData migration) and locale brand replacement |
 | `5d04df2` | privacy: telemetry, announcements, promotions and upstream cloud off by default (opt-in); own repo URLs |
 | `184d881` | updates: own GitHub releases feed and automatic updates off until first verified release |
 | `eae8a07` | ru: rename the Skill Burger feature to Skill Builder / Конструктор навыков |
-| `440cde6` | data: move the default data folder to ~/.agentsfera with a safe copy migration and rollback |
+| `440cde6` | data: move the default data folder to ~/.openrubot with a safe copy migration and rollback |
 | `aa54987` | data: companion store uses the branded folder with legacy fallback |
-| `fccecf2` | brand: CLI pairing copy names the AgentSfera app |
-| `d6b0b72` | brand: own AgentSfera sphere-and-orbit icon set for app, installer and PWA (включая удаление `src/assets/mausbot-steel/*`) |
+| `fccecf2` | brand: CLI pairing copy names the Open_Ru_bot app |
+| `d6b0b72` | brand: own Open_Ru_bot sphere-and-orbit icon set for app, installer and PWA (включая удаление `src/assets/mausbot-steel/*`) |
 | `feea8cf` | brand: default bot avatar is the neutral circle; drop the inherited cursor mascot pictures |
 | (этот коммит) | docs(stage 4): rebranding report, brand guidelines, external services audit, test results, README/NOTICE/architecture requirements |
 

@@ -28,54 +28,54 @@ describe("the remote access diagnosis", () => {
     expect(results({ account: signedIn, companion: companion() })).toEqual({ computer: "ok", account: "ok", relay: "ok", route: "ok" });
     expect(diagnosis.failed).toBe(false);
     expect(diagnosis.headline).toBe("Your phone can reach this computer from anywhere.");
-    expect(diagnosis.steps.map((step) => step.label)).toEqual(["This computer", "AgentSfera account", "AgentSfera Relay", "Your phone's way in"]);
+    expect(diagnosis.steps.map((step) => step.label)).toEqual(["This computer", "Open_Ru_bot account", "Open_Ru_bot Relay", "Your phone's way in"]);
   });
 
   it("stops at this computer when the phone link is off, and checks nothing after it", () => {
     const diagnosis = diagnoseRemoteAccess({ account: signedIn, companion: companion({ enabled: false }) });
     expect(diagnosis.steps.map((step) => step.result)).toEqual(["failed", "unchecked", "unchecked", "unchecked"]);
     expect(diagnosis.headline).toBe("The phone link is off.");
-    expect(diagnosis.next).toEqual(["Turn on Same Wi-Fi or Anywhere, through AgentSfera."]);
+    expect(diagnosis.next).toEqual(["Turn on Same Wi-Fi or Anywhere, through Open_Ru_bot."]);
   });
 
-  it("names the account when AgentSfera can't be reached, and still finds Same Wi-Fi working", () => {
+  it("names the account when Open_Ru_bot can't be reached, and still finds Same Wi-Fi working", () => {
     const facts = { account: { available: false, status: "signed-out" as const, problem: "unreachable" as const }, companion: companion({ e2e: { enabled: false, relay: "off", node: null, descriptor: null }, relayToken: { state: "failed", code: "unreachable" } }) };
     const diagnosis = diagnoseRemoteAccess(facts);
     expect(results(facts)).toEqual({ computer: "ok", account: "failed", relay: "unchecked", route: "ok" });
-    expect(diagnosis.headline).toBe("This computer can't reach AgentSfera right now.");
+    expect(diagnosis.headline).toBe("This computer can't reach Open_Ru_bot right now.");
     expect(diagnosis.next[0]).toMatch(/internet connection/);
-    expect(diagnosis.steps[2].reason).toBe("Needs the AgentSfera account first.");
+    expect(diagnosis.steps[2].reason).toBe("Needs the Open_Ru_bot account first.");
   });
 
   it("asks to sign in when signed out, or when the relay refused this computer's sign-in", () => {
     const signedOut = diagnoseRemoteAccess({ account: { available: true, status: "signed-out" }, companion: companion() });
     expect(signedOut.headline).toBe("Not signed in.");
-    expect(signedOut.next).toEqual(["Sign in under Anywhere, through AgentSfera in Phone & devices. It is a separate sign-in from Your account."]);
+    expect(signedOut.next).toEqual(["Sign in under Anywhere, through Open_Ru_bot in Phone & devices. It is a separate sign-in from Your account."]);
     const refused = diagnoseRemoteAccess({ account: signedIn, companion: companion({ relayToken: { state: "waiting", code: "sign_in" }, e2e: { enabled: true, relay: "off", node: null, descriptor: null } }) });
     expect(refused.headline).toBe("This computer's sign-in was not accepted.");
-    expect(refused.next).toEqual(["AgentSfera asks again on its own within the hour, or as soon as you pair a phone."]);
+    expect(refused.next).toEqual(["Open_Ru_bot asks again on its own within the hour, or as soon as you pair a phone."]);
   });
 
   it("maps the account's control-plane codes to plain reasons", () => {
     const reason = (problem: Account["problem"]) => diagnoseRemoteAccess({ account: { available: true, status: "error", problem }, companion: companion() }).headline;
     expect(reason("sign_in")).toBe("Your sign-in expired.");
-    expect(reason("busy")).toBe("AgentSfera is busy right now.");
+    expect(reason("busy")).toBe("Open_Ru_bot is busy right now.");
     expect(reason("limit")).toBe("This account has reached its computer limit.");
-    expect(reason("update")).toBe("This version of AgentSfera is too old to connect.");
+    expect(reason("update")).toBe("This version of Open_Ru_bot is too old to connect.");
     expect(reason("failed")).toBe("Signing in didn't finish.");
   });
 
   it("names the relay when it is off for this computer, busy, silent, or taken over", () => {
     const relayFailure = (overrides: Partial<Companion>) => diagnoseRemoteAccess({ account: signedIn, companion: companion(overrides) });
     const off = { enabled: true, relay: "connecting" as const, node: null, descriptor: null };
-    expect(relayFailure({ relayToken: { state: "failed", code: "unavailable" }, e2e: { ...off, relay: "off" } }).headline).toBe("AgentSfera Relay isn't available for this computer right now.");
-    expect(relayFailure({ relayToken: { state: "failed", code: "busy" }, e2e: { ...off, relay: "off" } }).headline).toBe("AgentSfera Relay is busy.");
+    expect(relayFailure({ relayToken: { state: "failed", code: "unavailable" }, e2e: { ...off, relay: "off" } }).headline).toBe("Open_Ru_bot Relay isn't available for this computer right now.");
+    expect(relayFailure({ relayToken: { state: "failed", code: "busy" }, e2e: { ...off, relay: "off" } }).headline).toBe("Open_Ru_bot Relay is busy.");
     const silent = relayFailure({ e2e: { ...off, relayProblem: "no_answer" } });
-    expect(silent.headline).toBe("AgentSfera Relay didn't answer.");
+    expect(silent.headline).toBe("Open_Ru_bot Relay didn't answer.");
     expect(silent.next).toHaveLength(2);
-    expect(relayFailure({ e2e: { ...off, relayProblem: "unreachable" } }).headline).toBe("This computer can't reach AgentSfera Relay.");
-    expect(relayFailure({ e2e: { ...off, relayProblem: "busy" } }).headline).toBe("AgentSfera Relay is busy.");
-    expect(relayFailure({ e2e: { ...off, relay: "off", relayProblem: "replaced" } }).headline).toBe("Another copy of AgentSfera took over this computer's relay connection.");
+    expect(relayFailure({ e2e: { ...off, relayProblem: "unreachable" } }).headline).toBe("This computer can't reach Open_Ru_bot Relay.");
+    expect(relayFailure({ e2e: { ...off, relayProblem: "busy" } }).headline).toBe("Open_Ru_bot Relay is busy.");
+    expect(relayFailure({ e2e: { ...off, relay: "off", relayProblem: "replaced" } }).headline).toBe("Another copy of Open_Ru_bot took over this computer's relay connection.");
   });
 
   it("reads a relay still connecting, or renewing its access, as not checked rather than failed", () => {
@@ -107,7 +107,7 @@ describe("the remote access diagnosis", () => {
 
   it("reads a build with no control plane as not set up, not as a failure", () => {
     const diagnosis = diagnoseRemoteAccess({ account: { available: false, status: "signed-out", problem: "unconfigured" }, companion: companion({ e2e: { enabled: false, relay: "off", node: null, descriptor: null }, relayToken: { state: "off", code: null } }), accountWanted: true });
-    expect(diagnosis.steps[1]).toMatchObject({ result: "unchecked", reason: "Not set up in this build of AgentSfera." });
+    expect(diagnosis.steps[1]).toMatchObject({ result: "unchecked", reason: "Not set up in this build of Open_Ru_bot." });
     expect(diagnosis.failed).toBe(false);
     expect(remoteAccessDiagnosisText(diagnosis)).toContain("account: unavailable (unconfigured)");
   });
@@ -118,7 +118,7 @@ describe("the remote access diagnosis", () => {
     expect(diagnoseRemoteAccess(facts).failed).toBe(false);
   });
 
-  it("keeps a connected relay ok while AgentSfera's service can't be reached", () => {
+  it("keeps a connected relay ok while Open_Ru_bot's service can't be reached", () => {
     const facts = { account: { available: false, status: "error" as const, problem: "unreachable" as const }, companion: companion() };
     expect(results(facts)).toEqual({ computer: "ok", account: "failed", relay: "ok", route: "ok" });
   });
@@ -138,10 +138,10 @@ describe("the remote access diagnosis", () => {
   it("copies the steps, what to try and the facts as one block", () => {
     const diagnosis = diagnoseRemoteAccess({ account: signedIn, companion: companion({ e2e: { enabled: true, relay: "connecting", node: null, relayProblem: "no_answer", descriptor: null } }), setupTimedOut: true, appVersion: "0.1.158" });
     const text = remoteAccessDiagnosisText(diagnosis);
-    expect(text.split("\n")[0]).toBe("AgentSfera remote access: AgentSfera Relay didn't answer.");
-    expect(text).toContain("AgentSfera Relay: failed · AgentSfera Relay didn't answer.");
+    expect(text.split("\n")[0]).toBe("Open_Ru_bot remote access: Open_Ru_bot Relay didn't answer.");
+    expect(text).toContain("Open_Ru_bot Relay: failed · Open_Ru_bot Relay didn't answer.");
     expect(text).toContain("This computer: ok · The phone link is on.");
-    expect(text).toContain("- A VPN or firewall on this computer can block AgentSfera Relay.");
+    expect(text).toContain("- A VPN or firewall on this computer can block Open_Ru_bot Relay.");
     expect(text).toContain("app: 0.1.158");
     expect(text).toContain("relay: connecting (no_answer)");
     expect(text).toContain("ways_on: wifi,relay");

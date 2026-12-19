@@ -900,7 +900,7 @@ describe("CodexDriver turns (fake app-server)", () => {
         expect(seen.argv.some((arg: string) => arg.startsWith("shell_environment_policy.exclude="))).toBe(false);
       } else if (Object.keys(opts).length) expect(seen.env.CODEX_HOME).toBe(join(fx.scratch, ".codex"));
       else {
-        // A turn on the person's own login keeps its chats in AgentSfera's own Codex home, with their login linked in.
+        // A turn on the person's own login keeps its chats in Open_Ru_bot's own Codex home, with their login linked in.
         expect(seen.env.CODEX_HOME.startsWith(join(DATA_DIR, "providers", "codex-own") + sep)).toBe(true);
         expect(realpathSync(join(seen.env.CODEX_HOME, "skills"))).toBe(realpathSync(join(fx.scratch, ".codex", "skills")));
       }

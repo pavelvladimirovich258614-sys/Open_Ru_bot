@@ -1656,7 +1656,7 @@ describe("the apps' sandbox and file links at the relay", () => {
         ]) {
           const refused = answerOf(await relayMcp({}, payload as never, undefined, undefined, undefined, undefined, approved));
           expect(refused.result.isError).toBe(true);
-          expect(refused.result.content[0].text).toMatch(/not available on AgentSfera's connected-apps service|one request at a time/);
+          expect(refused.result.content[0].text).toMatch(/not available on Open_Ru_bot's connected-apps service|one request at a time/);
         }
       }
       // A frame the call's last step put in its place (beforeSend's answer) is the one judged.

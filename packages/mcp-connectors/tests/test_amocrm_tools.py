@@ -6,8 +6,8 @@ import pytest
 
 from fake_amocrm import API_PREFIX, TEST_TOKEN, FakeAmoCRMServer
 from helpers import call_tool, list_tools
-from agentsfera_mcp.amocrm.client import AmoCRMClient
-from agentsfera_mcp.amocrm.server import build_server
+from openrubot_mcp.amocrm.client import AmoCRMClient
+from openrubot_mcp.amocrm.server import build_server
 
 ALL_TOOLS = {
     "amocrm_get_account",

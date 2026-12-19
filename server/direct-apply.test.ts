@@ -3,7 +3,7 @@ import { describe, expect, it } from "vitest";
 import { appliesNow, directApply, ownSkillWriteApplies, skillImportApplies } from "./direct-apply.ts";
 
 describe("appliesNow", () => {
-  it("applies at Full access and at every other level, with no card of AgentSfera's own", () => {
+  it("applies at Full access and at every other level, with no card of Open_Ru_bot's own", () => {
     expect(appliesNow({ fullAccess: true, ownerMustConfirm: false })).toBe("full-access");
     expect(appliesNow({ fullAccess: false, ownerMustConfirm: false })).toBe("level");
   });

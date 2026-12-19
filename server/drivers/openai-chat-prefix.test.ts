@@ -46,7 +46,7 @@ createInterface({ input: process.stdin }).on("line", (line) => {
 });
 `;
 
-/** AgentSfera's own agents server runs as a local process. */
+/** Open_Ru_bot's own agents server runs as a local process. */
 function agentsServer() {
   const directory = mkdtempSync(join(tmpdir(), "omb-prefix-"));
   cleanups.push(() => removeTempDir(directory));

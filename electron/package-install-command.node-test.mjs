@@ -70,7 +70,7 @@ test("inherited Object names are not install commands", () => {
 test("a staged path that is gone is not used", () => {
   const workspace = mkdtempSync(join(tmpdir(), "omb-staged-"));
   try {
-    const present = join(workspace, "AgentSfera.deb");
+    const present = join(workspace, "Open_Ru_bot.deb");
     writeFileSync(present, "x");
     const missing = join(workspace, "gone.deb");
 
@@ -117,7 +117,7 @@ test("the quoted path survives a shell round-trip", { skip: posixShell }, () => 
 });
 
 test("the whole command parses into the arguments apt-get would receive", { skip: posixShell }, () => {
-  const file = "/home/o'brien/.cache/openmausbot-updater/pending/AgentSfera-0.1.44-amd64.deb";
+  const file = "/home/o'brien/.cache/openmausbot-updater/pending/Open_Ru_bot-0.1.44-amd64.deb";
   const command = packageInstallCommand("deb", file);
 
   // The privileged verb is replaced with a printer, so the shell shows exactly the flags and the one path it would pass.
@@ -131,7 +131,7 @@ test("the whole command parses into the arguments apt-get would receive", { skip
 });
 
 test("the rpm command picks a dependency-resolving package manager and passes only the file", { skip: posixShell }, () => {
-  const file = "/home/o'brien/.cache/openmausbot-updater/pending/AgentSfera-0.1.44-x86_64.rpm";
+  const file = "/home/o'brien/.cache/openmausbot-updater/pending/Open_Ru_bot-0.1.44-x86_64.rpm";
   const command = packageInstallCommand("rpm", file);
 
   // Fake package managers on PATH announce themselves and print their arguments; a bare rpm would resolve
@@ -184,7 +184,7 @@ test("the package marker decides the install path", () => {
     linuxPackageType({
       platform: "linux",
       resourcesPath: "/tmp/squashfs-root/resources",
-      appImage: "/home/u/AgentSfera.AppImage",
+      appImage: "/home/u/Open_Ru_bot.AppImage",
       readMarker: marker(null),
     }),
     "AppImage",
@@ -194,7 +194,7 @@ test("the package marker decides the install path", () => {
     linuxPackageType({
       platform: "linux",
       resourcesPath: "/opt/app/resources",
-      appImage: "/home/u/AgentSfera.AppImage",
+      appImage: "/home/u/Open_Ru_bot.AppImage",
       readMarker: marker("deb"),
     }),
     "deb",

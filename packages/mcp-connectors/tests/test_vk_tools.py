@@ -6,8 +6,8 @@ import pytest
 
 from fake_vk import TEST_TOKEN, FakeVkServer
 from helpers import call_tool, list_tools
-from agentsfera_mcp.vk.client import GROUP_FIELDS, USER_FIELDS, VkClient
-from agentsfera_mcp.vk.server import build_server
+from openrubot_mcp.vk.client import GROUP_FIELDS, USER_FIELDS, VkClient
+from openrubot_mcp.vk.server import build_server
 
 ALL_TOOLS = {"vk_get_me", "vk_get_user", "vk_send_message", "vk_get_group"}
 
@@ -204,13 +204,13 @@ def test_send_message_dialog_error_is_actionable(vk_server):
 
 
 def test_get_group_returns_compact_group(vk_server, fake_vk):
-    is_error, text = call_tool(vk_server, "vk_get_group", {"group_id": "agentsfera_test"})
+    is_error, text = call_tool(vk_server, "vk_get_group", {"group_id": "openrubot_test"})
     assert is_error is False
     assert TEST_TOKEN not in text
     assert json.loads(text) == {
         "id": 555,
-        "name": "AgentSfera Test Community",
-        "screen_name": "agentsfera_test",
+        "name": "Open_Ru_bot Test Community",
+        "screen_name": "openrubot_test",
         "type": "group",
         "members_count": 123,
         "description": "Test community for offline connector tests",
@@ -221,7 +221,7 @@ def test_get_group_returns_compact_group(vk_server, fake_vk):
         "city": {"id": 1, "title": "Москва"},
     }
     assert fake_vk.requests[-1].form == {
-        "group_id": "agentsfera_test",
+        "group_id": "openrubot_test",
         "fields": GROUP_FIELDS,
         "v": "5.199",
     }

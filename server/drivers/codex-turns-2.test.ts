@@ -367,7 +367,7 @@ describe("CodexDriver turns (fake app-server)", () => {
 
   it("uses the instance environment for the Codex process", async () => {
     const codexHome = join(fx.scratch, "custom-codex-home");
-    // Signed in with a login file: AgentSfera keeps the person's home when it has none (the login may be in the keyring).
+    // Signed in with a login file: Open_Ru_bot keeps the person's home when it has none (the login may be in the keyring).
     mkdirSync(codexHome, { recursive: true });
     writeFileSync(join(codexHome, "auth.json"), "{}");
     await fx.create({ environment: { CODEX_HOME: codexHome } });
@@ -377,7 +377,7 @@ describe("CodexDriver turns (fake app-server)", () => {
     await fx.instance.adapter.sendTurn({ threadId: "t-environment", text: "hi" });
     await fx.recorder.until((event) => event.type === "turn.completed");
 
-    // The turn runs in AgentSfera's own Codex home, with the instance's Codex home linked in but its chats kept apart.
+    // The turn runs in Open_Ru_bot's own Codex home, with the instance's Codex home linked in but its chats kept apart.
     const { env } = JSON.parse(readFileSync(dump, "utf8"));
     expect(env.CODEX_HOME.startsWith(join(DATA_DIR, "providers", "codex-own") + sep)).toBe(true);
     expect(env.CODEX_SQLITE_HOME).toBe(env.CODEX_HOME);
@@ -389,7 +389,7 @@ describe("CodexDriver turns (fake app-server)", () => {
     const personHome = join(fx.scratch, "person-codex");
     mkdirSync(personHome, { recursive: true });
     writeFileSync(join(personHome, "auth.json"), "{}");
-    // A login AgentSfera's home kept from an earlier turn: the person's sign-in cannot be linked over it, as when
+    // A login Open_Ru_bot's home kept from an earlier turn: the person's sign-in cannot be linked over it, as when
     // Windows refuses the file link without Developer Mode, so the turn falls back to the person's own home.
     const home = join(DATA_DIR, "providers", "codex-own", createHash("sha256").update(instanceId).digest("hex"), "codex");
     mkdirSync(home, { recursive: true });
@@ -619,7 +619,7 @@ describe("CodexDriver turns (fake app-server)", () => {
     expect(thread.params.config["shell_environment_policy.exclude"]).toContain("MY_MCP_AUTH");
   });
 
-  it("reaches a url server through AgentSfera's connector on Codex's own login, header values off argv", async () => {
+  it("reaches a url server through Open_Ru_bot's connector on Codex's own login, header values off argv", async () => {
     await fx.create();
     const dump = join(fx.scratch, "remote-mcp.json");
     process.env.FAKE_CODEX_DUMP = dump;
@@ -694,7 +694,7 @@ describe("CodexDriver turns (fake app-server)", () => {
       expect(await fx.recorder.until((event) => event.type === "turn.completed")).toMatchObject({ ok: true });
       const seen = JSON.parse(readFileSync(dump, "utf8"));
       expect(seen.mcpStartup.voluum).toEqual({ status: "ready", tools: ["report", "campaigns"] });
-      expect(strict.initializes).toEqual([{ protocolVersion: "2025-11-25", capabilities: {}, clientInfo: { name: "AgentSfera tool proxy", version: "1" } }]);
+      expect(strict.initializes).toEqual([{ protocolVersion: "2025-11-25", capabilities: {}, clientInfo: { name: "Open_Ru_bot tool proxy", version: "1" } }]);
       expect(seen.argv.join(" ")).not.toContain("tok-voluum");
     });
 
@@ -729,7 +729,7 @@ describe("CodexDriver turns (fake app-server)", () => {
       expect(await fx.recorder.until((event) => event.type === "turn.completed")).toMatchObject({ ok: true });
       const seen = JSON.parse(readFileSync(dump, "utf8"));
       expect(seen.mcpStartup.voluum).toEqual({ status: "ready", tools: ["report"] });
-      expect(strict.initializes).toEqual([{ protocolVersion: "2025-11-25", capabilities: {}, clientInfo: { name: "AgentSfera tool proxy", version: "1" } }]);
+      expect(strict.initializes).toEqual([{ protocolVersion: "2025-11-25", capabilities: {}, clientInfo: { name: "Open_Ru_bot tool proxy", version: "1" } }]);
     });
   });
 

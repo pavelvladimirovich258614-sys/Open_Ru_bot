@@ -1,7 +1,7 @@
-# AgentSfera MCP server
+# Open_Ru_bot MCP server
 
-The AgentSfera desktop app includes a local stdio MCP server. It lets another MCP client coordinate your
-AgentSfera team while the desktop app and its harness are running.
+The Open_Ru_bot desktop app includes a local stdio MCP server. It lets another MCP client coordinate your
+Open_Ru_bot team while the desktop app and its harness are running.
 
 ## What it can do
 
@@ -32,14 +32,14 @@ The same operations are also commands of their own, for scripts and CI:
 
 ## From a source checkout
 
-Start AgentSfera, then configure the MCP client to run:
+Start Open_Ru_bot, then configure the MCP client to run:
 
 ```json
 {
   "mcpServers": {
     "openmausbot": {
       "command": "pnpm",
-      "args": ["--dir", "/absolute/path/to/AgentSfera", "mcp"]
+      "args": ["--dir", "/absolute/path/to/Open_Ru_bot", "mcp"]
     }
   }
 }
@@ -52,7 +52,7 @@ loopback without one. A hosted or shared server with service loopback trust
 session for almost every tool, reads included. To authorize an external MCP
 client:
 
-1. In AgentSfera, open **Settings → Devices**, choose **Add a phone** and
+1. In Open_Ru_bot, open **Settings → Devices**, choose **Add a phone** and
    reveal the one-time pairing code (keep the access at everything for tools
    that change settings).
 2. Exchange it locally (remove spaces from the displayed code):
@@ -93,25 +93,25 @@ macOS example:
 {
   "mcpServers": {
     "openmausbot": {
-      "command": "/Applications/AgentSfera.app/Contents/MacOS/AgentSfera",
-      "args": ["/Applications/AgentSfera.app/Contents/Resources/server/mcp-server.js"],
+      "command": "/Applications/Open_Ru_bot.app/Contents/MacOS/Open_Ru_bot",
+      "args": ["/Applications/Open_Ru_bot.app/Contents/Resources/server/mcp-server.js"],
       "env": { "ELECTRON_RUN_AS_NODE": "1" }
     }
   }
 }
 ```
 
-On Windows, use the installed `AgentSfera.exe` as `command`, the adjacent
+On Windows, use the installed `Open_Ru_bot.exe` as `command`, the adjacent
 `resources\\server\\mcp-server.js` as the argument, and the same `ELECTRON_RUN_AS_NODE=1` environment value.
-The usual per-user install is under `%LOCALAPPDATA%\\Programs\\AgentSfera`.
+The usual per-user install is under `%LOCALAPPDATA%\\Programs\\Open_Ru_bot`.
 
-On Ubuntu `.deb` installs, the executable is normally `/opt/AgentSfera/openmausbot` and the script is
-`/opt/AgentSfera/resources/server/mcp-server.js`. Use the same environment value.
+On Ubuntu `.deb` installs, the executable is normally `/opt/Open_Ru_bot/openmausbot` and the script is
+`/opt/Open_Ru_bot/resources/server/mcp-server.js`. Use the same environment value.
 
 ## Connection discovery
 
-With no configuration, the MCP process probes AgentSfera's three desktop ports (`8799`, `18799`, and `28799`)
-and accepts only a health response that identifies itself as AgentSfera. This handles the desktop's normal
+With no configuration, the MCP process probes Open_Ru_bot's three desktop ports (`8799`, `18799`, and `28799`)
+and accepts only a health response that identifies itself as Open_Ru_bot. This handles the desktop's normal
 fallback when another local process already owns port 8799.
 
 Set `OMB_PORT` to force one local port, or `OPENMAUSBOT_URL` to use an explicit HTTP(S) origin. Plain HTTP is

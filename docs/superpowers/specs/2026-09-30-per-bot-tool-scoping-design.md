@@ -1,6 +1,6 @@
 # Per-bot tool selection for local models
 
-Design for [#2047](https://github.com/pavelvladimirovich258614-sys/AgentSfera/issues/2047).
+Design for [#2047](https://github.com/pavelvladimirovich258614-sys/Open_Ru_bot/issues/2047).
 
 ## Purpose and acceptance
 

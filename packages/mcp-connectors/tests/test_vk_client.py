@@ -6,8 +6,8 @@ import socket
 import pytest
 
 from fake_vk import GROUP, TEST_TOKEN, FakeVkServer
-from agentsfera_mcp.runtime import ConfigError, ConnectorError, USER_AGENT
-from agentsfera_mcp.vk.client import (
+from openrubot_mcp.runtime import ConfigError, ConnectorError, USER_AGENT
+from openrubot_mcp.vk.client import (
     API_BASE_ENV,
     API_VERSION_ENV,
     DEFAULT_API_BASE,
@@ -67,14 +67,14 @@ def test_get_user_with_ids(fake_vk):
 def test_get_group_by_screen_name(fake_vk):
     client = make_client(fake_vk)
     try:
-        group = client.get_group("agentsfera_test")
+        group = client.get_group("openrubot_test")
     finally:
         client.close()
     assert group["id"] == 555
-    assert group["name"] == "AgentSfera Test Community"
+    assert group["name"] == "Open_Ru_bot Test Community"
     assert fake_vk.requests[-1].path == "/method/groups.getById"
     assert fake_vk.requests[-1].form == {
-        "group_id": "agentsfera_test",
+        "group_id": "openrubot_test",
         "fields": GROUP_FIELDS,
         "v": "5.199",
     }

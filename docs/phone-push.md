@@ -1,6 +1,6 @@
 # Phone push: alerts when the phone app is closed
 
-Today the AgentSfera phone app only gets a notification while it is connected to its
+Today the Open_Ru_bot phone app only gets a notification while it is connected to its
 computer or Cloud. The app builds every notification itself from the live event
 stream (`notify` frames). So an alert arrives while the app is open, for about
 25 seconds after it goes to the background on iPhone, or all the time on Android
@@ -22,7 +22,7 @@ registration, makes no call to the control plane or the Admin, sets no timer and
 holds no connection for it, at start or later.
 
 What a paired phone gets, by how it was paired. "Anywhere" is
-Settings → Devices → How your phone reaches this computer → Anywhere, through AgentSfera,
+Settings → Devices → How your phone reaches this computer → Anywhere, through Open_Ru_bot,
 which signs the computer in with an emailed code and stores its installation
 credential.
 
@@ -30,7 +30,7 @@ credential.
 | --- | --- | --- |
 | A desktop, over Anywhere (the relay) | Yes, with no further step: the relay itself needs the installation credential, so the computer already has it | on |
 | A Cloud (My Cloud or Team Cloud) | Yes, with no further step: the Cloud's Admin relays for it (see "Cloud homes") | on |
-| A desktop on the same Wi-Fi only, never signed in | No: the computer has no account to push as. Turning Anywhere on (and signing in) is the one step; the phone's registration is already kept, and the first push after the sign-in registers it with the control plane | no-account ("Your computer isn't signed in to a AgentSfera account…") |
+| A desktop on the same Wi-Fi only, never signed in | No: the computer has no account to push as. Turning Anywhere on (and signing in) is the one step; the phone's registration is already kept, and the first push after the sign-in registers it with the control plane | no-account ("Your computer isn't signed in to a Open_Ru_bot account…") |
 | `openmausbot serve` on a person's own server | Yes once it holds an installation credential: `openmausbot account login`, `OMB_INSTALLATION_CREDENTIAL` or `OMB_PUSH_CREDENTIAL`. Without one, as the row above | on, or no-account |
 
 A desktop that was ever signed in for Anywhere keeps its credential, so a phone
@@ -181,7 +181,7 @@ the frames it missed, or the stream closes just as an alert is sent.
   shown: the stream's own notification wins.
 - If the identifier would be longer than 64 bytes (APNs' limit), the push
   falls back to one identifier per kind and conversation. That only happens
-  for thread ids over 40 characters; AgentSfera's are shorter.
+  for thread ids over 40 characters; Open_Ru_bot's are shorter.
 
 ## Privacy and threat model
 
@@ -201,7 +201,7 @@ key that dies with the process), and it logs only the machine, the action and
 a status.
 
 **What Apple and Google learn.** The same names, ids and title, the device
-token, and when AgentSfera pushed to the phone. Not the content of any
+token, and when Open_Ru_bot pushed to the phone. Not the content of any
 conversation.
 
 **Where tokens are kept.** On the computer or Cloud, in
@@ -279,7 +279,7 @@ accepts a previous secret beside the current one.
 ## Cloud homes
 
 A desktop has an installation credential once its owner turns on Anywhere
-(Settings → Devices → How your phone reaches this computer → Anywhere, through AgentSfera),
+(Settings → Devices → How your phone reaches this computer → Anywhere, through Open_Ru_bot),
 and `openmausbot serve` has one after `openmausbot account login` or
 from `OMB_INSTALLATION_CREDENTIAL` (or a push-only `OMB_PUSH_CREDENTIAL`). A
 Cloud home has none. So **the Admin relays for its homes**, My Clouds and Team
@@ -402,7 +402,7 @@ in order (all done; kept as the record and for a new environment):
 
 The owner asked for push "like the reference app does it, with a relay". This
 section says what the reference app actually does, how each part maps onto
-AgentSfera, and which design we keep.
+Open_Ru_bot, and which design we keep.
 
 ### How the reference app does it
 
@@ -434,9 +434,9 @@ AgentSfera, and which design we keep.
   without a foreground service and shows one ongoing "agent activity"
   notification plus alerts.
 
-### How that maps onto AgentSfera
+### How that maps onto Open_Ru_bot
 
-| The reference app | AgentSfera |
+| The reference app | Open_Ru_bot |
 | --- | --- |
 | The user's server watches its events and decides | The computer or Cloud (`server/phone-push.ts`) does the same |
 | Hosted relay: holds the APNs and Firebase keys, stores tokens, sends | The control plane's push routes (`cloudflare/control-plane/src/push.ts`) |
@@ -445,14 +445,14 @@ AgentSfera, and which design we keep.
 | Live Activity tokens registered, updates and ends by push | The same (`/api/push/activity`, control plane `push/activity`) |
 | Android ongoing notification from FCM data, no foreground service | The same (the phone app's `bot-activity` module) |
 
-AgentSfera also has something called a relay: AgentSfera Relay (`relay1`, `relay2`,
+Open_Ru_bot also has something called a relay: Open_Ru_bot Relay (`relay1`, `relay2`,
 `relay/` in this repository). It is a different thing. It splices the phone's
 end-to-end encrypted connection to the computer and cannot read a byte of it,
 so it never sees an event, a bot name or a token. The reference app's relay is
 a hosted service that receives plain state from the user's server and talks to
-Apple and Google. In AgentSfera that service is the control plane.
+Apple and Google. In Open_Ru_bot that service is the control plane.
 
-### Should push go through AgentSfera Relay as well, or instead?
+### Should push go through Open_Ru_bot Relay as well, or instead?
 
 What it would buy:
 
@@ -477,20 +477,20 @@ What it would cost or break:
   control plane can serve them all.
 - **It weakens what the relay promises.** Today a relay compromise exposes
   only ciphertext and connection metadata. With push it would also expose
-  device tokens and the keys that can alert every AgentSfera phone.
+  device tokens and the keys that can alert every Open_Ru_bot phone.
 - **Credentials would sit outside Cloudflare's secret store,** on hosts we
   patch ourselves.
 
 **Recommendation: keep the control plane as the sender. It already is our
 equivalent of the reference app's relay:** a single hosted service that holds
 the Apple and Google keys, receives content-free state from the user's own
-machine, and sends. AgentSfera Relay stays a blind splice. What we take from the
+machine, and sends. Open_Ru_bot Relay stays a blind splice. What we take from the
 reference app is everything around the sender: the phone's registration
 robustness, Live Activities updated and ended by push from tokens the phone
 registers, and an ongoing "working" notification on Android driven by FCM data
-messages. AgentSfera keeps one difference on purpose: the phone registers with
+messages. Open_Ru_bot keeps one difference on purpose: the phone registers with
 each computer, not with a hosted account, because a phone can be paired
-without any AgentSfera account at all.
+without any Open_Ru_bot account at all.
 
 ## Switching it on
 
@@ -539,7 +539,7 @@ a new environment.
    the `aps-environment` entitlement (`production` for preview and production
    builds, `development` for development builds), Firebase on Android, and
    turns on token registration in the app. Update the store privacy answers
-   (the app now sends a device token to AgentSfera's servers and to Apple or
+   (the app now sends a device token to Open_Ru_bot's servers and to Apple or
    Google).
 
 **Desktop and server**
@@ -586,7 +586,7 @@ needed.
     `OMB_PHONE_PUSH=0`): nothing in the control plane's logs,
     `GET /api/push/device` says `off`.
 13. A desktop paired only over Wi-Fi and never signed in: the phone's footer
-    says the computer isn't signed in to a AgentSfera account; turn Anywhere on,
+    says the computer isn't signed in to a Open_Ru_bot account; turn Anywhere on,
     lock the phone, trigger an approval: the push arrives.
 
 ## What this does not do

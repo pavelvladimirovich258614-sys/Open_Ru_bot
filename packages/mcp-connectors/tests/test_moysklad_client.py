@@ -6,13 +6,13 @@ import socket
 import pytest
 
 from fake_moysklad import API_PREFIX, EMPLOYEE_ID, TEST_TOKEN, FakeMoySkladServer
-from agentsfera_mcp.moysklad.client import (
+from openrubot_mcp.moysklad.client import (
     API_BASE_ENV,
     DEFAULT_API_BASE,
     TOKEN_ENV,
     MoySkladClient,
 )
-from agentsfera_mcp.runtime import USER_AGENT, ConfigError, ConnectorError
+from openrubot_mcp.runtime import USER_AGENT, ConfigError, ConnectorError
 
 
 @pytest.fixture

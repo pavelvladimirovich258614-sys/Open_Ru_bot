@@ -8,38 +8,38 @@ icon: Wrench
 
 1. Open a terminal and run the CLI directly.
 2. Confirm the command is an executable, not only a shell alias or function.
-3. Restart AgentSfera after installation.
+3. Restart Open_Ru_bot after installation.
 4. Set the exact executable in **Settings → AI → Providers** if automatic detection still fails.
 
 Desktop applications often inherit a different environment than a terminal. This is common on Windows shortcuts, macOS Finder launches, and Linux application menus.
 
 ## Authentication failures
 
-Run the provider's own status or login command in a terminal. AgentSfera uses the CLI's authenticated session; installing the binary alone is not enough.
+Run the provider's own status or login command in a terminal. Open_Ru_bot uses the CLI's authenticated session; installing the binary alone is not enough.
 
-A `401 Unauthorized` response from `api.openai.com` means the launched Codex process did not receive valid authentication. Confirm `codex login status`, sign in again if needed, then restart AgentSfera. Do not paste a ChatGPT password into AgentSfera.
+A `401 Unauthorized` response from `api.openai.com` means the launched Codex process did not receive valid authentication. Confirm `codex login status`, sign in again if needed, then restart Open_Ru_bot. Do not paste a ChatGPT password into Open_Ru_bot.
 
 ## A selected model fails
 
 - Refresh the model picker after updating the CLI.
 - Choose a model actually available to that provider account.
 - Confirm a custom wrapper forwards the model argument and preserves the provider's expected environment.
-- Try the provider CLI directly with the same model to separate an account problem from a AgentSfera integration problem.
+- Try the provider CLI directly with the same model to separate an account problem from a Open_Ru_bot integration problem.
 
 ## Codex sandbox mismatch
 
-AgentSfera preserves Codex's resolved network and writable-folder settings when
+Open_Ru_bot preserves Codex's resolved network and writable-folder settings when
 starting a turn. If Codex returns no resolved sandbox or a different mode from
 the one requested, the turn stops before sending your message. Check the native
-Codex sandbox setup and selected access mode, then retry. AgentSfera does not
+Codex sandbox setup and selected access mode, then retry. Open_Ru_bot does not
 silently replace that policy with broader access.
 
-## Old AgentSfera conversations in ChatGPT or Codex
+## Old Open_Ru_bot conversations in ChatGPT or Codex
 
-If your history contains entries titled “Context from AgentSfera…”, they may be from an older AgentSfera setup. Codex session isolation applies to new sessions where AgentSfera can use a separate Codex home. It leaves existing history in place, and AgentSfera has no bulk cleanup tool for it.
+If your history contains entries titled “Context from Open_Ru_bot…”, they may be from an older Open_Ru_bot setup. Codex session isolation applies to new sessions where Open_Ru_bot can use a separate Codex home. It leaves existing history in place, and Open_Ru_bot has no bulk cleanup tool for it.
 
-1. Open ChatGPT or Codex in the account and workspace where the entries appear. Use “Context from AgentSfera” to find candidates.
-2. Open each candidate and check its date and messages against your AgentSfera activity. A matching title alone is insufficient. Leave any chat whose origin is unclear or that you still use.
+1. Open ChatGPT or Codex in the account and workspace where the entries appear. Use “Context from Open_Ru_bot” to find candidates.
+2. Open each candidate and check its date and messages against your Open_Ru_bot activity. A matching title alone is insufficient. Leave any chat whose origin is unclear or that you still use.
 3. In the ChatGPT web sidebar, open that chat's **•••** menu and choose **Archive**. In the desktop app's Codex history sidebar, hover over the chat and choose **Archive chat**. If Codex says archiving will stop running work or remove a scheduled task, leave that chat in place.
 4. To restore an entry, open **Settings → Archived chats** in the app where you archived it and choose **Unarchive**.
 
@@ -47,7 +47,7 @@ Archive entries one at a time so your personal chats stay in the sidebar. OpenAI
 
 ## Review a generated soundtrack in a Codex chat
 
-In an ordinary Codex conversation, AgentSfera sends text and images to Codex. A
+In an ordinary Codex conversation, Open_Ru_bot sends text and images to Codex. A
 WAV or MP3 attachment reaches the conversation as a file reference. An attached
 MP4 can also provide sampled stills when `ffmpeg` and `ffprobe` are available to
 the server. This integration sends no audio track to Codex for listening.

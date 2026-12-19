@@ -23,7 +23,7 @@ import { withFreeSignInPort } from "./testing/ports.ts";
 const OWN = { clientId: "own-app.apps.googleusercontent.com", clientSecret: "GOCSPX-own-secret" };
 const BUILT_IN = { clientId: "builtin.apps.googleusercontent.com", clientSecret: "GOCSPX-builtin" };
 const scope = (name: string) => `https://www.googleapis.com/auth/${name}`;
-/** AgentSfera's own app as a relay describes it, for checks that need no relay running. */
+/** Open_Ru_bot's own app as a relay describes it, for checks that need no relay running. */
 const RELAY_APP: BuiltInGoogleApp = {
   clientId: BUILT_IN.clientId, issuer: "https://accounts.google.com", start: "https://cloud.example/api/google-sign-in/start",
   tokenEndpoint: "https://cloud.example/api/google-sign-in/token", revocationEndpoint: "https://oauth2.googleapis.com/revoke",
@@ -84,7 +84,7 @@ async function settled(name: string, started: McpSignInStatus): Promise<McpSignI
   throw new Error("sign-in never settled");
 }
 
-/** The person's browser approves: Google, then for AgentSfera's own app the relay and the Cloud's own public callback, or for
+/** The person's browser approves: Google, then for Open_Ru_bot's own app the relay and the Cloud's own public callback, or for
  * the person's own app this server's loopback listener. */
 async function approve(url: string): Promise<void> {
   let next = url;
@@ -240,10 +240,10 @@ describe("one Google sign-in for the services that are on", () => {
 });
 
 describe("which Google app signs in", () => {
-  it("prefers the person's own app, then AgentSfera's, and has none with both empty", async () => {
+  it("prefers the person's own app, then Open_Ru_bot's, and has none with both empty", async () => {
     await setup({ clients: { [OWN.clientId]: OWN.clientSecret }, builtIn: BUILT_IN });
     const clients = (name: string, url: string) => (cfg.mcpServers[name] as { url?: string; oauth?: never } | undefined)?.url === url ? (cfg.mcpServers[name] as { oauth?: never }).oauth : undefined;
-    // AgentSfera's own app has no secret in the app: the relay holds it.
+    // Open_Ru_bot's own app has no secret in the app: the relay holds it.
     expect(googleClient(signIn, clients)).toMatchObject({ clientId: BUILT_IN.clientId });
     expect(googleClient(signIn, clients)).not.toHaveProperty("clientSecret");
     expect(connection.status().app).toEqual({ source: "built-in" });
@@ -255,14 +255,14 @@ describe("which Google app signs in", () => {
     expect(googleClient({ ...signIn, builtIn: fixedSource(null) }, clients)).toBeNull();
   });
 
-  it("signs in with AgentSfera's app with no setup once it exists", async () => {
+  it("signs in with Open_Ru_bot's app with no setup once it exists", async () => {
     await setup({ builtIn: BUILT_IN });
     const done = await connect(["drive"], null);
     expect(done.phase).toBe("succeeded");
     expect(google.authorizations[0]!.get("client_id")).toBe(BUILT_IN.clientId);
   });
 
-  it("asks for the person's own app while AgentSfera's is empty", async () => {
+  it("asks for the person's own app while Open_Ru_bot's is empty", async () => {
     await setup({});
     expect(connection.status().app).toEqual({ source: "none" });
     const refused = await connection.choose(["gmail"], undefined);
@@ -592,7 +592,7 @@ describe("the built-in Google app", () => {
   it("lets the person's own app take Gmail alone, and never takes the built-in client as their own", async () => {
     await setup({ clients: { [OWN.clientId]: OWN.clientSecret }, builtIn: BUILT_IN });
     expect(connection.status().builtInOffers).not.toContain("gmail");
-    expect(await connection.choose(["gmail"], { clientId: BUILT_IN.clientId, clientSecret: BUILT_IN.clientSecret })).toMatchObject({ ok: false, status: 400, error: expect.stringMatching(/^That's AgentSfera's own Google app/) });
+    expect(await connection.choose(["gmail"], { clientId: BUILT_IN.clientId, clientSecret: BUILT_IN.clientSecret })).toMatchObject({ ok: false, status: 400, error: expect.stringMatching(/^That's Open_Ru_bot's own Google app/) });
     const done = await connect(["gmail"], OWN);
     expect(done.phase).toBe("succeeded");
     expect(asked(0)).toEqual(new Set([...service("gmail").scopes, "openid", "email"]));

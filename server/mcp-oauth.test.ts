@@ -140,25 +140,25 @@ describe("McpOAuthManager sign-in", () => {
   it("shows the server's own reason when it refuses to register the app", async () => {
     await setup({ registerRefusal: { status: 429, body: { error: "too_many_requests", error_description: "Too many client registrations from this address. Please try again in an hour." }, headers: { "retry-after": "3600" } } });
     const error = await manager.start("docs", mcp.url).catch((cause: unknown) => cause);
-    expect((error as Error).message).toBe("This server would not register AgentSfera for sign-in (HTTP 429): Too many client registrations from this address. Please try again in an hour. It asked to wait: Retry-After 3600 seconds. Try again later.");
+    expect((error as Error).message).toBe("This server would not register Open_Ru_bot for sign-in (HTTP 429): Too many client registrations from this address. Please try again in an hour. It asked to wait: Retry-After 3600 seconds. Try again later.");
   });
 
   it("keeps the plain refusal when the server gives no reason", async () => {
     await setup({ registerRefusal: { status: 500, body: {} } });
     const error = await manager.start("docs", mcp.url).catch((cause: unknown) => cause);
-    expect((error as Error).message).toBe("This server would not register AgentSfera for sign-in. Try again later.");
+    expect((error as Error).message).toBe("This server would not register Open_Ru_bot for sign-in. Try again later.");
   });
 
   it("still reports the refusal when the body is JSON null", async () => {
     await setup({ registerRefusal: { status: 429, body: null, headers: { "retry-after": "Wed, 21 Oct 2026 07:28:00 GMT" } } });
     const error = await manager.start("docs", mcp.url).catch((cause: unknown) => cause);
-    expect((error as Error).message).toBe("This server would not register AgentSfera for sign-in (HTTP 429). It asked to wait: Retry-After Wed, 21 Oct 2026 07:28:00 GMT. Try again later.");
+    expect((error as Error).message).toBe("This server would not register Open_Ru_bot for sign-in (HTTP 429). It asked to wait: Retry-After Wed, 21 Oct 2026 07:28:00 GMT. Try again later.");
   });
 
   it("refuses a registration response larger than the read cap", async () => {
     await setup({ registerOversizedBytes: 2 * 1024 * 1024 });
     const error = await manager.start("docs", mcp.url).catch((cause: unknown) => cause);
-    expect((error as Error).message).toContain("would not register AgentSfera for sign-in");
+    expect((error as Error).message).toContain("would not register Open_Ru_bot for sign-in");
   });
 
   it("refuses a server that does not use OAuth", async () => {
@@ -190,7 +190,7 @@ describe("a server that signs in apps by a published app ID", () => {
     expect(mcpClientMetadataUrl(null)).toBeNull();
     expect(mcpClientMetadataDocument(ORIGIN)).toEqual({
       client_id: APP_ID,
-      client_name: "AgentSfera",
+      client_name: "Open_Ru_bot",
       token_endpoint_auth_method: "none",
       response_types: ["code"],
       grant_types: ["authorization_code", "refresh_token"],
@@ -988,7 +988,7 @@ describe("McpOAuthManager with a failing onSettled", () => {
     const started = await manager.start("docs", mcp.url);
     const page = await approve(started);
     expect(page.status).toBe(200);
-    expect(await page.text()).toBe("Signed in. You can close this tab and return to AgentSfera.");
+    expect(await page.text()).toBe("Signed in. You can close this tab and return to Open_Ru_bot.");
     expect(manager.authState("docs", mcp.url)).toBe("signed-in");
     await manager.start("docs", mcp.url);
     await expect.poll(() => heard).toEqual(["succeeded", "expired"]);
@@ -1020,7 +1020,7 @@ describe("McpOAuthManager sign-in from a browser on another computer", () => {
     const callback = await returnAddress(started);
     expect(callback.origin + callback.pathname).toBe("https://cloud.example/mcp-oauth/callback");
     const page = await manager.publicCallback("cloud.example", callback.search);
-    expect(page).toEqual({ status: 200, text: "Signed in. You can close this tab and return to AgentSfera." });
+    expect(page).toEqual({ status: 200, text: "Signed in. You can close this tab and return to Open_Ru_bot." });
     expect(manager.status("docs", started.flowId, "alice")?.phase).toBe("succeeded");
     expect(oauth.isValid(`Bearer ${await manager.accessToken("docs", mcp.url)}`)).toBe(true);
 
@@ -1037,7 +1037,7 @@ describe("McpOAuthManager sign-in from a browser on another computer", () => {
     const forged = new URLSearchParams(callback.search);
     forged.set("state", "forged");
     for (const [host, search] of [["cloud.example", `?${forged}`], ["attacker.example", callback.search], [undefined, callback.search], ["cloud.example", ""]] as const) {
-      expect(await manager.publicCallback(host, search)).toEqual({ status: 400, text: "Invalid sign-in callback. Return to AgentSfera and try again." });
+      expect(await manager.publicCallback(host, search)).toEqual({ status: 400, text: "Invalid sign-in callback. Return to Open_Ru_bot and try again." });
     }
     expect(manager.status("docs", started.flowId, "alice")?.phase).toBe("waiting");
     expect(oauth.counts.token).toBe(0);

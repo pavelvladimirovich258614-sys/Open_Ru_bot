@@ -6,8 +6,8 @@ import pytest
 
 from fake_bitrix24 import TEST_WEBHOOK_SECRET, FakeBitrix24Server
 from helpers import call_tool, list_tools
-from agentsfera_mcp.bitrix24.client import Bitrix24Client
-from agentsfera_mcp.bitrix24.server import build_server
+from openrubot_mcp.bitrix24.client import Bitrix24Client
+from openrubot_mcp.bitrix24.server import build_server
 
 ALL_TOOLS = {
     "bitrix24_create_lead",

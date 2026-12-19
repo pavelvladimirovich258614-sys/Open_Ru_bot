@@ -278,7 +278,7 @@ it("at the switch there is no cancel: the move finishes", async () => {
   expect(await where(bot.id)).toBe("server");
 }, hostTimeout(120_000));
 
-it("the default AgentSfera and a Chief of Staff do not move alone", async () => {
+it("the default Open_Ru_bot and a Chief of Staff do not move alone", async () => {
   const bots = (await fx.local("GET", "/api/bots")).body.bots as Array<Bot & { defaultBot?: boolean }>;
   const helper = bots.find((bot) => bot.defaultBot)!;
   expect(helper, "this computer has its default bot").toBeTruthy();

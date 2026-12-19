@@ -3,7 +3,7 @@
 The skills library has one HTTP surface. Its routes are served by the same
 server as `/api/bots`, on the same origin, but they are **not** reachable with
 the access a paired chat device holds: every route here needs the `admin` scope.
-A session scoped to `client` (a paired chat device, AgentSfera) gets `403`, the same
+A session scoped to `client` (a paired chat device, Open_Ru_bot) gets `403`, the same
 answer it gets for any other `/api` route outside the client allowlist. The
 library changes what bots may do, so it takes the scope that may change that.
 

@@ -1,15 +1,15 @@
 {
-  "name": "АгентСфера",
-  "latinName": "AgentSfera",
-  "id": "agentsfera",
-  "appId": "com.agentsfera.app",
-  "desktopName": "com.agentsfera.app.desktop",
-  "protocol": "agentsfera",
-  "legacyProtocols": ["openmausbot"],
-  "dataDir": ".agentsfera",
-  "legacyDataDirs": [".openmausbot", ".opengrokbot"],
-  "userDataDir": "AgentSfera",
-  "legacyUserDataDirs": ["OpenMausBot"],
-  "repository": { "owner": "pavelvladimirovich258614-sys", "repo": "AgentSfera" },
-  "updateChannel": { "provider": "github", "owner": "pavelvladimirovich258614-sys", "repo": "AgentSfera" }
+  "name": "Open_Ru_bot",
+  "latinName": "Open_Ru_bot",
+  "id": "openrubot",
+  "appId": "com.openrubot.app",
+  "desktopName": "com.openrubot.app.desktop",
+  "protocol": "openrubot",
+  "legacyProtocols": ["agentsfera", "openmausbot"],
+  "dataDir": ".openrubot",
+  "legacyDataDirs": [".agentsfera", ".openmausbot", ".opengrokbot"],
+  "userDataDir": "Open_Ru_bot",
+  "legacyUserDataDirs": ["AgentSfera", "OpenMausBot"],
+  "repository": { "owner": "pavelvladimirovich258614-sys", "repo": "Open_Ru_bot" },
+  "updateChannel": { "provider": "github", "owner": "pavelvladimirovich258614-sys", "repo": "Open_Ru_bot" }
 }

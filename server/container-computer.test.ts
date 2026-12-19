@@ -726,7 +726,7 @@ describe("containerComputerStatus", () => {
 
     expect(status.managed).toBe(false);
     expect(status.ready).toBe(false);
-    expect(status.problem).toContain("not created by AgentSfera");
+    expect(status.problem).toContain("not created by Open_Ru_bot");
   });
 
   it("prefers a running runtime over an earlier installed but stopped one", async () => {
@@ -1183,7 +1183,7 @@ describe("Cua integration", () => {
 });
 
 describe("containerComputerAction", () => {
-  it("never removes an exact-name container without AgentSfera ownership labels", async () => {
+  it("never removes an exact-name container without Open_Ru_bot ownership labels", async () => {
     const fake = runner({
       "/usr/bin/which docker": "docker\n",
       "/usr/bin/which podman": new Error("missing"),
@@ -1195,12 +1195,12 @@ describe("containerComputerAction", () => {
     });
 
     await expect(containerComputerAction("remove", fake.run, "linux")).rejects.toThrow(
-      /not created by AgentSfera.*remove it manually/i,
+      /not created by Open_Ru_bot.*remove it manually/i,
     );
     expect(fake.calls).not.toContain(`docker rm -f ${CONTAINER}`);
   });
 
-  it("removes a verified AgentSfera container even when its version labels are stale", async () => {
+  it("removes a verified Open_Ru_bot container even when its version labels are stale", async () => {
     const fake = runner({
       "/usr/bin/which docker": "docker\n",
       "/usr/bin/which podman": new Error("missing"),

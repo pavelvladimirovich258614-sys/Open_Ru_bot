@@ -6,8 +6,8 @@ import pytest
 
 from fake_max import TEST_TOKEN, FakeMaxServer
 from helpers import call_tool, list_tools
-from agentsfera_mcp.max.client import MaxClient
-from agentsfera_mcp.max.server import build_server
+from openrubot_mcp.max.client import MaxClient
+from openrubot_mcp.max.server import build_server
 
 ALL_TOOLS = {
     "max_get_me",
@@ -111,8 +111,8 @@ def test_get_me_returns_compact_bot_profile(max_server, fake_max):
     assert TEST_TOKEN not in text
     assert json.loads(text) == {
         "user_id": 7001,
-        "first_name": "AgentSfera MAX Bot",
-        "username": "agentsfera_test_bot",
+        "first_name": "Open_Ru_bot MAX Bot",
+        "username": "openrubot_test_bot",
         "is_bot": True,
         "last_activity_time": 1737500130100,
         "description": "Test bot for offline connector tests",
@@ -355,7 +355,7 @@ def test_default_server_reads_env_and_api_base(fake_max, monkeypatch):
     server = build_server()
     is_error, text = call_tool(server, "max_get_me")
     assert is_error is False
-    assert json.loads(text)["username"] == "agentsfera_test_bot"
+    assert json.loads(text)["username"] == "openrubot_test_bot"
     request = fake_max.requests[-1]
     assert request.path == "/me"
     assert request.headers["authorization"] == TEST_TOKEN

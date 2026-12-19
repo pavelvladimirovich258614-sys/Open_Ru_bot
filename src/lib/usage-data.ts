@@ -17,7 +17,7 @@ let onboarded = false;
 const listeners = new Set<() => void>();
 const changed = () => { for (const listener of listeners) listener(); };
 
-/** This page's own choice; off in the AgentSfera edition until turned on. */
+/** This page's own choice; off in the Open_Ru_bot edition until turned on. */
 export function localUsageChoice(): boolean {
   if (choice !== undefined) return choice;
   const desktop = desktopSwitch()?.enabled();

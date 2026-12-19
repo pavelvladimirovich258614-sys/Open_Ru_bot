@@ -6,8 +6,8 @@ import pytest
 
 from fake_yandex_tracker import API_PREFIX, TEST_ORG_ID, TEST_TOKEN, FakeYandexTrackerServer
 from helpers import call_tool, list_tools
-from agentsfera_mcp.yandex_tracker.client import YandexTrackerClient
-from agentsfera_mcp.yandex_tracker.server import build_server
+from openrubot_mcp.yandex_tracker.client import YandexTrackerClient
+from openrubot_mcp.yandex_tracker.server import build_server
 
 ALL_TOOLS = {
     "yandex_tracker_create_issue",

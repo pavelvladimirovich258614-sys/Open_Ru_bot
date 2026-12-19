@@ -108,7 +108,7 @@ try {
       const tabs = entry.browser.observations.filter((item: any) => item.kind === "tabs").at(-1)?.tabs ?? [];
       entry.verified = entry.wait?.status === "settled" && tabs.some((tab: any) => tab.active && (index === 0
         ? /^https:\/\/(?:calendar\.google\.com\/|accounts\.google\.com\/.*calendar\.google\.com|workspace\.google\.com\/(?:intl\/[a-z-]+\/)?products\/calendar\/)/.test(tab.url)
-        : tab.url === "https://github.com/pavelvladimirovich258614-sys/AgentSfera"));
+        : tab.url === "https://github.com/pavelvladimirovich258614-sys/Open_Ru_bot"));
       save();
       console.log(JSON.stringify({ model, index, status: entry.wait?.status, browser: entry.browser }));
       if (entry.wait?.status !== "settled") break;

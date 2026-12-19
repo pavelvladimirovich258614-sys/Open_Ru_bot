@@ -127,7 +127,7 @@ describe("sidebar virtual sections", () => {
     expect(home.section).toBe("Home");
   });
 
-  it("finds the viewer's own hidden AgentSfera in a search, never someone else's", () => {
+  it("finds the viewer's own hidden Open_Ru_bot in a search, never someone else's", () => {
     const mine = { id: "nova", defaultBot: {}, sidebarHidden: true, section: "C Suite" };
     const theirs = { id: "theirs", defaultBot: { person: "sam@example.com" }, section: "C Suite" };
     expect(partitionSidebarBots([mine, theirs], { viewerEmail: null }).sectionedBots).toEqual([]);
@@ -329,7 +329,7 @@ describe("the primary tile", () => {
     expect(tiled.unsectionedBots.map((candidate) => candidate.id)).toEqual(["chief", "bea"]);
   });
 
-  it("leaves the person's AgentSfera in the list when they unpin their Chief of Staff", () => {
+  it("leaves the person's Open_Ru_bot in the list when they unpin their Chief of Staff", () => {
     const parts = partitionSidebarBots([bot("chief", { chiefOfStaff: true, pinned: false }), bot("mausbot"), bot("bea")], { universalPins: true });
     const tiled = withPrimaryTile(parts, "mausbot");
     expect(tiled.primary).toBeNull();
@@ -345,7 +345,7 @@ describe("the primary tile", () => {
     expect(tilePinned({ id: "lead", chiefOfStaff: true, section: "Work" })).toBe(false);
   });
 
-  it("falls back to the person's AgentSfera, and leaves a department's Chief in its department", () => {
+  it("falls back to the person's Open_Ru_bot, and leaves a department's Chief in its department", () => {
     const parts = partitionSidebarBots([bot("lead", { chiefOfStaff: true, section: "Work" }), bot("mausbot"), bot("bea")]);
     const tiled = withPrimaryTile(parts, "mausbot");
     expect(tiled.primary?.id).toBe("mausbot");

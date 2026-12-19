@@ -3,8 +3,8 @@ from __future__ import annotations
 import pytest
 
 from fake_telegram import TEST_TOKEN, FakeTelegramServer
-from agentsfera_mcp.telegram.client import TelegramClient
-from agentsfera_mcp.telegram.server import build_server
+from openrubot_mcp.telegram.client import TelegramClient
+from openrubot_mcp.telegram.server import build_server
 
 
 @pytest.fixture

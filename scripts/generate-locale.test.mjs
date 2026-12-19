@@ -166,7 +166,7 @@ describe("locale draft validation", () => {
     expect(italian).toContain("Vault as “Cassaforte”");
 
     expect(translationPrompt({ first: "One" }, "German", "de")).toContain(
-      "Keep placeholders such as {name} exactly, including duplicates. Keep AgentSfera, AgentSfera Cloud, CLI, and AI unchanged.",
+      "Keep placeholders such as {name} exactly, including duplicates. Keep Open_Ru_bot, Open_Ru_bot Cloud, CLI, and AI unchanged.",
     );
   });
 });

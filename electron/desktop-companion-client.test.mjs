@@ -227,7 +227,7 @@ describe("desktop companion pairing", () => {
         requestId: "request-https-03",
         fetchImpl,
       }),
-    ).rejects.toThrow("AgentSfera HTTPS companion address");
+    ).rejects.toThrow("Open_Ru_bot HTTPS companion address");
     expect(fetchImpl).toHaveBeenCalledTimes(2);
   });
 

@@ -20,7 +20,7 @@ describe("brand data-folder migration", () => {
     mkdirSync(join(from, "bots"), { recursive: true });
     writeFileSync(join(from, "config.json"), JSON.stringify({ language: "ru" }));
     writeFileSync(join(from, "bots", "a.json"), "bot");
-    const to = join(root, ".agentsfera");
+    const to = join(root, ".openrubot");
     const result = migrateDataDir({ target: to, legacyDirs: [join(root, ".opengrokbot"), from], now: () => "2026-12-19T00:00:00.000Z" });
     expect(result).toEqual({ migrated: true, from, to, reason: "copied" });
     expect(readFileSync(join(to, "config.json"), "utf8")).toBe(JSON.stringify({ language: "ru" }));
@@ -32,7 +32,7 @@ describe("brand data-folder migration", () => {
   it("is a no-op once the branded folder has data, so a second launch never overwrites it", () => {
     const root = home();
     const from = join(root, ".openmausbot");
-    const to = join(root, ".agentsfera");
+    const to = join(root, ".openrubot");
     mkdirSync(from, { recursive: true });
     mkdirSync(to, { recursive: true });
     writeFileSync(join(from, "config.json"), "old");
@@ -48,14 +48,14 @@ describe("brand data-folder migration", () => {
     mkdirSync(empty, { recursive: true });
     mkdirSync(older, { recursive: true });
     writeFileSync(join(older, "config.json"), "older");
-    const to = join(root, ".agentsfera");
+    const to = join(root, ".openrubot");
     expect(migrateDataDir({ target: to, legacyDirs: [empty, older] })).toMatchObject({ migrated: true, from: older });
     expect(readFileSync(join(to, "config.json"), "utf8")).toBe("older");
   });
 
   it("does nothing when no inherited folder exists", () => {
     const root = home();
-    expect(migrateDataDir({ target: join(root, ".agentsfera"), legacyDirs: [join(root, ".openmausbot")] })).toMatchObject({ migrated: false, reason: "nothing-to-migrate" });
+    expect(migrateDataDir({ target: join(root, ".openrubot"), legacyDirs: [join(root, ".openmausbot")] })).toMatchObject({ migrated: false, reason: "nothing-to-migrate" });
   });
 
   it("a failed copy leaves no partial target behind and the source untouched", () => {
@@ -63,7 +63,7 @@ describe("brand data-folder migration", () => {
     const from = join(root, ".openmausbot");
     mkdirSync(from, { recursive: true });
     writeFileSync(join(from, "config.json"), "keep");
-    const to = join(root, ".agentsfera");
+    const to = join(root, ".openrubot");
     const result = migrateDataDir({ target: to, legacyDirs: [from], copy: () => { throw new Error("disk full"); } });
     expect(result).toMatchObject({ migrated: false, reason: "failed" });
     expect(result.error).toMatch(/disk full/);
@@ -77,7 +77,7 @@ describe("brand data-folder migration", () => {
     const from = join(root, ".openmausbot");
     mkdirSync(from, { recursive: true });
     writeFileSync(join(from, "config.json"), "keep");
-    const to = join(root, ".agentsfera");
+    const to = join(root, ".openrubot");
     migrateDataDir({ target: to, legacyDirs: [from] });
     expect(rollbackDataDir({ target: to })).toEqual({ rolledBack: true, reason: "removed-copy" });
     expect(existsSync(to)).toBe(false);

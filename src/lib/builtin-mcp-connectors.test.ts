@@ -12,7 +12,7 @@ describe("builtin MCP connector catalog", () => {
       expect(connector.fields.every((field) => spec.env.includes(field.env)), connector.id).toBe(true);
       for (const required of spec.required) expect(connector.fields.some((field) => field.env === required && field.required !== false), `${connector.id}:${required}`).toBe(true);
       expect(connector.docs, connector.id).toMatch(/^https:\/\//);
-      expect(builtinConnectorServerName(connector.id)).toBe(`agentsfera-${connector.id}`);
+      expect(builtinConnectorServerName(connector.id)).toBe(`openrubot-${connector.id}`);
     }
   });
 

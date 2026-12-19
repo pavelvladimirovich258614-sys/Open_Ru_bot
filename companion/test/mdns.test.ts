@@ -240,8 +240,8 @@ describe("naming", () => {
     expect(dnsLabel("x".repeat(200)).length).toBeLessThanOrEqual(63);
     expect(Buffer.byteLength(dnsLabel("é".repeat(60)), "utf8")).toBeLessThanOrEqual(63);
     expect(dnsLabel("a".repeat(60) + "\u{1F600}")).toBe("a".repeat(60));
-    expect(dnsLabel("")).toBe("AgentSfera");
-    expect(dnsLabel("   ")).toBe("AgentSfera");
+    expect(dnsLabel("")).toBe("Open_Ru_bot");
+    expect(dnsLabel("   ")).toBe("Open_Ru_bot");
   });
 
   it("claims a host name the system responder will not fight us for", () => {

@@ -1,13 +1,13 @@
-# AgentSfera MCP-коннекторы
+# Open_Ru_bot MCP-коннекторы
 
-Пакет `agentsfera-mcp-connectors` — независимые MCP-серверы для российских сервисов (этап 6 дорожной карты). Коннекторы: Telegram, MAX, VK, Битрикс24, МойСклад, amoCRM, Яндекс Трекер, Яндекс Диск, Яндекс Метрика, ЮKassa, YCLIENTS. Все серверы работают по stdio через FastMCP (Python 3.12), секреты берутся только из переменных окружения.
+Пакет `openrubot-mcp-connectors` — независимые MCP-серверы для российских сервисов (этап 6 дорожной карты). Коннекторы: Telegram, MAX, VK, Битрикс24, МойСклад, amoCRM, Яндекс Трекер, Яндекс Диск, Яндекс Метрика, ЮKassa, YCLIENTS. Все серверы работают по stdio через FastMCP (Python 3.12), секреты берутся только из переменных окружения.
 
 ## Архитектура
 
-- `src/agentsfera_mcp/runtime.py` — общий runtime: чтение переменных окружения, редактирование секретов, HTTP-клиент httpx с таймаутами (connect 5 с, read 30 с) и User-Agent `AgentSfera-MCP/1.0`, превращение ошибок API и сети в понятные ошибки инструментов, создание FastMCP-сервера с едиными настройками.
-- `src/agentsfera_mcp/telegram/` — коннектор Telegram Bot API: `client.py` (HTTP-слой), `format.py` (компактные ответы), `server.py` (инструменты), `__main__.py` (запуск по stdio).
-- `src/agentsfera_mcp/template/` — рабочий скелет нового коннектора.
-- Один коннектор — один пакет в `src/agentsfera_mcp/`, один MCP-сервер на интеграцию. Коннекторы не импортируют друг друга, только `agentsfera_mcp.runtime`.
+- `src/openrubot_mcp/runtime.py` — общий runtime: чтение переменных окружения, редактирование секретов, HTTP-клиент httpx с таймаутами (connect 5 с, read 30 с) и User-Agent `Open_Ru_bot-MCP/1.0`, превращение ошибок API и сети в понятные ошибки инструментов, создание FastMCP-сервера с едиными настройками.
+- `src/openrubot_mcp/telegram/` — коннектор Telegram Bot API: `client.py` (HTTP-слой), `format.py` (компактные ответы), `server.py` (инструменты), `__main__.py` (запуск по stdio).
+- `src/openrubot_mcp/template/` — рабочий скелет нового коннектора.
+- Один коннектор — один пакет в `src/openrubot_mcp/`, один MCP-сервер на интеграцию. Коннекторы не импортируют друг друга, только `openrubot_mcp.runtime`.
 
 Каждый инструмент возвращает компактный JSON-текст (`json.dumps(..., ensure_ascii=False)`). Ошибки возвращаются как ошибка инструмента MCP (`ToolError`) с текстом, по которому модель или пользователь понимает, что исправить.
 
@@ -129,9 +129,9 @@ Base URL — `https://api.vk.ru/method`, версия API по умолчани�
 ```json
 {
   "mcpServers": {
-    "agentsfera-telegram": {
+    "openrubot-telegram": {
       "command": "python",
-      "args": ["-m", "agentsfera_mcp.telegram"],
+      "args": ["-m", "openrubot_mcp.telegram"],
       "env": {
         "PYTHONPATH": "D:\\AI\\OpenMausBot-RU\\packages\\mcp-connectors\\src",
         "TELEGRAM_BOT_TOKEN": "<токен из @BotFather>"
@@ -141,13 +141,13 @@ Base URL — `https://api.vk.ru/method`, версия API по умолчани�
 }
 ```
 
-После установки пакета (`pip install packages/mcp-connectors`) доступна консольная команда `agentsfera-mcp-telegram`, запускающая тот же stdio-сервер. Ручная проверка из терминала: `python -m agentsfera_mcp.telegram` (обмен идёт по stdin/stdout, служебные сообщения — в stderr; баннер FastMCP отключён, в том числе потому, что он вызывает проверку обновлений на PyPI).
+После установки пакета (`pip install packages/mcp-connectors`) доступна консольная команда `openrubot-mcp-telegram`, запускающая тот же stdio-сервер. Ручная проверка из терминала: `python -m openrubot_mcp.telegram` (обмен идёт по stdin/stdout, служебные сообщения — в stderr; баннер FastMCP отключён, в том числе потому, что он вызывает проверку обновлений на PyPI).
 
 ## Как добавить новый коннектор
 
-1. Скопируйте каталог `src/agentsfera_mcp/template/` в `src/agentsfera_mcp/<service>/`.
+1. Скопируйте каталог `src/openrubot_mcp/template/` в `src/openrubot_mcp/<service>/`.
 2. В `client.py` переименуйте `ExampleClient`, `EXAMPLE_API_TOKEN`, `EXAMPLE_API_BASE`, `DEFAULT_API_BASE`; замените методы на вызовы реального API. Токен передавайте в заголовке, если API это позволяет; ошибки формируйте через `api_error`/`network_error` с `secrets=[...]`.
-3. В `server.py` задайте `SERVER_NAME` (`agentsfera-<service>`), `INSTRUCTIONS`, имена инструментов с префиксом `<service>_`, аргументы через `Annotated[..., Field(...)]` и аннотации `ToolAnnotations` (`readOnlyHint`, `destructiveHint`, `openWorldHint`).
+3. В `server.py` задайте `SERVER_NAME` (`openrubot-<service>`), `INSTRUCTIONS`, имена инструментов с префиксом `<service>_`, аргументы через `Annotated[..., Field(...)]` и аннотации `ToolAnnotations` (`readOnlyHint`, `destructiveHint`, `openWorldHint`).
 4. Оставьте `__main__.py` с `mcp.run(transport="stdio")` и добавьте при желании console script в `[project.scripts]`.
 5. Добавьте тесты с локальным fake-сервером на `127.0.0.1` (образец — `tests/fake_telegram.py`) и опишите инструменты в этой таблице.
 
@@ -170,4 +170,4 @@ PYTHONPATH=packages/mcp-connectors/src python -m pytest packages/mcp-connectors/
 
 Можно и без `PYTHONPATH`: `python -m pytest packages/mcp-connectors/tests` (в `pyproject.toml` задано `pythonpath = ["src"]`).
 
-Тесты полностью офлайн: локальный fake-сервер Telegram Bot API слушает `127.0.0.1` на случайном порту, проверяет путь `/bot<TOKEN>/<method>`, тело JSON и User-Agent, отдаёт ответы в формате Telegram. Покрыты: помощники runtime, ошибки 400/401/429/502 и сетевая ошибка (токен не попадает в текст), отсутствие токена, все четыре инструмента, валидация аргументов и аннотации, шаблон, а также smoke-тест запуска `python -m agentsfera_mcp.telegram` по stdio через MCP-клиент.
+Тесты полностью офлайн: локальный fake-сервер Telegram Bot API слушает `127.0.0.1` на случайном порту, проверяет путь `/bot<TOKEN>/<method>`, тело JSON и User-Agent, отдаёт ответы в формате Telegram. Покрыты: помощники runtime, ошибки 400/401/429/502 и сетевая ошибка (токен не попадает в текст), отсутствие токена, все четыре инструмента, валидация аргументов и аннотации, шаблон, а также smoke-тест запуска `python -m openrubot_mcp.telegram` по stdio через MCP-клиент.

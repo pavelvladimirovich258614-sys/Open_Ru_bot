@@ -174,7 +174,7 @@ describe("an ElevenLabs Live session", () => {
     vi.useFakeTimers();
     try {
       t.socket().receive({ type: "audio", audio_event: { audio_base_64: AUDIO, event_id: 1 } });
-      session.sendUserMessage("[AgentSfera] You have two new emails.");
+      session.sendUserMessage("[Open_Ru_bot] You have two new emails.");
       t.audio().finish();
       vi.advanceTimersByTime(1_000);
       t.socket().receive({ type: "audio", audio_event: { audio_base_64: AUDIO, event_id: 1 } });
@@ -184,7 +184,7 @@ describe("an ElevenLabs Live session", () => {
       expect(t.socket().sent.map((m) => m.type)).not.toContain("user_message");
       t.socket().receive({ type: "agent_response_complete" });
       expect(t.callbacks.onModeChange).toHaveBeenLastCalledWith("listening");
-      expect(t.socket().sent.at(-1)).toEqual({ type: "user_message", text: "[AgentSfera] You have two new emails." });
+      expect(t.socket().sent.at(-1)).toEqual({ type: "user_message", text: "[Open_Ru_bot] You have two new emails." });
     } finally {
       vi.useRealTimers();
     }
@@ -215,7 +215,7 @@ describe("an ElevenLabs Live session", () => {
       t.audio().finish();
       expect(t.callbacks.onModeChange).toHaveBeenLastCalledWith("listening");
       audio(2);
-      session.sendUserMessage("[AgentSfera] You have two new emails.");
+      session.sendUserMessage("[Open_Ru_bot] You have two new emails.");
       t.audio().finish();
       vi.advanceTimersByTime(2_000);
       expect(t.callbacks.onModeChange).toHaveBeenLastCalledWith("speaking");
@@ -224,7 +224,7 @@ describe("an ElevenLabs Live session", () => {
       t.audio().finish();
       t.socket().receive({ type: "agent_response_complete" });
       expect(t.callbacks.onModeChange).toHaveBeenLastCalledWith("listening");
-      expect(t.socket().sent.at(-1)).toEqual({ type: "user_message", text: "[AgentSfera] You have two new emails." });
+      expect(t.socket().sent.at(-1)).toEqual({ type: "user_message", text: "[Open_Ru_bot] You have two new emails." });
       // A turn whose end never comes still ends once its audio has long stopped.
       audio(4);
       t.audio().finish();
@@ -257,15 +257,15 @@ describe("an ElevenLabs Live session", () => {
     const t = harness();
     const session = await t.connect();
     t.socket().receive({ type: "audio", audio_event: { audio_base_64: AUDIO } });
-    session.sendUserMessage("[AgentSfera] You have two new emails.");
+    session.sendUserMessage("[Open_Ru_bot] You have two new emails.");
     expect(t.socket().sent.at(-1)).not.toHaveProperty("type", "user_message");
-    session.sendUserMessage("[AgentSfera] still looking", { audio: false });
+    session.sendUserMessage("[Open_Ru_bot] still looking", { audio: false });
     expect(t.socket().sent.at(-1)).not.toHaveProperty("type", "contextual_update");
     t.audio().finish();
     t.socket().receive({ type: "agent_response_complete" });
     expect(t.socket().sent.slice(-2)).toEqual([
-      { type: "user_message", text: "[AgentSfera] You have two new emails." },
-      { type: "contextual_update", text: "[AgentSfera] still looking" },
+      { type: "user_message", text: "[Open_Ru_bot] You have two new emails." },
+      { type: "contextual_update", text: "[Open_Ru_bot] still looking" },
     ]);
   });
 

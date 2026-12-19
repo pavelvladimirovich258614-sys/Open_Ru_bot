@@ -3,9 +3,9 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "agentsfera-mcp-connectors"
+name = "openrubot-mcp-connectors"
 version = "0.1.0"
-description = "AgentSfera MCP connectors: shared runtime and Russian service connectors built with FastMCP"
+description = "Open_Ru_bot MCP connectors: shared runtime and Russian service connectors built with FastMCP"
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
@@ -16,17 +16,17 @@ dependencies = [
 ]
 
 [project.scripts]
-agentsfera-mcp-telegram = "agentsfera_mcp.telegram.__main__:main"
-agentsfera-mcp-max = "agentsfera_mcp.max.__main__:main"
-agentsfera-mcp-vk = "agentsfera_mcp.vk.__main__:main"
-agentsfera-mcp-bitrix24 = "agentsfera_mcp.bitrix24.__main__:main"
-agentsfera-mcp-moysklad = "agentsfera_mcp.moysklad.__main__:main"
-agentsfera-mcp-amocrm = "agentsfera_mcp.amocrm.__main__:main"
-agentsfera-mcp-yandex-tracker = "agentsfera_mcp.yandex_tracker.__main__:main"
-agentsfera-mcp-yandex-disk = "agentsfera_mcp.yandex_disk.__main__:main"
-agentsfera-mcp-yandex-metrica = "agentsfera_mcp.yandex_metrica.__main__:main"
-agentsfera-mcp-yookassa = "agentsfera_mcp.yookassa.__main__:main"
-agentsfera-mcp-yclients = "agentsfera_mcp.yclients.__main__:main"
+openrubot-mcp-telegram = "openrubot_mcp.telegram.__main__:main"
+openrubot-mcp-max = "openrubot_mcp.max.__main__:main"
+openrubot-mcp-vk = "openrubot_mcp.vk.__main__:main"
+openrubot-mcp-bitrix24 = "openrubot_mcp.bitrix24.__main__:main"
+openrubot-mcp-moysklad = "openrubot_mcp.moysklad.__main__:main"
+openrubot-mcp-amocrm = "openrubot_mcp.amocrm.__main__:main"
+openrubot-mcp-yandex-tracker = "openrubot_mcp.yandex_tracker.__main__:main"
+openrubot-mcp-yandex-disk = "openrubot_mcp.yandex_disk.__main__:main"
+openrubot-mcp-yandex-metrica = "openrubot_mcp.yandex_metrica.__main__:main"
+openrubot-mcp-yookassa = "openrubot_mcp.yookassa.__main__:main"
+openrubot-mcp-yclients = "openrubot_mcp.yclients.__main__:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

@@ -336,7 +336,7 @@ describe("hosted endpoint advertisement", () => {
       "PUT",
       "/hosted-endpoint",
       headers,
-      JSON.stringify({ url: "https://C-Opaque.AgentSfera.Test/" }),
+      JSON.stringify({ url: "https://C-Opaque.Open_Ru_bot.Test/" }),
     );
     expect(published.status).toBe(200);
     expect(published.body.endpoints[0]).toEqual({

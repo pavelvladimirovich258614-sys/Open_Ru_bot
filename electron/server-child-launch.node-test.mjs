@@ -12,8 +12,8 @@ const bootstrapSource = fileURLToPath(new URL("../scripts/desktop-server-entry.m
 const DAY_MS = 24 * 60 * 60 * 1000;
 
 test("the packaged server forks the bootstrap with a compile cache under userData", () => {
-  const resourcesPath = path.join("/Applications", "AgentSfera.app", "Contents", "Resources");
-  const userData = path.join("/Users", "someone", "Library", "Application Support", "AgentSfera");
+  const resourcesPath = path.join("/Applications", "Open_Ru_bot.app", "Contents", "Resources");
+  const userData = path.join("/Users", "someone", "Library", "Application Support", "Open_Ru_bot");
   assert.deepEqual(serverChildLaunch({ resourcesPath, userData, env: {}, exists: () => true }), {
     entry: path.join(resourcesPath, "server", "desktop-entry.mjs"),
     compileCacheDir: path.join(userData, "server-compile-cache"),
@@ -21,8 +21,8 @@ test("the packaged server forks the bootstrap with a compile cache under userDat
 });
 
 test("a server tree without the bootstrap forks index.js with no cache, as before", () => {
-  const resourcesPath = path.join("/opt", "AgentSfera", "resources");
-  assert.deepEqual(serverChildLaunch({ resourcesPath, userData: "/home/someone/.config/AgentSfera", env: {}, exists: () => false }), {
+  const resourcesPath = path.join("/opt", "Open_Ru_bot", "resources");
+  assert.deepEqual(serverChildLaunch({ resourcesPath, userData: "/home/someone/.config/Open_Ru_bot", env: {}, exists: () => false }), {
     entry: path.join(resourcesPath, "server", "index.js"),
     compileCacheDir: null,
   });
@@ -32,15 +32,15 @@ test("no cache where the app's path changes every launch: AppImage and App Trans
   // Node keys cache entries by full path, so these would never hit and would add an entry every launch.
   const appImage = serverChildLaunch({
     resourcesPath: "/tmp/.mount_OpenMaXk3f9a/resources",
-    userData: "/home/someone/.config/AgentSfera",
-    env: { APPIMAGE: "/home/someone/AgentSfera.AppImage" },
+    userData: "/home/someone/.config/Open_Ru_bot",
+    env: { APPIMAGE: "/home/someone/Open_Ru_bot.AppImage" },
     exists: () => true,
   });
   assert.equal(appImage.entry, path.join("/tmp/.mount_OpenMaXk3f9a/resources", "server", "desktop-entry.mjs"));
   assert.equal(appImage.compileCacheDir, null);
   const translocated = serverChildLaunch({
-    resourcesPath: "/private/var/folders/xy/T/AppTranslocation/2F1C/d/AgentSfera.app/Contents/Resources",
-    userData: "/Users/someone/Library/Application Support/AgentSfera",
+    resourcesPath: "/private/var/folders/xy/T/AppTranslocation/2F1C/d/Open_Ru_bot.app/Contents/Resources",
+    userData: "/Users/someone/Library/Application Support/Open_Ru_bot",
     env: {},
     exists: () => true,
   });

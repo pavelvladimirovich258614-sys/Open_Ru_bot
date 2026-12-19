@@ -47,12 +47,12 @@ describe("the Chief coordinating", () => {
     expect(teamRuleRefusal(scout, mira), "a room the person makes is not limited by it").toBeNull();
   });
 
-  it("holds outside any department, counts a person's own AgentSfera as a Chief, and says when there is no Chief", () => {
-    const maus = { id: "maus-0001", name: "AgentSfera", defaultBot: {} };
+  it("holds outside any department, counts a person's own Open_Ru_bot as a Chief, and says when there is no Chief", () => {
+    const maus = { id: "maus-0001", name: "Open_Ru_bot", defaultBot: {} };
     const plain = { id: "plain-0001", name: "Plain" };
     wall({ ...COORDINATING, reach: "open" }, null, [maus, helper, plain]);
     expect([canReach(helper, plain), canReach(helper, maus), canReach(maus, plain)]).toEqual([false, true, true]);
-    expect(reachRefusal(helper, plain)).toContain("Hand it to AgentSfera instead");
+    expect(reachRefusal(helper, plain)).toContain("Hand it to Open_Ru_bot instead");
     wall({ ...COORDINATING, reach: "open" }, null, [helper, plain]);
     expect(reachRefusal(helper, plain)).toContain("This team has no Chief of Staff to pass work through");
   });

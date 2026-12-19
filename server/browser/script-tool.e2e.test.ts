@@ -1,4 +1,4 @@
-// agent_browser_script on AgentSfera's own Chrome driver and a real Chrome: a form filled, submitted and read in one
+// agent_browser_script on Open_Ru_bot's own Chrome driver and a real Chrome: a form filled, submitted and read in one
 // call through the router, against the same steps as single calls; the page view a script answers with; and a person
 // taking the browser mid-script. Runs when OMB_CDP_CHROME names a Chrome (or OMB_CDP_E2E=1); otherwise skipped.
 import { afterAll, beforeAll, describe, expect, it } from "vitest";

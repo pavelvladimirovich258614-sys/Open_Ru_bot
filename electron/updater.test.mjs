@@ -246,7 +246,7 @@ it("a downloaded update installs when the app quits, except a system package, wh
     for (const [os, marker, image, installsOnQuit] of [
       ["darwin", null, null, true],
       ["win32", null, null, true],
-      ["linux", null, "/home/a/AgentSfera.AppImage", true],
+      ["linux", null, "/home/a/Open_Ru_bot.AppImage", true],
       ["linux", "deb", null, false],
       ["linux", "rpm", null, false],
     ]) {
@@ -277,7 +277,7 @@ it("a .deb tree on a computer with no apt-get is told why, instead of a sudo com
   // cannot exist there; the notice names the AppImage that replaces itself on Restart instead.
   process.env.PATH = join(tmpdir(), "omb-no-package-manager");
   try {
-    await expect(updater.handOffDownloadedPackage("deb")(["/home/u/AgentSfera.deb"])).rejects.toThrow(/has no apt-get/);
+    await expect(updater.handOffDownloadedPackage("deb")(["/home/u/Open_Ru_bot.deb"])).rejects.toThrow(/has no apt-get/);
   } finally {
     process.env.PATH = path;
   }
@@ -293,7 +293,7 @@ it("a downloaded update installs by itself at a quiet moment on macOS and Window
     for (const [os, marker, image, installs] of [
       ["darwin", null, null, true],
       ["win32", null, null, true],
-      ["linux", null, "/home/a/AgentSfera.AppImage", false],
+      ["linux", null, "/home/a/Open_Ru_bot.AppImage", false],
       ["linux", "deb", null, false],
       ["linux", "rpm", null, false],
     ]) {

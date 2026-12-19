@@ -6,9 +6,9 @@ import pytest
 
 from fake_yandex_disk import API_PREFIX, CREATED, DISK_INFO, DOWNLOAD_HREF, MODIFIED, TEST_TOKEN, FakeYandexDiskServer
 from helpers import call_tool, list_tools
-from agentsfera_mcp.runtime import USER_AGENT
-from agentsfera_mcp.yandex_disk.client import YandexDiskClient
-from agentsfera_mcp.yandex_disk.server import build_server
+from openrubot_mcp.runtime import USER_AGENT
+from openrubot_mcp.yandex_disk.client import YandexDiskClient
+from openrubot_mcp.yandex_disk.server import build_server
 
 ALL_TOOLS = {
     "yandex_disk_get_disk_info",
