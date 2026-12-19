@@ -1,6 +1,6 @@
 # AgentSfera MCP-коннекторы
 
-Пакет `agentsfera-mcp-connectors` — независимые MCP-серверы для российских сервисов (этап 6 дорожной карты). Коннекторы: Telegram Bot API, MAX Bot API и VK API. Все серверы работают по stdio через FastMCP (Python 3.12), секреты берутся только из переменных окружения.
+Пакет `agentsfera-mcp-connectors` — независимые MCP-серверы для российских сервисов (этап 6 дорожной карты). Коннекторы: Telegram Bot API, MAX Bot API, VK API, Битрикс24 (входящий webhook) и МойСклад (JSON API 1.2, только чтение). Все серверы работают по stdio через FastMCP (Python 3.12), секреты берутся только из переменных окружения.
 
 ## Архитектура
 
@@ -45,6 +45,29 @@ Base URL по официальной документации — `https://platf
 
 Base URL — `https://api.vk.ru/method`, версия API по умолчанию `5.199`, токен передаётся в заголовке `Authorization: Bearer` и в теле формы `v`. Переменные: `VK_ACCESS_TOKEN` (обязательна), `VK_API_VERSION`, `VK_API_BASE`.
 
+## Инструменты Битрикс24
+
+| Инструмент | Назначение | Аннотации |
+| --- | --- | --- |
+| `bitrix24_get_profile` | профиль пользователя webhook | readOnly |
+| `bitrix24_list_deals` | список сделок (`crm.deal.list`, до 50 за страницу) | readOnly |
+| `bitrix24_get_deal` | сделка по ID (`crm.deal.get`) | readOnly |
+| `bitrix24_list_tasks` | список задач (`tasks.task.list`) | readOnly |
+| `bitrix24_create_lead` | создание лида (`crm.lead.add`) | destructiveHint=false, openWorldHint=true |
+
+Переменная `BITRIX24_WEBHOOK_URL` — URL входящего webhook вида `https://portal.example/rest/USER_ID/CODE/`; URL является секретом и редактируется из всех ошибок и результатов. OAuth не поддерживается в этом срезе; используется классический webhook-конверт `.json` (методы REST 3.0 `/rest/api/` пока не применяются).
+
+## Инструменты МойСклад
+
+| Инструмент | Назначение | Аннотации |
+| --- | --- | --- |
+| `moysklad_get_employee` | контекст сотрудника (`/context/employee`) | readOnly |
+| `moysklad_list_products` | товары (`/entity/product`, поиск, до 100) | readOnly |
+| `moysklad_get_stock` | остатки (`/report/stock/all`, суммарно по складам) | readOnly |
+| `moysklad_list_counterparties` | контрагенты (`/entity/counterparty`, поиск, до 100) | readOnly |
+
+Переменные: `MOYSKLAD_TOKEN` (обязательна, `Authorization: Bearer`), `MOYSKLAD_API_BASE` (по умолчанию `https://api.moysklad.ru/api/remap/1.2`). Клиент отправляет `Accept-Encoding: gzip` (требование API). Коннектор только читает данные и не создаёт документы.
+
 ## Переменные окружения
 
 | Переменная | Обязательна | По умолчанию | Назначение |
@@ -56,6 +79,9 @@ Base URL — `https://api.vk.ru/method`, версия API по умолчани�
 | `VK_ACCESS_TOKEN` | да (VK) | — | токен доступа VK с нужными правами (например, `messages`) |
 | `VK_API_VERSION` | нет | `5.199` | версия VK API |
 | `VK_API_BASE` | нет | `https://api.vk.ru/method` | базовый URL методов VK API |
+| `BITRIX24_WEBHOOK_URL` | да (Битрикс24) | — | URL входящего webhook (секрет, не логируется) |
+| `MOYSKLAD_TOKEN` | да (МойСклад) | — | токен доступа JSON API 1.2 |
+| `MOYSKLAD_API_BASE` | нет | `https://api.moysklad.ru/api/remap/1.2` | базовый URL API МойСклад |
 | `EXAMPLE_API_TOKEN` | для шаблона | — | пример токена в шаблоне |
 | `EXAMPLE_API_BASE` | нет | `https://api.example.invalid` | пример базового URL в шаблоне |
 

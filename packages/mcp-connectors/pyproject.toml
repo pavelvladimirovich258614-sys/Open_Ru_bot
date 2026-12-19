@@ -19,6 +19,8 @@ dependencies = [
 agentsfera-mcp-telegram = "agentsfera_mcp.telegram.__main__:main"
 agentsfera-mcp-max = "agentsfera_mcp.max.__main__:main"
 agentsfera-mcp-vk = "agentsfera_mcp.vk.__main__:main"
+agentsfera-mcp-bitrix24 = "agentsfera_mcp.bitrix24.__main__:main"
+agentsfera-mcp-moysklad = "agentsfera_mcp.moysklad.__main__:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
