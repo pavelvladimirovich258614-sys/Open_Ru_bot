@@ -1,6 +1,6 @@
 # AgentSfera MCP-коннекторы
 
-Пакет `agentsfera-mcp-connectors` — независимые MCP-серверы для российских сервисов (этап 6 дорожной карты). Коннекторы: Telegram Bot API, MAX Bot API, VK API, Битрикс24 (входящий webhook) и МойСклад (JSON API 1.2, только чтение). Все серверы работают по stdio через FastMCP (Python 3.12), секреты берутся только из переменных окружения.
+Пакет `agentsfera-mcp-connectors` — независимые MCP-серверы для российских сервисов (этап 6 дорожной карты). Коннекторы: Telegram, MAX, VK, Битрикс24, МойСклад, amoCRM, Яндекс Трекер, Яндекс Диск, Яндекс Метрика, ЮKassa, YCLIENTS. Все серверы работают по stdio через FastMCP (Python 3.12), секреты берутся только из переменных окружения.
 
 ## Архитектура
 
@@ -68,6 +68,30 @@ Base URL — `https://api.vk.ru/method`, версия API по умолчани�
 
 Переменные: `MOYSKLAD_TOKEN` (обязательна, `Authorization: Bearer`), `MOYSKLAD_API_BASE` (по умолчанию `https://api.moysklad.ru/api/remap/1.2`). Клиент отправляет `Accept-Encoding: gzip` (требование API). Коннектор только читает данные и не создаёт документы.
 
+## Инструменты amoCRM
+
+Только чтение: `amocrm_get_account`, `amocrm_list_leads`, `amocrm_get_lead`, `amocrm_list_pipelines`, `amocrm_list_contacts`. Переменные: `AMOCRM_BASE_URL` (адрес портала, HTTPS), `AMOCRM_ACCESS_TOKEN` (долгосрочный токен интеграции, `Authorization: Bearer`).
+
+## Инструменты Яндекс Трекера
+
+`yandex_tracker_get_myself`, `yandex_tracker_list_issues`, `yandex_tracker_get_issue`, `yandex_tracker_create_issue`, `yandex_tracker_list_queues`. Переменные: `YANDEX_TRACKER_TOKEN` (OAuth-токен), `YANDEX_TRACKER_ORG_ID` (обязателен), необязательные `YANDEX_TRACKER_ORG_HEADER` (`X-Org-ID` по умолчанию или `X-Cloud-Org-ID`), `YANDEX_TRACKER_AUTH_SCHEME` (`OAuth` или `Bearer`), `YANDEX_TRACKER_API_BASE` (по умолчанию `https://api.tracker.yandex.net/v3`).
+
+## Инструменты Яндекс Диска
+
+Только чтение: `yandex_disk_get_disk_info`, `yandex_disk_list`, `yandex_disk_get_resource_meta`, `yandex_disk_get_download_link` (возвращает ссылку, содержимое не скачивается). Переменные: `YANDEX_DISK_TOKEN` (OAuth, заголовок `Authorization: OAuth <токен>`), `YANDEX_DISK_API_BASE` (по умолчанию `https://cloud-api.yandex.net/v1/disk`).
+
+## Инструменты Яндекс Метрики
+
+Только чтение: `yandex_metrica_list_counters`, `yandex_metrica_get_counter`, `yandex_metrica_list_goals`, `yandex_metrica_get_stats` (`/stat/v1/data`: метрики до 20, измерения до 10, даты `YYYY-MM-DD`/`today`/`yesterday`/`ndaysAgo`, лимит до 100). Переменные: `YANDEX_METRICA_TOKEN` (OAuth), `YANDEX_METRICA_API_BASE` (по умолчанию `https://api-metrika.yandex.net`).
+
+## Инструменты ЮKassa
+
+Только чтение: `yookassa_get_payment`, `yookassa_list_payments`, `yookassa_get_refund`, `yookassa_list_refunds` (платежи и возвраты не создаются). Переменные: `YOOKASSA_SHOP_ID`, `YOOKASSA_SECRET_KEY` (HTTP Basic), необязательный `YOOKASSA_API_BASE` (по умолчанию `https://api.yookassa.ru/v3`).
+
+## Инструменты YCLIENTS
+
+Только чтение: `yclients_list_companies`, `yclients_get_company`, `yclients_list_staff`, `yclients_list_services`, `yclients_list_records`. Переменная `YCLIENTS_PARTNER_TOKEN` (JWT, `Authorization: Bearer <token>`), необязательный `YCLIENTS_USER_TOKEN` для legacy-заголовка `Bearer <partner>, User <user>`, необязательный `YCLIENTS_API_BASE` (по умолчанию `https://partner-api.yclients.ru/api/v1`).
+
 ## Переменные окружения
 
 | Переменная | Обязательна | По умолчанию | Назначение |
@@ -82,6 +106,17 @@ Base URL — `https://api.vk.ru/method`, версия API по умолчани�
 | `BITRIX24_WEBHOOK_URL` | да (Битрикс24) | — | URL входящего webhook (секрет, не логируется) |
 | `MOYSKLAD_TOKEN` | да (МойСклад) | — | токен доступа JSON API 1.2 |
 | `MOYSKLAD_API_BASE` | нет | `https://api.moysklad.ru/api/remap/1.2` | базовый URL API МойСклад |
+| `AMOCRM_BASE_URL` | да (amoCRM) | — | адрес портала amoCRM (`https://example.amocrm.ru`) |
+| `AMOCRM_ACCESS_TOKEN` | да (amoCRM) | — | долгосрочный токен доступа amoCRM |
+| `YANDEX_TRACKER_TOKEN` | да (Трекер) | — | OAuth-токен Яндекс Трекера |
+| `YANDEX_TRACKER_ORG_ID` | да (Трекер) | — | ID организации Яндекс Трекера |
+| `YANDEX_TRACKER_ORG_HEADER` | нет | `X-Org-ID` | `X-Org-ID` или `X-Cloud-Org-ID` |
+| `YANDEX_DISK_TOKEN` | да (Диск) | — | OAuth-токен Яндекс Диска |
+| `YANDEX_METRICA_TOKEN` | да (Метрика) | — | OAuth-токен Яндекс Метрики |
+| `YOOKASSA_SHOP_ID` | да (ЮKassa) | — | идентификатор магазина shopId |
+| `YOOKASSA_SECRET_KEY` | да (ЮKassa) | — | секретный ключ магазина |
+| `YCLIENTS_PARTNER_TOKEN` | да (YCLIENTS) | — | токен партнёра |
+| `YCLIENTS_USER_TOKEN` | нет | — | токен пользователя для legacy-авторизации |
 | `EXAMPLE_API_TOKEN` | для шаблона | — | пример токена в шаблоне |
 | `EXAMPLE_API_BASE` | нет | `https://api.example.invalid` | пример базового URL в шаблоне |
 

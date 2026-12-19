@@ -27,6 +27,7 @@ import { listenLiveFrames } from "@/lib/live-events";
 import { api } from "@/state/store";
 import { sameFields, useStoreDispatch, useStoreSelector } from "@/state/store-select";
 
+import { BuiltinMcpConnectors } from "./BuiltinMcpConnectors";
 import { McpAppsSwitch } from "./McpAppsSwitch";
 import { Switch } from "./SettingsPrimitives";
 import { ClaudeCodeSwitches } from "./ClaudeCodeSwitches";
@@ -714,6 +715,7 @@ export function McpServersPanel({ embedded = false, hostedCards, hideHosted = fa
           ...(notice.stateKey ? { state: t(notice.stateKey) } : {}),
         })}</div>}
         <ClaudeCodeSwitches />
+        <BuiltinMcpConnectors servers={servers} restricted={restricted} onServers={(next) => listed(next)} />
 
         <div className="mt-4 rounded-xl border border-hairline/50 bg-raised/35 px-4 py-3 text-[12px] leading-relaxed text-ink-secondary">
           {t("mcp.trustNotice")}

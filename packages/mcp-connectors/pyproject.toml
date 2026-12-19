@@ -21,6 +21,12 @@ agentsfera-mcp-max = "agentsfera_mcp.max.__main__:main"
 agentsfera-mcp-vk = "agentsfera_mcp.vk.__main__:main"
 agentsfera-mcp-bitrix24 = "agentsfera_mcp.bitrix24.__main__:main"
 agentsfera-mcp-moysklad = "agentsfera_mcp.moysklad.__main__:main"
+agentsfera-mcp-amocrm = "agentsfera_mcp.amocrm.__main__:main"
+agentsfera-mcp-yandex-tracker = "agentsfera_mcp.yandex_tracker.__main__:main"
+agentsfera-mcp-yandex-disk = "agentsfera_mcp.yandex_disk.__main__:main"
+agentsfera-mcp-yandex-metrica = "agentsfera_mcp.yandex_metrica.__main__:main"
+agentsfera-mcp-yookassa = "agentsfera_mcp.yookassa.__main__:main"
+agentsfera-mcp-yclients = "agentsfera_mcp.yclients.__main__:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]

@@ -9,6 +9,7 @@ import { personKey } from "../person-key.ts";
 import type { RequestAuth } from "../request-auth.ts";
 import { toolBudgetOf } from "../tool-budgets.ts";
 import { isLoopbackHost, isProxied, provesSameOrigin, requestOrigin } from "../request-auth.ts";
+import { builtinConnectorServer } from "../mcp-builtin-connectors.ts";
 import { createGoogleRoutes } from "./google-mcp.ts";
 import { PASS, type RouteHandler } from "./table.ts";
 import type { json } from "../harness/http.ts";
@@ -179,6 +180,24 @@ export function createMcpServerRoutes(deps: McpServerRouteDeps): RouteHandler {
         throw error;
       }
       return json(res, 405, { error: "method not allowed" });
+    }
+
+    if (method === "POST" && path === "/api/mcp/connectors") {
+      if (!String(req.headers["content-type"] ?? "").toLowerCase().startsWith("application/json")) {
+        return json(res, 415, { error: "content-type must be application/json" });
+      }
+      const body = await readBody(req);
+      const built = builtinConnectorServer(body?.id, body?.env);
+      if (!built.ok) return json(res, 400, { error: built.error });
+      const parsed = parseMcpServerMutation(built.name, built.server);
+      if (!parsed.ok) return json(res, 400, { error: parsed.error });
+      const placed = deps.place ? await deps.place(parsed.server, auth) : { ok: true as const, server: parsed.server };
+      if (!placed.ok) return json(res, 409, { error: placed.error });
+      const added = Object.hasOwn(cfg.mcpServers ?? {}, built.name)
+        ? config.replace(built.name, placed.server)
+        : config.add(built.name, placed.server);
+      if (added.status < 300) deps.connectionHealth?.added("mcp", built.name, auth.kind === "session" ? auth.session.email ?? null : null);
+      return answer(res, json, added);
     }
 
     if (method === "POST" && path === "/api/mcp/servers") {
