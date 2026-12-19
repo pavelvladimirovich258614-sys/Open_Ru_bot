@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agentsfera-mcp-connectors"
+version = "0.1.0"
+description = "AgentSfera MCP connectors: shared runtime and Russian service connectors built with FastMCP"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "fastmcp>=3.2,<4",
+    "httpx>=0.27,<1",
+    "mcp>=1.26,<2",
+    "pydantic>=2,<3",
+]
+
+[project.scripts]
+agentsfera-mcp-telegram = "agentsfera_mcp.telegram.__main__:main"
+agentsfera-mcp-max = "agentsfera_mcp.max.__main__:main"
+agentsfera-mcp-vk = "agentsfera_mcp.vk.__main__:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

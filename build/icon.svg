@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" role="img" aria-labelledby="title desc">
+  <title id="title">АгентСфера</title>
+  <desc id="desc">A luminous cyan-to-violet sphere circled by an orbit ring with one satellite, on a deep navy app tile.</desc>
+  <defs>
+    <linearGradient id="as-tile" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#161D45"/>
+      <stop offset="0.55" stop-color="#0A0F2A"/>
+      <stop offset="1" stop-color="#05060F"/>
+    </linearGradient>
+    <radialGradient id="as-glow" cx="50%" cy="44%" r="58%">
+      <stop offset="0" stop-color="#4F7CFF" stop-opacity="0.30"/>
+      <stop offset="1" stop-color="#4F7CFF" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="as-sphere" cx="34%" cy="26%" r="82%">
+      <stop offset="0" stop-color="#C6F7FF"/>
+      <stop offset="0.30" stop-color="#5CE1E6"/>
+      <stop offset="0.62" stop-color="#4F7CFF"/>
+      <stop offset="0.86" stop-color="#7B4DFF"/>
+      <stop offset="1" stop-color="#4B23C9"/>
+    </radialGradient>
+    <linearGradient id="as-ring" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.10"/>
+      <stop offset="0.30" stop-color="#DCE7FF" stop-opacity="0.95"/>
+      <stop offset="0.68" stop-color="#9FD8FF" stop-opacity="0.95"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0.15"/>
+    </linearGradient>
+    <clipPath id="as-tile-clip"><rect width="1024" height="1024" rx="230.4"/></clipPath>
+    <clipPath id="as-sphere-clip"><circle cx="512" cy="512" r="250"/></clipPath>
+    <clipPath id="as-front"><rect x="0" y="512" width="1024" height="512"/></clipPath>
+  </defs>
+  <g transform="translate(100 100) scale(0.8046875)">
+    <g clip-path="url(#as-tile-clip)">
+      <rect width="1024" height="1024" fill="url(#as-tile)"/>
+      <rect width="1024" height="1024" fill="url(#as-glow)"/>
+      <g transform="rotate(-24 512 512)">
+        <ellipse cx="512" cy="512" rx="402" ry="150" fill="none" stroke="url(#as-ring)" stroke-width="24" opacity="0.45"/>
+      </g>
+      <circle cx="512" cy="512" r="250" fill="url(#as-sphere)"/>
+      <g clip-path="url(#as-sphere-clip)">
+        <ellipse cx="512" cy="512" rx="250" ry="86" fill="none" stroke="#FFFFFF" stroke-opacity="0.26" stroke-width="9"/>
+        <ellipse cx="512" cy="512" rx="96" ry="250" fill="none" stroke="#FFFFFF" stroke-opacity="0.18" stroke-width="9"/>
+        <ellipse cx="392" cy="368" rx="118" ry="62" fill="#FFFFFF" opacity="0.30" transform="rotate(-32 392 368)"/>
+      </g>
+      <circle cx="512" cy="512" r="250" fill="none" stroke="#FFFFFF" stroke-opacity="0.22" stroke-width="5"/>
+      <g transform="rotate(-24 512 512)">
+        <g clip-path="url(#as-front)">
+          <ellipse cx="512" cy="512" rx="402" ry="150" fill="none" stroke="url(#as-ring)" stroke-width="24"/>
+        </g>
+        <circle cx="914" cy="512" r="48" fill="#9FD8FF" opacity="0.28"/>
+        <circle cx="914" cy="512" r="30" fill="#FFFFFF"/>
+      </g>
+    </g>
+  </g>
+</svg>

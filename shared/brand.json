@@ -1,0 +1,15 @@
+{
+  "name": "АгентСфера",
+  "latinName": "AgentSfera",
+  "id": "agentsfera",
+  "appId": "com.agentsfera.app",
+  "desktopName": "com.agentsfera.app.desktop",
+  "protocol": "agentsfera",
+  "legacyProtocols": ["openmausbot"],
+  "dataDir": ".agentsfera",
+  "legacyDataDirs": [".openmausbot", ".opengrokbot"],
+  "userDataDir": "AgentSfera",
+  "legacyUserDataDirs": ["OpenMausBot"],
+  "repository": { "owner": "pavelvladimirovich258614-sys", "repo": "AgentSfera" },
+  "updateChannel": { "provider": "github", "owner": "pavelvladimirovich258614-sys", "repo": "AgentSfera" }
+}
