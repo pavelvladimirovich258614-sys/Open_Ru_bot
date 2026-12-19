@@ -3,6 +3,16 @@
 Журнал выполнения для продолжения работы после потери сессии.
 Подробный журнал сессии 2026-12-19: `project-reports/SESSION_2026-12-19.md`.
 
+## КОНТРОЛЬНАЯ ТОЧКА — сессия 2026-12-20 закрыта
+
+- Репозиторий: **https://github.com/pavelvladimirovich258614-sys/Open_Ru_bot** (публичный, не форк, ветка `main`).
+- HEAD: `b146e0a` — продукт, репозиторий и идентификаторы переименованы в **Open_Ru_bot**; запушено в `origin/main`.
+- GitHub Actions: `Open_Ru_bot checks` и `Docs` — success; pre-release `v0.1.206-openrubot.1`; upstream-зеркало `upstream-v0.1.212` + issue #1.
+- Готово: Open_Ru_bot-бренд везде; 11 российских MCP-коннекторов и карточки в UI; универсальные поля провайдеров, 8 российских пресетов, GigaChat OAuth; безопасные миграции данных; README/wiki/changelog и CI.
+- Проверки: `i18n:check`, `typecheck`, `lint`, `check:electron`, `build`, `build:server` — PASS; `pytest packages/mcp-connectors/tests` — 723 passed; CI — success.
+- Журнал сессии: `project-reports/SESSION_2026-12-20.md`.
+- Осталось: живые проверки провайдеров с ключами, лимиты расходов/иконки провайдеров, упаковка Python в установщик, следующие коннекторы, первая страница GitHub Wiki, установщик Windows/GUI, Docker/VPS, этапы 7–12, проверка товарного знака.
+
 ## Российские MCP-коннекторы в приложении (сессия 2026-12-20)
 
 - В `McpServersPanel` добавлен раздел **«Российские сервисы (MCP)»**: 11 карточек (Telegram, MAX, VK, Битрикс24, МойСклад, amoCRM, Яндекс Трекер, Яндекс Диск, Яндекс Метрика, ЮKassa, YCLIENTS). Ввод токена → `POST /api/mcp/connectors` (сервер сам подставляет `python -m openrubot_mcp.<id>` и `PYTHONPATH`) → тест инструментов → включение сервера. Русские и английские ключи локалей, тесты таблицы/рендера/маршрута.
