@@ -106,7 +106,7 @@
     "@codemirror/language": "6.13.1",
     "@codemirror/state": "6.7.6",
     "@cursor/sdk": "1.5.3",
-    "@duckdb/node-api": "1.5.6-r.1",
+    "@duckdb/node-api": "1.5.6-r.2",
     "@fishaudio/agent-client": "1.0.0",
     "@fontsource-variable/geist": "^5.3.0",
     "@fontsource-variable/geist-mono": "^5.3.0",
