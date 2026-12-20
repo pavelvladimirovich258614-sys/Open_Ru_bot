@@ -3,16 +3,22 @@
 From the repository root, run `docker compose up -d --build`, then open
 http://localhost:8080. Docker with Linux containers is required.
 Compose supplies defaults; no `.env` file is required.
-The application container uses Docker's init process to reap orphaned agent
-subprocesses.
+
+The `omb` service is built from the repository's own `Dockerfile` (the `server`
+stage): the web UI, the server bundle and Python 3.12 with the built-in MCP
+connectors from `packages/mcp-connectors`. No upstream registry image is
+pulled. The application container uses Docker's init process to reap orphaned
+agent subprocesses.
 
 To customize, copy `.env.example` to `.env` in the repository root.
 The `.env` file is ignored by Git. Shell environment variables take precedence.
 `OMB_HTTP_PORT` changes the host port and the default public URL.
 Caddy reaches the server over Unix sockets in the `edge` volume, never its ports.
-`ENGINES` selects space-separated npm packages; an empty value skips installation.
-Grok Build comes with the app itself; it and Codex sign in from the app's
-engine setup with a link or a one-time code, no terminal needed.
+`ENGINES` selects space-separated npm packages baked into the image at build
+time; an empty value (the default) skips engine installation, and engines can
+be installed and signed in later from the app.
+Codex and Claude sign in from the app's engine setup with a link or a one-time
+code, no terminal needed.
 
 For Tailscale Serve, set `OMB_PUBLIC_URL` to your HTTPS URL and
 `OMB_HTTPS_HOST` to its hostname without scheme or path. Configure Tailscale
@@ -62,16 +68,16 @@ OMB_BIND_ADDRESS=0.0.0.0 OMB_PUBLIC_URL=http://192.168.1.20:8080 docker compose 
 docker compose exec omb openmausbot pair    # Link http://192.168.1.20:8080/pair#code=…
 ```
 
-Paste that link into MausBot under **＋ → Connect to another computer**; the app
-accepts plain http on a private network address. The other install methods
-are in [Self-hosting](../../docs/self-hosting.md#golden-paths).
+Paste that link into Open_Ru_bot under **＋ → Connect to another computer**;
+the app accepts plain http on a private network address. The other install
+methods are in [Self-hosting](../../docs/self-hosting.md#golden-paths), the
+Ubuntu server guide in [docs/deployment-ubuntu.md](../../docs/deployment-ubuntu.md).
 
-On Windows, `./maus.ps1` forwards arguments to Compose using the repository
-directory. It respects Docker's selected context and `DOCKER_CONTEXT`.
-
-Data and engine credentials persist in the named data volume. For an existing
-volume, set `OMB_DATA_VOLUME` to its name and `OMB_DATA_EXTERNAL=true`.
+Data and engine credentials persist in the named data volume at
+`/data/.openrubot` (HOME is `/data`). For an existing volume, set
+`OMB_DATA_VOLUME` to its name and `OMB_DATA_EXTERNAL=true`.
 Fresh installs create their volume automatically.
 
-Update with `docker compose build --pull` followed by `docker compose up -d`.
-Stop with `docker compose stop`. `docker compose down -v` deletes managed volumes.
+Update with `git pull`, then `docker compose up -d --build`; keep the data
+volume across builds. Stop with `docker compose stop`. `docker compose down -v`
+deletes managed volumes.

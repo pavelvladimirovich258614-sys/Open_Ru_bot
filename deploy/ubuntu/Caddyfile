@@ -1,0 +1,20 @@
+# /etc/caddy/Caddyfile — Caddy on the host in front of the systemd service
+# (alternative to the Nginx config in nginx-open-ru-bot.conf).
+# Replace bot.example.ru with your domain; Caddy obtains and renews the
+# certificate itself (ports 80 and 443 must be open and the A record set).
+# Caddy forwards the real Host and sets X-Forwarded-For / X-Forwarded-Proto.
+bot.example.ru {
+	encode zstd gzip
+
+	handle /hooks/* {
+		reverse_proxy 127.0.0.1:8800
+	}
+
+	handle {
+		reverse_proxy 127.0.0.1:8799 {
+			# SSE: stream events as they arrive.
+			flush_interval -1
+			header_up -Accept-Encoding
+		}
+	}
+}

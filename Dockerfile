@@ -1,5 +1,5 @@
-# OpenMausBot harness server — hosted/self-hosted tenant image, and the
-# OMB Cloud Pro home machine (docs/cloud-pro.md).
+# Open_Ru_bot server — self-hosted tenant image, and the Cloud home machine
+# (upstream OpenMausBot, docs/cloud-pro.md).
 #
 # Build the renderer + the self-contained server bundle, then ship only those
 # artifacts on a slim Node runtime. The runtime stage holds what changes
@@ -7,17 +7,23 @@
 # adds its engine CLIs before the app files, which change with every commit:
 # a code-only change rebuilds only the small app layers, so a pull downloads
 # only those. The server keeps binding 127.0.0.1 inside the container (the
-# loopback-trust invariant is the auth model); deploy/docker-compose.yml puts
-# Caddy in the same network namespace to terminate TLS and authentication at
-# the edge.
+# loopback-trust invariant is the auth model); compose.yaml and
+# deploy/docker-compose.yml put Caddy in its own container to terminate TLS
+# and authentication at the edge, and deploy/ubuntu/ runs the same image or a
+# systemd release behind Nginx.
 #
-#   docker build -t openmausbot .
-#   docker build --build-arg ENGINES="@anthropic-ai/claude-code @openai/codex" -t openmausbot .
+#   docker build -t openrubot .
+#   docker build --build-arg ENGINES="@anthropic-ai/claude-code @openai/codex" -t openrubot .
 #   docker build --target cloud-home -t omb-cloud-home .
-#   docker buildx build --platform linux/arm64 -t openmausbot .   # Raspberry Pi 4/5, ARM servers
+#   docker buildx build --platform linux/arm64 -t openrubot .   # Raspberry Pi 4/5, ARM servers
 #
-# HOME is the /data volume, so engine CLI logins (~/.claude, ~/.codex, ...) and OpenMausBot's own state (~/.openmausbot) persist across container
-# restarts.
+# The self-hosted server stage also ships Python 3.12 with the built-in MCP
+# connectors' dependencies (packages/mcp-connectors) and the connector sources
+# at /app/packages/mcp-connectors/src, so Russian service connectors work
+# without installing Python on the host.
+#
+# HOME is the /data volume, so engine CLI logins (~/.claude, ~/.codex, ...) and
+# Open_Ru_bot's own state (~/.openrubot) persist across container restarts.
 #
 # The bots' browsers, engines and shells leave exited processes for an init to
 # collect (docs/browser-packaging.md, "Process hygiene"). The server image
@@ -43,6 +49,21 @@ FROM node:24-bookworm-slim AS tunnel
 COPY scripts/prepare-cloudflared.mjs /stage/prepare-cloudflared.mjs
 RUN node /stage/prepare-cloudflared.mjs --current --root /stage \
  && cp /stage/dist-native/cloudflared/linux-*/cloudflared /cloudflared
+
+# Python 3.12 and the built-in MCP connectors (packages/mcp-connectors) for the
+# self-hosted server: each connector starts as `python3 -m openrubot_mcp.<service>`
+# (server/mcp-builtin-connectors.ts). Same Debian release as the Node runtime, so
+# the /usr/local tree copied into the server stage finds its libraries. Dependencies
+# come from the package's own pyproject.toml, never a second list to drift from it.
+FROM python:3.12-slim-bookworm AS mcp-python
+ENV PIP_NO_CACHE_DIR=1 \
+    PIP_DISABLE_PIP_VERSION_CHECK=1
+COPY packages/mcp-connectors/pyproject.toml packages/mcp-connectors/README.md /build/mcp-connectors/
+COPY packages/mcp-connectors/src /build/mcp-connectors/src
+RUN pip install --no-cache-dir /build/mcp-connectors \
+ && rm -rf /build/mcp-connectors \
+ && python3 -c "import fastmcp, httpx, mcp, pydantic, openrubot_mcp.runtime" \
+ && python3 --version | grep -q '^Python 3\.12\.'
 
 # The JavaScript build is the same for every CPU, so it runs once on the build
 # host's own; only the Data engine's native tree below follows the image's CPU.
@@ -131,7 +152,7 @@ RUN echo "agent-browser ${AGENT_BROWSER_VERSION}, Chrome for Testing ${CHROME_CA
 #  OMB_DUCKDB_DIR: the DuckDB binding tree the server requires (no node_modules here).
 ENV AGENT_BROWSER_EXECUTABLE_PATH=/opt/openmausbot-browser/chrome \
     OMB_DUCKDB_DIR=/app/duckdb \
-    OMB_DATA_DIR=/data/.openmausbot \
+    OMB_DATA_DIR=/data/.openrubot \
     OMB_STATIC_DIR=/app/dist \
     OMB_PORT=8799 \
     OMB_WEBHOOK_PORT=8800 \
@@ -259,6 +280,13 @@ RUN apt-get update \
 # Optional engine CLIs baked into the image (space-separated npm packages).
 ARG ENGINES=""
 RUN if [ -n "$ENGINES" ]; then HOME=/tmp/omb-build-home npm install -g --no-audit --no-fund $ENGINES && rm -rf /tmp/omb-build-home /tmp/node-compile-cache; fi
+# Python 3.12 with FastMCP for the built-in MCP connectors, beneath the app files.
+# The env at the bottom points the server at the connector sources and interpreter;
+# the build fails here if the interpreter or a dependency is missing.
+COPY --from=mcp-python /usr/local /usr/local
+COPY --chown=maus:maus packages/mcp-connectors/src ./packages/mcp-connectors/src
+RUN PYTHONPATH=/app/packages/mcp-connectors/src python3 -c "import fastmcp, httpx, mcp, pydantic, openrubot_mcp.runtime" \
+ && python3 --version | grep -q '^Python 3\.12\.'
 COPY --from=build --chown=maus:maus /src/dist-native/duckdb/target ./duckdb
 COPY --from=build --chown=maus:maus /src/dist-server ./dist-server
 COPY --from=build --chown=maus:maus /src/dist ./dist
@@ -269,11 +297,17 @@ RUN printf '#!/bin/sh\nexec node /app/dist-server/openmausbot.js "$@"\n' > /usr/
 # so the server tries the bots' sandbox at start (server/bot-box/detect.ts).
 # The installer's compose.box.yaml makes it required (OMB_BOT_BOX=required).
 # Not OMB_IMAGE, which .env uses for the image's own name.
+# OMB_MCP_CONNECTORS_SRC / OMB_MCP_PYTHON: packages/mcp-connectors/src and the
+# Python 3.12 interpreter, so built-in Russian service connectors start in-container.
 ENV HOME=/data \
     OMB_CLI_PREFIX="docker compose exec omb openmausbot" \
-    OMB_SERVER_IMAGE=1
+    OMB_SERVER_IMAGE=1 \
+    OMB_MCP_CONNECTORS_SRC=/app/packages/mcp-connectors/src \
+    OMB_MCP_PYTHON=python3
 VOLUME ["/data"]
 USER maus
+# `/api/health` answers {"app":"openmausbot"}; that app id is the server's internal
+# wire identifier, kept for compatibility and not the visible product name.
 HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=3 \
   CMD curl -sf http://127.0.0.1:8799/api/health | grep -q openmausbot || exit 1
 # The launcher runs dist-server/index.js and starts it again when it asks to

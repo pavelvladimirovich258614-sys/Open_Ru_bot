@@ -12,7 +12,8 @@ import { DATA_FORMAT } from "../server/data-format.ts";
 // Cloud home. A pull downloads every layer whose digest changed, and a layer's
 // digest changes when anything beneath it does.
 const dockerfile = readFileSync(new URL("../Dockerfile", import.meta.url), "utf8");
-const workflow = parse(readFileSync(new URL("../.github/workflows/docker.yml", import.meta.url), "utf8"));
+// The upstream publish workflow is kept under upstream-workflows in this fork; it still describes the shared Dockerfile.
+const workflow = parse(readFileSync(new URL("../.github/upstream-workflows/docker.yml", import.meta.url), "utf8"));
 
 interface Step { op: string; args: string }
 interface Stage { name: string; from: string; platform?: string; steps: Step[] }
@@ -157,6 +158,24 @@ describe("container images", () => {
     expect(last(home, "ENTRYPOINT")).toBe('["/usr/bin/tini", "-s", "--"]');
     expect(last(home, "HEALTHCHECK")).toContain("http://127.0.0.1:8080/api/health");
     expect(last(chain("runtime"), "ENV")).toMatch(/^AGENT_BROWSER_EXECUTABLE_PATH=\/opt\/openmausbot-browser\/chrome .*NODE_ENV=production$/);
+  });
+
+  it("ships Python 3.12 and the built-in MCP connectors in the self-hosted server image", () => {
+    const python = all.find(s => s.name === "mcp-python");
+    expect(python?.from).toMatch(/^python:3\.12-/);
+    expect(python!.steps.some(step => step.op === "RUN" && /pip install/.test(step.args) && step.args.includes("/build/mcp-connectors"))).toBe(true);
+    expect(python!.steps.some(step => step.op === "RUN" && /rm -rf \/build\/mcp-connectors/.test(step.args))).toBe(true);
+    const server = chain("server");
+    expect(server).toContainEqual({ op: "COPY", args: "--from=mcp-python /usr/local /usr/local" });
+    expect(server.find(step => step.op === "COPY" && step.args.includes("packages/mcp-connectors/src"))?.args).toMatch(/^--chown=maus:maus packages\/mcp-connectors\/src \.\/packages\/mcp-connectors\/src$/);
+    expect(server.some(step => step.op === "RUN" && step.args.includes("PYTHONPATH=/app/packages/mcp-connectors/src python3 -c"))).toBe(true);
+    const env = server.filter(step => step.op === "ENV").map(step => step.args).join(" ");
+    expect(env).toContain("OMB_MCP_CONNECTORS_SRC=/app/packages/mcp-connectors/src");
+    expect(env).toContain("OMB_MCP_PYTHON=python3");
+    // Data lives at ~/.openrubot inside the /data home volume, not the upstream folder.
+    const runtimeEnv = chain("runtime").filter(step => step.op === "ENV").map(step => step.args).join(" ");
+    expect(runtimeEnv).toContain("OMB_DATA_DIR=/data/.openrubot");
+    expect(runtimeEnv).not.toContain(".openmausbot");
   });
 
   it("hands the Cloud home's server every setting the image's ENV gives it", () => {
@@ -382,9 +401,10 @@ describe("container images", () => {
     for (const [file, caddyfile] of [["../compose.yaml", "../deploy/local/Caddyfile"], ["../deploy/docker-compose.yml", "../deploy/Caddyfile"]]) {
       const { services, volumes } = parse(readFileSync(new URL(file, import.meta.url), "utf8"));
       expect(services.caddy.network_mode, file).toBeUndefined();
-      // `OMB_PHONE_RELAY=1` in .env reaches the server, never Caddy.
-      expect(Object.keys(services.omb.environment), file).toContain("OMB_PHONE_RELAY");
-      expect(Object.keys(services.caddy.environment ?? {}), file).not.toContain("OMB_PHONE_RELAY");
+      // Server-only settings (the server name, public URL) reach the server container, never Caddy.
+      expect(Object.keys(services.omb.environment), file).toContain("OMB_SERVER_NAME");
+      expect(Object.keys(services.omb.environment), file).not.toContain("OMB_LICENSE_KEY");
+      expect(Object.keys(services.caddy.environment ?? {}), file).not.toContain("OMB_SERVER_NAME");
       expect(services.omb.ports, file).toBeUndefined();
       expect(services.caddy.ports.length, file).toBeGreaterThan(0);
       expect(services.omb.volumes, file).toContain("edge:/run/openmausbot");

@@ -1,0 +1,39 @@
+[Unit]
+Description=Open_Ru_bot server
+Documentation=https://github.com/pavelvladimirovich258614-sys/Open_Ru_bot
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+# The non-root service account and its home; data lives in OMB_DATA_DIR.
+User=openrubot
+Group=openrubot
+WorkingDirectory=/opt/open-rubot/current
+Environment=HOME=/var/lib/open-ru-bot
+Environment=OMB_DATA_DIR=/var/lib/open-ru-bot/data
+Environment=OMB_STATIC_DIR=/opt/open-rubot/current/dist
+Environment=OMB_SKILLS_DIR=/opt/open-rubot/current/skills
+# The server only listens on 127.0.0.1:8799 (web/API/SSE/WebSocket) and 127.0.0.1:8800 (webhooks).
+# Put Nginx or Caddy on the same host in front; never publish these ports.
+Environment=OMB_PORT=8799
+Environment=OMB_WEBHOOK_PORT=8800
+Environment=OMB_MCP_CONNECTORS_SRC=/opt/open-rubot/current/packages/mcp-connectors/src
+Environment=OMB_MCP_PYTHON=/opt/open-rubot/current/.venv/bin/python
+Environment=PATH=/opt/open-rubot/current/.venv/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+Environment=NODE_ENV=production
+# OMB_PUBLIC_URL, OMB_WEBHOOK_PUBLIC_URL, OMB_SERVER_NAME, OMB_SIGNIN_*, OMB_OFF_THE_GRID and
+# overrides live here (0640 root:openrubot). The leading "-" makes the file optional.
+EnvironmentFile=-/etc/open-rubot/server.env
+# install-systemd.sh replaces /usr/bin/node with the node binary it found (Node 24+).
+ExecStart=/usr/bin/node /opt/open-rubot/current/dist-server/server-launcher.js
+Restart=on-failure
+RestartSec=5
+# Exit code 78: the server asks the operator to choose a data recovery; do not restart-loop on it.
+RestartPreventExitStatus=78
+TimeoutStopSec=45
+KillMode=mixed
+LimitNOFILE=65536
+
+[Install]
+WantedBy=multi-user.target

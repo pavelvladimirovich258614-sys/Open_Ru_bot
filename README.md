@@ -86,6 +86,10 @@ node --test electron/updater.test.mjs
 
 Правила изолированной проверки сервера и бесед — в `docs/verification/README.md`. Никогда не проверяйте изменения на рабочей копии данных пользователя.
 
+## Развёртывание на сервере (Ubuntu 22.04/24.04)
+
+Сервер может работать круглосуточно на собственном VPS/VDS без Electron и без лицензионного ключа: **Docker Compose + Caddy** (`compose.yaml`, `deploy/docker-compose.yml`) или **systemd + Nginx** (`deploy/ubuntu/install-systemd.sh`, `backup.sh`, `restore.sh`, `update.sh` с откатом). Настольное приложение Windows подключается к такому серверу как клиент (режим Hybrid). Пошаговое руководство на русском с командами, портами, файрволом, резервным копированием и обновлением — в [`docs/deployment-ubuntu.md`](docs/deployment-ubuntu.md) и [wiki/Deployment.md](wiki/Deployment.md).
+
 ## Данные пользователя и переход со старой версии
 
 Каталог данных по умолчанию — `~/.openrubot`. При первом запуске новой версии, если каталог `~/.openrubot` ещё пуст, а рядом есть каталог предыдущей версии (`~/.openmausbot` или более старый `~/.opengrokbot`), сервер **копирует** его в `~/.openrubot`:
