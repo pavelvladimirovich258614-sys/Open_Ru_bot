@@ -29,18 +29,19 @@
 2. Имена инструментов и API-параметры (`schedule_routine`, `stage_skill`, `trigger_info` и т. п.), технические идентификаторы, имена сторонних моделей/продуктов, технические журналы разработчика.
 3. Промпты для модели (намеренно английские).
 4. `ALLOWED` в `server-lines.test.ts` (5 строк совместимости).
+5. Технический вывод CLI `openmausbot doctor` и `server/doctor/**` (заголовки и тексты проверок, `doctor/command.ts`, `headless/commands.ts`, логи `[doctor]`, отчёт `self-doctor` для `app_settings doctor`) — только английский: это CLI, серверные логи и текст-инструкция для модели («перескажи человеку своими словами»), в интерфейсе приложения он не показывается, а механизма локализации CLI в проекте нет (`serverLine` покрывает только строки, которые сервер пишет людям в приложение).
 
 ## 5. Кандидаты на следующий проход (не входили в шаг 3)
 
 Английские пользовательские строки вне текущих стражей, обнаруженные контрольным поиском:
 
-- `server/doctor/checks/*` — заголовки/тексты проверок (CLI doctor);
-- `server/host/access-requests.ts`, `server/host/share-notice.ts` — уведомления о доступе/шаринге;
+- `server/doctor/checks/*` — заголовки/тексты проверок (CLI doctor; оставлены английскими осознанно, см. п. 4.5);
 - `server/boat-sign-in.ts`, `server/boat-sign-in-host.ts` — HTML-страницы входа Boat;
-- `server/spend.ts` — уведомления о лимите расходов;
 - `server/drivers/*` — `title`/`warning` обновлений и предупреждений (Codex, Claude Code, Muse Code, WSL);
 - ошибки валидации (`RoutineRequestError` и аналогичные) — идут модели/в API, а не в UI;
 - пунктирный аудит `src/` и `electron/` (список `HARDCODED` в `words.test.ts`) перед этапом №12.
+
+Локализованы в проход 2026-12-21: `server/spend.ts` (`server.spend.*`), `server/host/access-requests.ts` (`server.access.*`) и `server/host/share-notice.ts` (`server.share.botShared*`, `server.common.anAdmin`).
 
 ## 6. Известные ограничения
 

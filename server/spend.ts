@@ -5,6 +5,7 @@ import { join } from "node:path";
 import { SPEND_LIMIT_REFUSAL } from "../shared/setting-fixes.ts";
 import type { AppConfig } from "./config.ts";
 import { entitled } from "./enterprise.ts";
+import { serverLine } from "./server-lines.ts";
 import { CAP_WARN_PERCENT, measure, monthKeyOf, noteUsage, periodEnd, resetUsageTotalsForTests, usageTotals } from "./usage-caps.ts";
 
 export interface SpendState {
@@ -114,9 +115,11 @@ export function resetSpendAlertsForTests(): void {
   unsavedMarks.clear();
 }
 
-export function spendAlertText(alert: SpendAlert, state: SpendState): { title: string; body: string } {
-  const spent = `$${state.spentUsd.toFixed(2)} of $${usd(state.monthlyUsd)} spent this month (${state.month})`;
+export function spendAlertText(alert: SpendAlert, state: SpendState, language?: string): { title: string; body: string } {
+  const spent = serverLine(language, "server.spend.spent", {
+    spent: `$${state.spentUsd.toFixed(2)}`, monthly: `$${usd(state.monthlyUsd)}`, month: state.month,
+  });
   return alert === "cap"
-    ? { title: "Monthly spend limit reached", body: `${spent}. New turns are refused until an admin raises the limit under Settings → Spending.` }
-    : { title: `Spend is at ${state.percent}% of the monthly limit`, body: `${spent}. New turns stop when the limit is reached.` };
+    ? { title: serverLine(language, "server.spend.capTitle"), body: serverLine(language, "server.spend.capBody", { spent }) }
+    : { title: serverLine(language, "server.spend.warnTitle", { percent: state.percent }), body: serverLine(language, "server.spend.warnBody", { spent }) };
 }

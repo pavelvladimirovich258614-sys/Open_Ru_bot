@@ -8,6 +8,8 @@ import { PASS, type RouteHandler } from "./table.ts";
 export interface UsageCapRouteDeps {
   view(): UsageCapView;
   botExists(botId: string): boolean;
+  /** When given, an instance cap is kept only for an AI provider instance that exists. */
+  instanceExists?(instanceId: string): boolean;
   save(caps: UsageCapsConfig): void;
 }
 
@@ -30,11 +32,14 @@ export function createUsageCapRoutes(deps: UsageCapRouteDeps): RouteHandler {
     res.setHeader("cache-control", "no-store");
     if (method === "GET") return void json(res, 200, deps.view());
     const parsed = usageCapsSchema.safeParse(await readBody(req, 65_536).catch(() => null));
-    if (!parsed.success) return void json(res, 400, { error: schemaIssue(parsed.error, "Send stops (unattended or everything), server and bots, each cap a number of dollars or tokens.") });
+    if (!parsed.success) return void json(res, 400, { error: schemaIssue(parsed.error, "Send stops (unattended or everything), server, bots and instances, each cap a number of dollars or tokens.") });
     const unknown = Object.keys(parsed.data.bots ?? {}).find((botId) => !deps.botExists(botId));
     if (unknown) return void json(res, 404, { error: `No such bot: ${unknown}` });
+    const unknownInstance = Object.keys(parsed.data.instances ?? {}).find((instanceId) => deps.instanceExists !== undefined && !deps.instanceExists(instanceId));
+    if (unknownInstance) return void json(res, 404, { error: `No such AI provider: ${unknownInstance}` });
     const bots = Object.fromEntries(Object.entries(parsed.data.bots ?? {}).map(([botId, limits]) => [botId, setLimits(limits)] as const).filter(([, limits]) => Object.keys(limits).length));
-    deps.save({ stops: parsed.data.stops ?? "unattended", server: setLimits(parsed.data.server), bots });
+    const instances = Object.fromEntries(Object.entries(parsed.data.instances ?? {}).map(([instanceId, limits]) => [instanceId, setLimits(limits)] as const).filter(([, limits]) => Object.keys(limits).length));
+    deps.save({ stops: parsed.data.stops ?? "unattended", server: setLimits(parsed.data.server), bots, ...(Object.keys(instances).length ? { instances } : {}) });
     json(res, 200, deps.view());
   };
 }

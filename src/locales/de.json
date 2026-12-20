@@ -340,6 +340,8 @@
   "server.usageCap.name.serverMonth": "das monatliche Nutzungslimit für alle Bots",
   "server.usageCap.name.botDay": "das tägliche Nutzungslimit von {bot}",
   "server.usageCap.name.botMonth": "das monatliche Nutzungslimit von {bot}",
+  "server.usageCap.name.instanceDay": "das tägliche Nutzungslimit von {provider}",
+  "server.usageCap.name.instanceMonth": "das monatliche Nutzungslimit von {provider}",
   "server.usageCap.refused": "Nicht gestartet: {cap} ({limit}) ist erreicht. Neue Arbeit startet nach {resets} von selbst wieder, oder früher, wenn der Inhaber das Limit unter Einstellungen → Ausgaben anhebt.",
   "server.usageCap.noticeTitle": "Nutzungslimit erreicht",
   "server.usageCap.noticeUnattended": "Unbeaufsichtigte Arbeit wird bis {resets} übersprungen: {cap} ({limit}) ist erreicht. Deine eigenen Nachrichten laufen weiter.",
@@ -5738,5 +5740,17 @@
   "server.teamSetup.deleteBotTitle": "@{name} löschen?",
   "server.teamSetup.applySetupTitleOne": "Einrichtung für {count} Bot anwenden?",
   "server.teamSetup.applySetupTitleMany": "Einrichtung für {count} Bots anwenden?",
-  "server.common.defaultModelChangeNew": "Standard-KI und -Modell: {model}"
+  "server.common.defaultModelChangeNew": "Standard-KI und -Modell: {model}",
+  "server.spend.spent": "{spent} von {monthly} in diesem Monat ausgegeben ({month})",
+  "server.spend.warnTitle": "Ausgaben bei {percent}% des Monatslimits",
+  "server.spend.warnBody": "{spent}. Neue Züge werden gestoppt, sobald das Limit erreicht ist.",
+  "server.spend.capTitle": "Monatliches Ausgabenlimit erreicht",
+  "server.spend.capBody": "{spent}. Neue Züge werden abgelehnt, bis ein Admin das Limit unter Einstellungen → Ausgaben erhöht.",
+  "server.common.anAdmin": "Ein Admin",
+  "server.share.botSharedTitle": "{bot} ist für dich freigegeben",
+  "server.share.botShared": "{name} hat {bot} mit dir geteilt.",
+  "server.access.requestTitle": "{name} möchte mit {bot} chatten",
+  "server.access.requestSubtitle": "{name} kann {bot} ansehen. „Erlauben“ lässt die Person mit dem Bot chatten und eigene Unterhaltungen beginnen.",
+  "server.access.allowedTitle": "Du kannst mit {bot} chatten",
+  "server.access.allowed": "{name} hat dich mit {bot} chatten lassen."
 }

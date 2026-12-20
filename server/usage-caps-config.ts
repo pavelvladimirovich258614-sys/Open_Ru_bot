@@ -21,6 +21,8 @@ export const usageCapsSchema = z.object({
   server: limitsSchema.optional(),
   /** Caps on one bot, by bot id. */
   bots: z.record(z.string().min(1).max(128), limitsSchema).optional(),
+  /** Caps on one AI provider instance, by instance id (such as `openai-compat-<id>`), counting every bot's turns on it. */
+  instances: z.record(z.string().min(1).max(128), limitsSchema).optional(),
 }).strict();
 
 export type CapLimits = z.output<typeof limitsSchema>;

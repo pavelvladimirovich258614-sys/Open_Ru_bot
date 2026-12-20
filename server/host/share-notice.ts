@@ -5,6 +5,7 @@ import { nameFromEmail } from "../../shared/bot-owner.ts";
 import type { TeamRole } from "../cloud-team.ts";
 import { personKey } from "../person-key.ts";
 import type { RequestAuth } from "../request-auth.ts";
+import { serverLine, type LineLanguage } from "../server-lines.ts";
 import type { BotRecord, Store } from "../store.ts";
 import type { Delivery } from "./person-inbox.ts";
 
@@ -15,6 +16,8 @@ export interface ShareNoticeDeps {
   profileName(email: string): string | undefined;
   store(): Pick<Store, "tasks">;
   inbox(): { deliver(person: string, delivery: Delivery): unknown };
+  /** The language a person reads the server's lines in. */
+  language: LineLanguage;
 }
 
 /** The members `after` lets use the bot who could not before: named one by one, never through "everyone", and never an
@@ -27,13 +30,18 @@ export function newlyShared(before: BotAccess, after: BotAccess, people: Readonl
 export function createShareNotice(deps: ShareNoticeDeps) {
   return (auth: RequestAuth, bot: BotRecord, before: BotAccess, after: BotAccess): void => {
     const by = auth.kind === "session" ? auth.session.email?.trim().toLowerCase() : undefined;
-    const name = by ? deps.profileName(by)?.trim() || nameFromEmail(by) : "An admin";
+    const byName = by ? deps.profileName(by)?.trim() || nameFromEmail(by) : undefined;
     const main = deps.store().tasks(bot.id).filter((task) => !task.routineRunId).sort((a, b) => a.createdAt - b.createdAt)[0];
     for (const email of newlyShared(before, after, deps.people())) {
       if (email === by) continue;
-      deps.inbox().deliver(personKey({ id: "", email }), {
+      const person = personKey({ id: "", email });
+      const language = deps.language(person);
+      const name = byName ?? serverLine(language, "server.common.anAdmin");
+      deps.inbox().deliver(person, {
         kind: "notice", reason: "shared", from: { name, ...(by ? { email: by } : {}) }, ...(main ? { origin: { botId: bot.id, threadId: main.threadId } } : {}),
-        text: `${name} shared ${bot.name} with you.`, title: `${bot.name} is shared with you`, notify: "done",
+        text: serverLine(language, "server.share.botShared", { name, bot: bot.name }),
+        title: serverLine(language, "server.share.botSharedTitle", { bot: bot.name }),
+        notify: "done",
       });
     }
   };

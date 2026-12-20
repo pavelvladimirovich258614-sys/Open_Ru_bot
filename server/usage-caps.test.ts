@@ -35,6 +35,37 @@ describe("what has been used", () => {
     expect(capTokens({ input: 100, output: 7, cachedInput: 400 })).toBe(7);
   });
 
+  it("adds up the UTC day and month for each AI provider instance, and counts a row without an instance only for the server and its bot", async () => {
+    appendUsage(dataDir, row("2026-09-15T07:00:00.000Z", "a", 1, 1_000, 0));
+    await flushUsageLedger(dataDir);
+    const full = row("2026-09-15T07:30:00.000Z", "a", 2, 2_000, 0);
+    const legacy = { at: full.at, botId: full.botId, botName: full.botName, threadId: full.threadId, driverKind: full.driverKind, model: full.model, input: full.input, output: full.output, costUsd: full.costUsd, trigger: full.trigger };
+    appendFileSync(usageFileFor(dataDir, now), JSON.stringify(legacy) + "\n");
+    appendUsage(dataDir, { ...row("2026-09-15T08:00:00.000Z", "a", 0.5, 1_000, 0), instanceId: "claude" });
+    appendUsage(dataDir, { ...row("2026-09-15T09:00:00.000Z", "b", 3, 4_000, 1_000, 1_000), instanceId: "openai-compat-x" });
+    await flushUsageLedger(dataDir);
+    const totals = usageTotals(dataDir, now);
+    expect(totals.server.day).toEqual({ usd: 6.5, tokens: 8_000 });
+    expect(totals.bots.get("a")).toEqual({ month: { usd: 3.5, tokens: 4_000 }, day: { usd: 3.5, tokens: 4_000 } });
+    expect(totals.bots.get("b")).toEqual({ month: { usd: 3, tokens: 4_000 }, day: { usd: 3, tokens: 4_000 } });
+    expect(totals.instances.get("claude")).toEqual({ month: { usd: 1.5, tokens: 2_000 }, day: { usd: 1.5, tokens: 2_000 } });
+    expect(totals.instances.get("openai-compat-x")).toEqual({ month: { usd: 3, tokens: 4_000 }, day: { usd: 3, tokens: 4_000 } });
+    expect([...totals.instances.keys()].sort()).toEqual(["claude", "openai-compat-x"]);
+  });
+
+  it("counts a just-booked turn for its AI provider instance before the row lands, and a row without an instance id still counts", async () => {
+    const booked = { ...row("2026-09-15T11:59:00.000Z", "a", 0.25), instanceId: "claude" };
+    noteUsage(dataDir, booked, appendUsage(dataDir, booked));
+    const plain = row("2026-09-15T11:59:30.000Z", "a", 0.5);
+    const legacy = { at: plain.at, threadId: plain.threadId, botId: plain.botId, model: plain.model, costUsd: plain.costUsd, input: plain.input, output: plain.output };
+    noteUsage(dataDir, legacy, new Promise<boolean>(() => {}));
+    await flushUsageLedger(dataDir);
+    await Promise.resolve();
+    const totals = usageTotals(dataDir, now);
+    expect(totals.instances.get("claude")).toEqual({ month: { usd: 0.25, tokens: 1_500 }, day: { usd: 0.25, tokens: 1_500 } });
+    expect(totals.server.day).toEqual({ usd: 0.75, tokens: 3_000 });
+  });
+
   it("counts a turn that was just booked before its row reaches the file, and starts from zero when the period rolls over", async () => {
     expect(usageTotals(dataDir, now).server.day).toEqual({ usd: 0, tokens: 0 });
     const booked = row("2026-09-15T11:59:00.000Z", "a", 0.25);
@@ -113,6 +144,37 @@ describe("what has been used", () => {
     expect(reachedCap({ bots: { a: { dailyTokens: 8_000 } } }, dataDir, { botId: "a", personWaiting: false }, now, NO_ENV)).toMatchObject({ id: "bot:a:day:tokens", periodKey: "2026-09-15" });
   });
 
+  it("measures per-provider caps, for all instances or just the one a bot runs on", async () => {
+    appendUsage(dataDir, row("2026-09-15T08:00:00.000Z", "a", 4, 8_000, 0));
+    appendUsage(dataDir, { ...row("2026-09-15T09:00:00.000Z", "b", 1, 1_000, 0), instanceId: "openai-compat-x" });
+    await flushUsageLedger(dataDir);
+    const caps = {
+      server: { monthlyUsd: 100 }, bots: { a: { dailyTokens: 100_000 } },
+      instances: { claude: { dailyUsd: 3 }, "openai-compat-x": { monthlyUsd: 2, dailyTokens: 500 } },
+    };
+    expect(capStates(caps, dataDir, now, NO_ENV).map((state) => [state.id, state.scope, state.botId, state.instanceId, state.used, state.reached])).toEqual([
+      ["server:month:usd", "server", undefined, undefined, 5, false],
+      ["bot:a:day:tokens", "bot", "a", undefined, 8_000, false],
+      ["instance:claude:day:usd", "instance", undefined, "claude", 4, true],
+      ["instance:openai-compat-x:month:usd", "instance", undefined, "openai-compat-x", 1, false],
+      ["instance:openai-compat-x:day:tokens", "instance", undefined, "openai-compat-x", 1_000, true],
+    ]);
+    expect(capStates(caps, dataDir, now, NO_ENV, "a", "claude").map((state) => state.id)).toEqual(["server:month:usd", "bot:a:day:tokens", "instance:claude:day:usd"]);
+    expect(capStates(caps, dataDir, now, NO_ENV, "b", "openai-compat-x").map((state) => state.id)).toEqual(["server:month:usd", "instance:openai-compat-x:month:usd", "instance:openai-compat-x:day:tokens"]);
+    expect(capStates(caps, dataDir, now, NO_ENV, "a").map((state) => state.id)).toEqual(["server:month:usd", "bot:a:day:tokens"]);
+    expect(capStates(caps, dataDir, now, NO_ENV, "a", "openai-compat-x").map((state) => state.id)).toEqual(["server:month:usd", "bot:a:day:tokens", "instance:openai-compat-x:month:usd", "instance:openai-compat-x:day:tokens"]);
+    // A bot's provider cap stops that bot on that provider, not a bot on another provider or work with no provider given.
+    expect(reachedCap({ instances: { claude: { dailyUsd: 3 } } }, dataDir, { botId: "a", instanceId: "claude", personWaiting: false }, now, NO_ENV))
+      .toMatchObject({ id: "instance:claude:day:usd", scope: "instance", instanceId: "claude", resetsAt: Date.parse("2026-09-16T00:00:00Z") });
+    expect(reachedCap({ instances: { claude: { dailyUsd: 3 } } }, dataDir, { botId: "b", instanceId: "openai-compat-x", personWaiting: false }, now, NO_ENV)).toBeNull();
+    expect(reachedCap({ instances: { claude: { dailyUsd: 3 } } }, dataDir, { botId: "a", personWaiting: false }, now, NO_ENV)).toBeNull();
+    expect(reachedCap({ instances: { claude: { dailyUsd: 3 } } }, dataDir, { personWaiting: false }, now, NO_ENV)).toBeNull();
+    // A person's own message still runs on a provider cap unless everything is stopped.
+    expect(reachedCap({ instances: { claude: { dailyUsd: 3 } } }, dataDir, { botId: "a", instanceId: "claude", personWaiting: true }, now, NO_ENV)).toBeNull();
+    expect(reachedCap({ stops: "everything", instances: { claude: { dailyUsd: 3 } } }, dataDir, { botId: "a", instanceId: "claude", personWaiting: true }, now, NO_ENV))
+      .toMatchObject({ id: "instance:claude:day:usd" });
+  });
+
   it("stops a person's own message only when the owner chose everything", async () => {
     appendUsage(dataDir, row("2026-09-15T08:00:00.000Z", "a", 4));
     await flushUsageLedger(dataDir);
@@ -131,14 +193,14 @@ describe("caps from the environment", () => {
     const env = { OMB_USAGE_CAP_DAILY_USD: "5", OMB_USAGE_CAP_MONTHLY_TOKENS: "2000000", OMB_USAGE_CAP_DAILY_TOKENS: "1.5", OMB_USAGE_CAP_MONTHLY_USD: "lots", OMB_USAGE_CAP_STOPS: "Everything" };
     expect(capsFromEnv(env)).toEqual({ stops: "everything", server: { dailyUsd: 5, monthlyTokens: 2_000_000 } });
     expect(capsFromEnv({})).toEqual({ server: {} });
-    expect(effectiveCaps({ stops: "unattended", server: { dailyUsd: 1, monthlyUsd: 30 }, bots: { a: { dailyUsd: 2 } } }, env))
-      .toEqual({ stops: "everything", server: { dailyUsd: 5, monthlyUsd: 30, monthlyTokens: 2_000_000 }, bots: { a: { dailyUsd: 2 } } });
-    expect(effectiveCaps(undefined, {})).toEqual({ stops: "unattended", server: {}, bots: {} });
+    expect(effectiveCaps({ stops: "unattended", server: { dailyUsd: 1, monthlyUsd: 30 }, bots: { a: { dailyUsd: 2 } }, instances: { claude: { dailyTokens: 100 } } }, env))
+      .toEqual({ stops: "everything", server: { dailyUsd: 5, monthlyUsd: 30, monthlyTokens: 2_000_000 }, bots: { a: { dailyUsd: 2 } }, instances: { claude: { dailyTokens: 100 } } });
+    expect(effectiveCaps(undefined, {})).toEqual({ stops: "unattended", server: {}, bots: {}, instances: {} });
   });
 
   it("accepts only the documented shape in config.json", () => {
-    expect(usageCapsSchema.safeParse({ stops: "everything", server: { dailyUsd: 2.5, monthlyTokens: 1_000 }, bots: { b1: { dailyTokens: 5 } } }).success).toBe(true);
-    for (const bad of [{ stops: "nothing" }, { server: { dailyUsd: -1 } }, { server: { dailyTokens: 1.5 } }, { server: { weeklyUsd: 1 } }, { bots: { b1: { dailyUsd: "5" } } }]) {
+    expect(usageCapsSchema.safeParse({ stops: "everything", server: { dailyUsd: 2.5, monthlyTokens: 1_000 }, bots: { b1: { dailyTokens: 5 } }, instances: { "openai-compat-1": { monthlyUsd: 10 } } }).success).toBe(true);
+    for (const bad of [{ stops: "nothing" }, { server: { dailyUsd: -1 } }, { server: { dailyTokens: 1.5 } }, { server: { weeklyUsd: 1 } }, { bots: { b1: { dailyUsd: "5" } } }, { instances: { "": { dailyUsd: 1 } } }, { instances: { a: { dailyUsd: -1 } } }]) {
       expect(usageCapsSchema.safeParse(bad).success, JSON.stringify(bad)).toBe(false);
     }
   });

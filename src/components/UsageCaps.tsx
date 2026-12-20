@@ -14,8 +14,9 @@ export type CapLimits = Partial<Record<CapField, number>>;
 
 export interface CapState {
   id: string;
-  scope: "server" | "bot";
+  scope: "server" | "bot" | "instance";
   botId?: string;
+  instanceId?: string;
   period: "day" | "month";
   unit: "usd" | "tokens";
   limit: number;
@@ -34,6 +35,8 @@ export interface UsageCapView {
   /** The saved caps; `env.values` holds what the environment sets, which wins field by field. */
   server: CapLimits;
   bots: Record<string, CapLimits>;
+  /** Caps on one AI provider instance, by instance id. */
+  instances?: Record<string, CapLimits>;
   env: { stops: boolean; server: CapField[]; values?: { server: CapLimits } };
   caps: CapState[];
 }
@@ -113,47 +116,54 @@ const serverInForce = (view: UsageCapView): CapLimits => ({ ...view.server, ...v
 
 /** What a save sends: the owner's own values, never one the environment holds. A greyed field keeps what config.json
  * has, and the choice of what a cap stops keeps the saved one while the environment makes it. */
-export function capsToSave(view: UsageCapView, stops: UsageCapView["stops"], server: CapLimits, bots: Record<string, CapLimits>): { stops: UsageCapView["stops"]; server: CapLimits; bots: Record<string, CapLimits> } {
+export function capsToSave(view: UsageCapView, stops: UsageCapView["stops"], server: CapLimits, bots: Record<string, CapLimits>, instances: Record<string, CapLimits> = {}): { stops: UsageCapView["stops"]; server: CapLimits; bots: Record<string, CapLimits>; instances: Record<string, CapLimits> } {
   const own: CapLimits = { ...server };
   for (const field of view.env.server) {
     const saved = view.server[field];
     if (saved === undefined) delete own[field];
     else own[field] = saved;
   }
-  return { stops: view.env.stops ? view.savedStops ?? "unattended" : stops, server: own, bots };
+  return { stops: view.env.stops ? view.savedStops ?? "unattended" : stops, server: own, bots, instances };
 }
 
 const botRows = (view: UsageCapView) => Object.entries(view.bots).map(([botId, limits]) => ({ botId, draft: draftOf(limits) }));
+const instanceRows = (view: UsageCapView) => Object.entries(view.instances ?? {}).map(([instanceId, limits]) => ({ instanceId, draft: draftOf(limits) }));
 
 function CapsForm({ view, onSaved }: { view: UsageCapView; onSaved?: () => void }) {
   const storeBots = useStoreSelector((s) => s.bots);
+  const storeInstances = useStoreSelector((s) => s.instances);
   const [stops, setStops] = useState(view.stops);
   const [server, setServer] = useState(() => draftOf(serverInForce(view)));
   const [bots, setBots] = useState(() => botRows(view));
+  const [instances, setInstances] = useState(() => instanceRows(view));
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const saved = JSON.stringify([view.stops, view.server, view.bots, view.env]);
+  const saved = JSON.stringify([view.stops, view.server, view.bots, view.instances ?? {}, view.env]);
   useEffect(() => {
     setStops(view.stops);
     setServer(draftOf(serverInForce(view)));
     setBots(botRows(view));
+    setInstances(instanceRows(view));
   }, [saved]);
 
   const botName = (botId: string | undefined) => storeBots?.find((bot) => bot.id === botId)?.name ?? t("usage.caps.goneBot");
+  const instanceName = (instanceId: string | undefined) => (storeInstances ?? []).find((instance) => instance.instanceId === instanceId)?.displayName || instanceId || "";
   const free = (storeBots ?? []).filter((bot) => !bot.hidden && !bots.some((row) => row.botId === bot.id));
+  const freeInstances = (storeInstances ?? []).filter((instance) => !instances.some((row) => row.instanceId === instance.instanceId));
 
   const save = async () => {
     if (saving) return;
     const serverLimits = limitsOf(server);
     const botLimits = bots.map((row) => [row.botId, limitsOf(row.draft)] as const);
-    if (!serverLimits || botLimits.some(([, limits]) => !limits)) {
+    const instanceLimits = instances.map((row) => [row.instanceId, limitsOf(row.draft)] as const);
+    if (!serverLimits || botLimits.some(([, limits]) => !limits) || instanceLimits.some(([, limits]) => !limits)) {
       setError(t("usage.caps.invalid"));
       return;
     }
     setSaving(true);
     setError(null);
     try {
-      await api("/api/usage/caps", { method: "PUT", body: JSON.stringify(capsToSave(view, stops, serverLimits, Object.fromEntries(botLimits) as Record<string, CapLimits>)) });
+      await api("/api/usage/caps", { method: "PUT", body: JSON.stringify(capsToSave(view, stops, serverLimits, Object.fromEntries(botLimits) as Record<string, CapLimits>, Object.fromEntries(instanceLimits) as Record<string, CapLimits>)) });
       onSaved?.();
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : String(cause));
@@ -166,7 +176,9 @@ function CapsForm({ view, onSaved }: { view: UsageCapView; onSaved?: () => void 
     <Card title={t("usage.caps.title")} subtitle={t("usage.caps.subtitle")}>
       {view.caps.length ? (
         <ul className="mb-4 flex flex-col gap-3">
-          {view.caps.map((cap) => <CapUse key={cap.id} cap={cap} name={cap.scope === "server" ? t("usage.caps.server") : botName(cap.botId)} />)}
+          {view.caps.map((cap) => (
+            <CapUse key={cap.id} cap={cap} name={cap.scope === "server" ? t("usage.caps.server") : cap.scope === "instance" ? instanceName(cap.instanceId) : botName(cap.botId)} />
+          ))}
         </ul>
       ) : <p className="mb-4 text-[13px] text-ink-secondary">{t("usage.caps.none")}</p>}
       <form className="flex flex-col gap-4" onSubmit={(event) => { event.preventDefault(); void save(); }}>
@@ -182,6 +194,18 @@ function CapsForm({ view, onSaved }: { view: UsageCapView; onSaved?: () => void 
           <LimitInputs who={t("usage.caps.server")} draft={server} locked={view.env.server} disabled={saving} onChange={(field, value) => setServer((current) => ({ ...current, [field]: value }))} />
           {(view.env.server.length > 0 || view.env.stops) && <p className="mt-1 text-[12px] text-ink-secondary">{t("usage.caps.fromEnv")}</p>}
         </div>
+        {instances.map((row) => (
+          <div key={row.instanceId}>
+            <div className="mb-1.5 flex items-center gap-2 text-[13px] text-ink">
+              {instanceName(row.instanceId)}
+              <span className="text-[11px] text-ink-tertiary">{t("usage.caps.providerTag")}</span>
+              <button type="button" onClick={() => setInstances((current) => current.filter((other) => other.instanceId !== row.instanceId))} aria-label={t("usage.caps.removeInstance", { instance: instanceName(row.instanceId) })} disabled={saving}
+                className="rounded-md p-1 text-ink-secondary hover:bg-control hover:text-danger disabled:opacity-50"><Trash2 size={13} /></button>
+            </div>
+            <LimitInputs who={instanceName(row.instanceId)} draft={row.draft} disabled={saving}
+              onChange={(field, value) => setInstances((current) => current.map((other) => (other.instanceId === row.instanceId ? { ...other, draft: { ...other.draft, [field]: value } } : other)))} />
+          </div>
+        ))}
         {bots.map((row) => (
           <div key={row.botId}>
             <div className="mb-1.5 flex items-center gap-2 text-[13px] text-ink">
@@ -194,6 +218,15 @@ function CapsForm({ view, onSaved }: { view: UsageCapView; onSaved?: () => void 
           </div>
         ))}
         <div className="flex flex-wrap items-center gap-2">
+          {freeInstances.length > 0 && (
+            <label className="flex items-center gap-1.5 text-[12px] text-ink-secondary">
+              <Plus size={13} />
+              <Select size="sm" value="" onChange={(event) => { const instanceId = event.target.value; if (instanceId) setInstances((current) => [...current, { instanceId, draft: draftOf(undefined) }]); }} disabled={saving} aria-label={t("usage.caps.addInstance")}>
+                <option value="">{t("usage.caps.addInstance")}</option>
+                {freeInstances.map((instance) => <option key={instance.instanceId} value={instance.instanceId}>{instance.displayName || instance.instanceId}</option>)}
+              </Select>
+            </label>
+          )}
           {free.length > 0 && (
             <label className="flex items-center gap-1.5 text-[12px] text-ink-secondary">
               <Plus size={13} />
@@ -209,6 +242,7 @@ function CapsForm({ view, onSaved }: { view: UsageCapView; onSaved?: () => void 
         </div>
       </form>
       <p className="mt-2 text-[12px] leading-relaxed text-ink-secondary">{t("usage.caps.hint")}</p>
+      <p data-testid="usage-caps-accuracy" className="mt-1 text-[12px] leading-relaxed text-ink-secondary">{t("usage.caps.accuracy")}</p>
       {error && <p role="alert" className="mt-2 text-[12px] text-danger">{error}</p>}
     </Card>
   );

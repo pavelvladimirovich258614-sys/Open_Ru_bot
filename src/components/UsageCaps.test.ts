@@ -6,7 +6,7 @@ import { capsToSave, capTone, limitsOf, UsageCapsCard, type CapState, type Usage
 
 vi.mock("@/state/store", async (importOriginal) => ({
   ...await importOriginal<typeof import("@/state/store")>(),
-  useStore: () => ({ state: { bots: [{ id: "b1", name: "Ada" }, { id: "b2", name: "Bo" }, { id: "b3", name: "Hidden", hidden: true }] }, dispatch: () => {} }),
+  useStore: () => ({ state: { bots: [{ id: "b1", name: "Ada" }, { id: "b2", name: "Bo" }, { id: "b3", name: "Hidden", hidden: true }], instances: [{ instanceId: "claude", displayName: "Claude" }, { instanceId: "openai-compat-1", displayName: "My Proxy" }] }, dispatch: () => {} }),
 }));
 
 const cap = (more: Partial<CapState>): CapState => ({ id: "server:day:usd", scope: "server", period: "day", unit: "usd", limit: 10, used: 2, percent: 20, warn: false, reached: false, resetsAt: Date.parse("2026-09-16T00:00:00Z"), ...more });
@@ -72,8 +72,35 @@ describe("the usage caps card", () => {
     expect(markup).toMatch(/<input[^>]*aria-label="All bots together: Per month \(USD\)" class[^>]*value="30"\/>/);
     // The form holds 2 and 500 from the environment and the owner typed 40 per month: only 40 is theirs to save.
     expect(capsToSave(locked, "everything", { dailyUsd: 2, dailyTokens: 500, monthlyUsd: 40 }, { b1: { dailyUsd: 1 } }))
-      .toEqual({ stops: "unattended", server: { dailyUsd: 4, monthlyUsd: 40 }, bots: { b1: { dailyUsd: 1 } } });
-    expect(capsToSave(view(), "everything", { dailyUsd: 2 }, {})).toEqual({ stops: "everything", server: { dailyUsd: 2 }, bots: {} });
+      .toEqual({ stops: "unattended", server: { dailyUsd: 4, monthlyUsd: 40 }, bots: { b1: { dailyUsd: 1 } }, instances: {} });
+    expect(capsToSave(view(), "everything", { dailyUsd: 2 }, {})).toEqual({ stops: "everything", server: { dailyUsd: 2 }, bots: {}, instances: {} });
+    expect(capsToSave(view(), "unattended", {}, {}, { claude: { dailyUsd: 3 } })).toEqual({ stops: "unattended", server: {}, bots: {}, instances: { claude: { dailyUsd: 3 } } });
+  });
+
+  it("shows caps and inputs for AI provider instances, by display name or the instance id", () => {
+    const markup = render(view({
+      instances: { claude: { dailyUsd: 5 }, "openai-compat-gone": { monthlyTokens: 1_000 } },
+      caps: [
+        cap({ id: "instance:claude:day:usd", scope: "instance", instanceId: "claude", limit: 5, used: 6, percent: 120, warn: true, reached: true }),
+        cap({ id: "instance:openai-compat-gone:month:tokens", scope: "instance", instanceId: "openai-compat-gone", period: "month", unit: "tokens", limit: 1_000, used: 500, percent: 50 }),
+      ],
+    }));
+    expect(markup).toContain("Claude, today");
+    expect(markup).toContain("$6.00 of $5.00 (120%)");
+    expect(markup).toContain("openai-compat-gone, this month");
+    expect(markup).toContain("AI provider");
+    expect(markup).toContain("Add a cap for an AI provider");
+    expect(markup).toContain(">My Proxy</option>");
+    expect(markup).not.toContain('<option value="claude"');
+    expect(markup).toMatch(/<input[^>]*aria-label="Claude: Per day \(USD\)"[^>]*value="5"\/>/);
+    expect(markup).toMatch(/<input[^>]*aria-label="openai-compat-gone: Per month \(tokens\)"[^>]*value="1000"\/>/);
+  });
+
+  it("states how accurate the limits are: dollars are estimates, tokens count fresh input and output, and the crossing turn finishes", () => {
+    const markup = render(view());
+    expect(markup).toContain("Dollar limits are estimates from the usage ledger and model prices");
+    expect(markup).toContain("Token limits count fresh input plus output");
+    expect(markup).toContain("Caps are checked before a turn starts, so the turn that crosses a limit finishes and may go slightly over it");
   });
 
   it("reads a row of inputs as caps: empty and 0 are no cap, dollars may be fractions, tokens are whole", () => {

@@ -20,6 +20,8 @@ export interface UsageCapView {
   /** The saved caps, as `config.json` holds them. */
   server: CapLimits;
   bots: Record<string, CapLimits>;
+  /** Saved caps on one AI provider instance, by instance id. */
+  instances: Record<string, CapLimits>;
   /** Fields the environment sets: they win over the saved ones and cannot be changed here. `values` is what it sets. */
   env: { stops: boolean; server: Array<keyof CapLimits>; values: { stops?: CapStops; server: CapLimits } };
   /** Every cap in force with its use now. */
@@ -62,6 +64,8 @@ const NAME: Record<`${CapState["scope"]}:${CapState["period"]}`, { line: ServerL
   "server:month": { line: "server.usageCap.name.serverMonth", part: "routines.server.part.capServerMonth" },
   "bot:day": { line: "server.usageCap.name.botDay", part: "routines.server.part.capBotDay" },
   "bot:month": { line: "server.usageCap.name.botMonth", part: "routines.server.part.capBotMonth" },
+  "instance:day": { line: "server.usageCap.name.instanceDay", part: "routines.server.part.capInstanceDay" },
+  "instance:month": { line: "server.usageCap.name.instanceMonth", part: "routines.server.part.capInstanceMonth" },
 };
 
 export const capAmount = (unit: CapState["unit"], value: number): string =>
@@ -76,6 +80,10 @@ export function createUsageCapGate(deps: {
   dataDir: string;
   caps(): UsageCapsConfig | undefined;
   botName(botId: string): string | undefined;
+  /** The AI provider instance a bot runs on now: its cap is one of the caps that count the bot's work. */
+  instanceOf?(botId: string): string | undefined;
+  /** What the lines call that provider instance; the instance id when absent. */
+  instanceName?(instanceId: string): string | undefined;
   /** One notice to the owner, in the notifications list: never a card. `aboutBotId` is the bot whose work met the cap. */
   notice(aboutBotId: string | undefined, title: string, body: string): void;
   log(line: string): void;
@@ -108,7 +116,10 @@ export function createUsageCapGate(deps: {
   };
 
   const nameOf = (state: CapState, language?: string) =>
-    serverLine(language, NAME[`${state.scope}:${state.period}`].line, { bot: deps.botName(state.botId ?? "") ?? "" });
+    serverLine(language, NAME[`${state.scope}:${state.period}`].line, {
+      bot: deps.botName(state.botId ?? "") ?? "",
+      provider: state.instanceId ? deps.instanceName?.(state.instanceId) || state.instanceId : "",
+    });
   const refusedWords = (state: CapState, language?: string) => serverLine(language, "server.usageCap.refused",
     { cap: nameOf(state, language), limit: capAmount(state.unit, state.limit), resets: capResets(state.resetsAt) });
 
@@ -139,7 +150,8 @@ export function createUsageCapGate(deps: {
   };
 
   const blocking = (botId: string | undefined, personWaiting: boolean): CapState | null => {
-    const state = reachedCap(deps.caps(), deps.dataDir, { ...(botId ? { botId } : {}), personWaiting }, now(), env);
+    const instanceId = botId ? deps.instanceOf?.(botId) : undefined;
+    const state = reachedCap(deps.caps(), deps.dataDir, { ...(botId ? { botId } : {}), ...(instanceId ? { instanceId } : {}), personWaiting }, now(), env);
     if (state) announce(state, botId);
     return state;
   };
@@ -174,13 +186,13 @@ export function createUsageCapGate(deps: {
         + `Work like this starts again by itself after ${capResets(state.resetsAt)}. Say that in one line and stop. Do not retry, and do not hand this to another bot to work around the cap.`;
     },
     booked(botId) {
-      for (const state of capStates(deps.caps(), deps.dataDir, now(), env, botId)) announce(state, botId);
+      for (const state of capStates(deps.caps(), deps.dataDir, now(), env, botId, deps.instanceOf?.(botId))) announce(state, botId);
     },
     view() {
       const saved = deps.caps();
       const fromEnv = capsFromEnv(env);
       return {
-        stops: effectiveCaps(saved, env).stops, savedStops: saved?.stops ?? "unattended", server: saved?.server ?? {}, bots: saved?.bots ?? {},
+        stops: effectiveCaps(saved, env).stops, savedStops: saved?.stops ?? "unattended", server: saved?.server ?? {}, bots: saved?.bots ?? {}, instances: saved?.instances ?? {},
         env: { stops: fromEnv.stops !== undefined, server: CAP_FIELDS.map(({ field }) => field).filter((field) => fromEnv.server[field] !== undefined), values: fromEnv },
         caps: capStates(saved, deps.dataDir, now(), env),
       };

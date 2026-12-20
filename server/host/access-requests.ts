@@ -13,6 +13,7 @@ import type { CloudTeam, TeamRole } from "../cloud-team.ts";
 import { personKey } from "../person-key.ts";
 import type { RequestAuth } from "../request-auth.ts";
 import { PASS, type RouteHandler } from "../routes/table.ts";
+import { serverLine, type LineLanguage } from "../server-lines.ts";
 import type { BotRecord, Store } from "../store.ts";
 import { userError } from "../user-errors.ts";
 import type { Delivery } from "./person-inbox.ts";
@@ -27,6 +28,8 @@ export interface AccessRequestDeps {
   people(): ReadonlyArray<{ email: string; role: TeamRole }>;
   /** The name a member chose, when they chose one. */
   profileName(email: string): string | undefined;
+  /** The language a person reads the server's lines in. */
+  language: LineLanguage;
   /** Every person's inbox, made after this host. */
   inbox(): {
     deliver(person: string, delivery: Delivery): { threadId: string } | null;
@@ -76,15 +79,19 @@ export function createAccessRequests(deps: AccessRequestDeps) {
     const asked = openAsks(bot, email);
     if (asked.length) return json(res, 200, { asked: asked.map(({ person }) => ({ email: person.email, name: nameOf(person.email) })) });
     const name = nameOf(email);
-    const card: OptionCardData = {
-      title: `${name} asks to chat with ${bot.name}`,
-      subtitle: `${name} can view ${bot.name}. Allow lets them chat with it and start their own conversations.`,
-      options: [...ACCESS_REQUEST_OPTIONS], fixedOptions: true, requestType: "question",
-      accessRequest: { botId: bot.id, botName: bot.name, email, name },
-    };
-    const reached = deciders(bot).filter((person) => deps.inbox().deliver(personKeyOf(person.email), {
-      kind: "ask", from: { name, email }, text: card.subtitle, title: card.title, notify: "question", card: { ...card, requestId: `access-${randomUUID()}` },
-    }));
+    const reached = deciders(bot).filter((person) => {
+      const language = deps.language(personKeyOf(person.email));
+      const title = serverLine(language, "server.access.requestTitle", { name, bot: bot.name });
+      const subtitle = serverLine(language, "server.access.requestSubtitle", { name, bot: bot.name });
+      const card: OptionCardData = {
+        title, subtitle,
+        options: [...ACCESS_REQUEST_OPTIONS], fixedOptions: true, requestType: "question",
+        accessRequest: { botId: bot.id, botName: bot.name, email, name },
+      };
+      return deps.inbox().deliver(personKeyOf(person.email), {
+        kind: "ask", from: { name, email }, text: subtitle, title, notify: "question", card: { ...card, requestId: `access-${randomUUID()}` },
+      });
+    });
     if (!reached.length) return json(res, 409, { error: `Nobody who can let you in has an inbox here yet. Ask an admin of ${deps.team.name}.` });
     return json(res, 201, { asked: reached.map((person) => ({ email: person.email, name: nameOf(person.email) })) });
   };
@@ -107,9 +114,12 @@ export function createAccessRequests(deps: AccessRequestDeps) {
       const after = raised ? { everyone: access.everyone, people: { ...access.people, [ask.email]: "chat" as const } } : access;
       if (raised) deps.writeAccess(bot, after);
       deps.record?.({ category: "visibility", action: "access.allow", target: { kind: "bot", id: bot.id, name: bot.name }, before: { access, asked: ask.email }, after: { access: after, asked: ask.email } }, person.email);
+      const language = deps.language(personKeyOf(ask.email));
       deps.inbox().deliver(personKeyOf(ask.email), {
         kind: "notice", reason: "shared", from: { name: nameOf(person.email), email: person.email },
-        text: `${nameOf(person.email)} let you chat with ${bot.name}.`, title: `You can chat with ${bot.name}`, notify: "done",
+        text: serverLine(language, "server.access.allowed", { name: nameOf(person.email), bot: bot.name }),
+        title: serverLine(language, "server.access.allowedTitle", { bot: bot.name }),
+        notify: "done",
       });
     }
     if (!allow && bot && person) deps.record?.({ category: "visibility", action: "access.decline", target: { kind: "bot", id: bot.id, name: bot.name }, after: { asked: ask.email } }, person.email);

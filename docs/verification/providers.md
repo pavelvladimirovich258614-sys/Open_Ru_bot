@@ -27,6 +27,22 @@ DeepSeek, Qwen, Kimi, MiniMax, GLM, Mistral, OpenRouter, Groq, OpenAI, Gemini, A
 
 В `server/drivers/builtIn.ts` уже зарегистрированы: Codex, Kimi CLI, Qwen Code, MiniMax Code, Mistral Vibe, Hermes Agent, Pi Agent, Custom ACP (а также Claude, Gemini, Grok Build, OpenCode, Cline, Copilot, Antigravity и др.). Живая проверка каждого движка — на машине с установленным CLI и разрешённой авторизацией; без ключей проверяются фейковые CLI/ACP-фикстуры.
 
+## Лимиты расходов по провайдерам
+
+Владелец может задать дневные и месячные лимиты в долларах и токенах для сервера, для каждого бота и для каждого экземпляра провайдера (`usageCaps.instances` в `config.json`, ключ — `instanceId`, например `openai-compat-<uuid>` или встроенный идентификатор). Лимит экземпляра суммирует все ходы всех ботов, которые работают на этом провайдере; проверка идёт перед началом хода вместе с остальными лимитами.
+
+Точность лимитов:
+
+- Лимиты в долларах — это оценки по журналу использования и ценам моделей; для подписки, локальных и неизвестных моделей они могут быть `$0` или отсутствовать.
+- Лимиты в токенах считают свежий ввод плюс вывод.
+- Проверка происходит до начала хода, поэтому ход, пересекающий лимит, завершается и может немного превысить лимит.
+
+Проверка без живых ключей:
+
+```bash
+pnpm exec vitest run server/usage-caps.test.ts server/host/usage-cap-gate.test.ts server/routes/usage-caps.test.ts src/components/UsageCaps.test.ts
+```
+
 ## Локальные проверки (без ключей)
 
 ```bash

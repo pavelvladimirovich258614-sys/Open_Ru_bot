@@ -14,12 +14,14 @@ describe("the usage cap gate", () => {
   let caps: UsageCapsConfig | undefined;
   let notices: Array<{ about: string | undefined; title: string; body: string }>;
   let log: string[];
+  let botInstances: Record<string, string>;
   const gate = (env: NodeJS.ProcessEnv = {}) => createUsageCapGate({
     dataDir, caps: () => caps, botName: (botId) => ({ a: "Ada", b: "Bo" } as Record<string, string>)[botId], now: () => now, env,
+    instanceOf: (botId) => botInstances[botId], instanceName: (instanceId) => ({ claude: "Claude", "openai-compat-x": "My Proxy" } as Record<string, string>)[instanceId],
     notice: (about, title, body) => notices.push({ about, title, body }), log: (line) => log.push(line),
   });
-  const spend = async (at: string, botId: string, costUsd: number, tokens = 1_000) => {
-    appendUsage(dataDir, { at, botId, botName: botId, threadId: "t", instanceId: "claude", driverKind: "claudeAgent", model: "m", input: tokens, output: 0, costUsd, trigger: { kind: "owner" } });
+  const spend = async (at: string, botId: string, costUsd: number, tokens = 1_000, instanceId = "claude") => {
+    appendUsage(dataDir, { at, botId, botName: botId, threadId: "t", instanceId, driverKind: "claudeAgent", model: "m", input: tokens, output: 0, costUsd, trigger: { kind: "owner" } });
     await flushUsageLedger(dataDir);
     resetUsageTotalsForTests();
   };
@@ -30,6 +32,7 @@ describe("the usage cap gate", () => {
     caps = undefined;
     notices = [];
     log = [];
+    botInstances = {};
   });
   afterEach(async () => { await removeTempDir(dataDir); });
 
@@ -39,7 +42,7 @@ describe("the usage cap gate", () => {
     open.assertTurn("a", false);
     open.booked("a");
     expect([open.refusal("a", false), open.routineSkip("a", "r1"), open.runText("a", "webhook"), open.handoff("a", "outside")]).toEqual([null, null, null, null]);
-    expect(open.view()).toEqual({ stops: "unattended", savedStops: "unattended", server: {}, bots: {}, env: { stops: false, server: [], values: { server: {} } }, caps: [] });
+    expect(open.view()).toEqual({ stops: "unattended", savedStops: "unattended", server: {}, bots: {}, instances: {}, env: { stops: false, server: [], values: { server: {} } }, caps: [] });
     expect([notices, log]).toEqual([[], []]);
   });
 
@@ -121,12 +124,56 @@ describe("the usage cap gate", () => {
   });
 
   it("shows the owner each cap with its use, and which values the environment holds", async () => {
-    caps = { stops: "unattended", server: { dailyUsd: 4 }, bots: { a: { dailyUsd: 1 } } };
+    caps = { stops: "unattended", server: { dailyUsd: 4 }, bots: { a: { dailyUsd: 1 } }, instances: { claude: { dailyTokens: 2_000 } } };
     await spend("2026-09-15T08:00:00.000Z", "a", 0.5);
     const view = gate({ OMB_USAGE_CAP_DAILY_USD: "2", OMB_USAGE_CAP_STOPS: "everything" }).view();
-    expect(view).toMatchObject({ stops: "everything", savedStops: "unattended", server: { dailyUsd: 4 }, bots: { a: { dailyUsd: 1 } },
+    expect(view).toMatchObject({ stops: "everything", savedStops: "unattended", server: { dailyUsd: 4 }, bots: { a: { dailyUsd: 1 } }, instances: { claude: { dailyTokens: 2_000 } },
       env: { stops: true, server: ["dailyUsd"], values: { stops: "everything", server: { dailyUsd: 2 } } } });
-    expect(view.caps.map((cap) => [cap.id, cap.limit, cap.used, cap.percent])).toEqual([["server:day:usd", 2, 0.5, 25], ["bot:a:day:usd", 1, 0.5, 50]]);
+    expect(view.caps.map((cap) => [cap.id, cap.limit, cap.used, cap.percent])).toEqual([
+      ["server:day:usd", 2, 0.5, 25], ["bot:a:day:usd", 1, 0.5, 50], ["instance:claude:day:tokens", 2_000, 1_000, 50],
+    ]);
+  });
+
+  it("stops a bot on a reached AI provider cap, leaves bots on other providers alone, and reports that cap's use", async () => {
+    botInstances = { a: "claude", b: "openai-compat-x" };
+    caps = { instances: { claude: { dailyUsd: 1 }, "openai-compat-x": { dailyUsd: 100 } } };
+    await spend("2026-09-15T08:00:00.000Z", "a", 0.8, 1_000, "claude");
+    await spend("2026-09-15T08:45:00.000Z", "b", 2, 1_000, "openai-compat-x");
+    const open = gate();
+    open.booked("b");
+    expect([notices, log]).toEqual([[], []]);
+    open.booked("a");
+    expect([notices, log]).toEqual([[], ["usage cap at 80%: instance:claude:day:usd $0.80 of $1.00"]]);
+    await spend("2026-09-15T08:30:00.000Z", "a", 0.3, 1_000, "claude");
+    open.booked("a");
+    open.booked("a");
+    expect(log).toEqual([
+      "usage cap at 80%: instance:claude:day:usd $0.80 of $1.00",
+      "usage cap reached: instance:claude:day:usd $1.10 of $1.00; unattended work waits until 2026-09-16T00:00:00.000Z",
+    ]);
+    const resets = capResets(Date.parse("2026-09-16T00:00:00Z"));
+    expect(notices).toEqual([{ about: "a", title: "Usage cap reached",
+      body: `Unattended work is skipped until ${resets}: Claude’s daily usage cap ($1.00) is reached. Your own messages still run.` }]);
+
+    expect(open.refusal("a", false)).toContain("Not started: Claude’s daily usage cap ($1.00) is reached.");
+    expect(open.refusal("b", false)).toBeNull();
+    open.assertTurn("b", false);
+    open.assertTurn("a", true);
+    expect(open.handoff("a", "outside")).toContain("Claude’s daily usage cap ($1.00) is reached");
+    expect(open.handoff("b", "outside")).toBeNull();
+    expect(open.routineSkip("a", "r1")).toMatchObject({ behind: "cap:r1:instance:claude:day:usd:2026-09-15", resetsAt: Date.parse("2026-09-16T00:00:00Z") });
+    expect(open.routineSkip("a", "r1")!.words(1).text).toBe(`Skipped: the daily usage cap for this bot’s AI provider ($1.00) is reached. Runs start again after ${resets}`);
+    expect(open.routineSkip("b", "r2")).toBeNull();
+
+    // A person's own message is stopped only under "everything".
+    caps = { stops: "everything", instances: { claude: { dailyUsd: 1 } } };
+    expect(() => open.assertTurn("a", true)).toThrow(/Claude’s daily usage cap \(\$1\.00\) is reached/);
+    open.assertTurn("b", true);
+    expect(open.view().caps).toEqual([expect.objectContaining({ id: "instance:claude:day:usd", scope: "instance", instanceId: "claude", limit: 1, used: 1.1, reached: true })]);
+
+    // Raising the cap lets the bot's work start again.
+    caps = { instances: { claude: { dailyUsd: 5 } } };
+    open.assertTurn("a", false);
   });
 
   it("reads a notices file out of shape as far as it is good, and never throws at the start of a turn", async () => {

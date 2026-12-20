@@ -5,6 +5,7 @@ import { personKey } from "../person-key.ts";
 import type { RequestAuth } from "../request-auth.ts";
 import type { BotRecord } from "../store.ts";
 import type { Delivery } from "./person-inbox.ts";
+import "../server-line-packs.ts";
 import { createShareNotice, newlyShared } from "./share-notice.ts";
 
 const ADA = "ada@acme.test", RUI = "rui@acme.test", MARTA = "marta@acme.test", OLIVE = "olive@acme.test";
@@ -33,6 +34,7 @@ describe("who is told a bot was shared with them", () => {
       people: () => PEOPLE, profileName: (email) => (email === ADA ? "Ada" : undefined),
       store: () => ({ tasks: () => [{ threadId: "run", routineRunId: "r1", createdAt: 1 }, { threadId: "later", createdAt: 9 }, { threadId: "main", createdAt: 2 }] }) as never,
       inbox: () => ({ deliver: (person, delivery) => { delivered.push([person, delivery]); return null; } }),
+      language: () => "en",
     });
     const bot = { id: "quotes", name: "Quotes" } as BotRecord;
     notice({ kind: "session", session: { email: "Ada@Acme.test" } } as unknown as RequestAuth, bot, only(), only({ [MARTA]: "chat", [RUI]: "chat" }));
@@ -43,5 +45,24 @@ describe("who is told a bot was shared with them", () => {
     delivered.length = 0;
     notice({ kind: "loopback" } as unknown as RequestAuth, bot, only(), only({ [MARTA]: "chat" }));
     expect(delivered[0]![1]).toMatchObject({ from: { name: "An admin" }, text: "An admin shared Quotes with you." });
+  });
+
+  it("tells each person in their own language", () => {
+    const delivered: Array<[string, Delivery]> = [];
+    const notice = createShareNotice({
+      people: () => PEOPLE, profileName: () => undefined,
+      store: () => ({ tasks: () => [{ threadId: "main", createdAt: 1 }] }) as never,
+      inbox: () => ({ deliver: (person, delivery) => { delivered.push([person, delivery]); return null; } }),
+      language: (person) => (person === personKey({ id: "", email: RUI }) ? "ru" : "en"),
+    });
+    const bot = { id: "quotes", name: "Quotes" } as BotRecord;
+    notice({ kind: "loopback" } as unknown as RequestAuth, bot, only(), only({ [RUI]: "chat", [MARTA]: "chat" }));
+    const byPerson = new Map(delivered);
+    expect(byPerson.get(personKey({ id: "", email: RUI }))).toMatchObject({
+      from: { name: "Администратор" }, title: "Quotes открыт для вас", text: "Администратор поделился с вами ботом Quotes.",
+    });
+    expect(byPerson.get(personKey({ id: "", email: MARTA }))).toMatchObject({
+      from: { name: "An admin" }, title: "Quotes is shared with you", text: "An admin shared Quotes with you.",
+    });
   });
 });

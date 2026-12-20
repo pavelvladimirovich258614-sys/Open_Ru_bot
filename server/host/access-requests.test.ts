@@ -7,6 +7,7 @@ import type { RequestAuth } from "../request-auth.ts";
 import type { RouteContext } from "../routes/table.ts";
 import type { BotRecord } from "../store.ts";
 import { personKey } from "../person-key.ts";
+import "../server-line-packs.ts";
 import { createAccessRequests } from "./access-requests.ts";
 import type { Delivery } from "./person-inbox.ts";
 
@@ -15,12 +16,13 @@ const ADA = { email: "ada@acme.test", role: "admin" as const };
 const BOB = { email: "bob@acme.test", role: "member" as const };
 const key = (email: string) => personKey({ id: "", email });
 
-function fixture(bot: Partial<BotRecord>) {
+function fixture(bot: Partial<BotRecord>, language: (person?: string) => string | undefined = () => "en") {
   const threads = new Map<string, Message[]>();
   const homes = new Map([OLIVE, ADA, BOB].map((person) => [key(person.email), `inbox-${person.email}`]));
   const levels: Record<string, BotAccessLevel> = { [OLIVE.email]: "edit", [ADA.email]: "edit", [BOB.email]: "view" };
   const writes: unknown[] = [];
   const audited: Array<{ row: { action: string; after?: unknown }; by: string }> = [];
+  const deliveries: Array<{ person: string; delivery: Delivery }> = [];
   const record = { id: "ledger", name: "Ledger", threadId: "t-ledger", createdBy: "gone@acme.test", access: { everyone: "none", people: { [BOB.email]: "view" } }, ...bot } as BotRecord;
   const requests = createAccessRequests({
     team: { id: "team-acme", name: "Acme" } as never,
@@ -34,8 +36,10 @@ function fixture(bot: Partial<BotRecord>) {
     }) as never,
     people: () => [OLIVE, ADA, BOB],
     profileName: () => undefined,
+    language,
     inbox: () => ({
       deliver: (person: string, delivery: Delivery) => {
+        deliveries.push({ person, delivery });
         const threadId = homes.get(person)!;
         threads.set(threadId, [...threads.get(threadId) ?? [], { id: `line-${threads.get(threadId)?.length ?? 0}`, role: "bot", kind: delivery.card ? "options" : "text", text: delivery.text, at: 0, ...(delivery.card ? { card: delivery.card } : {}) } as Message]);
         return { threadId };
@@ -55,7 +59,7 @@ function fixture(bot: Partial<BotRecord>) {
     return answered!;
   };
   const cards = (email: string) => (threads.get(`inbox-${email}`) ?? []).filter((line) => line.card?.accessRequest);
-  return { requests, ask, cards, writes, threads, audited, record };
+  return { requests, ask, cards, writes, threads, audited, deliveries, record };
 }
 
 describe("asking to chat", () => {
@@ -98,5 +102,21 @@ describe("asking to chat", () => {
   it("refuses an ask from someone who can already chat", async () => {
     const { ask } = fixture({});
     expect((await ask(ADA.email)).status).toBe(409);
+  });
+
+  it("asks and tells in the language each person reads", async () => {
+    const { requests, ask, cards, deliveries } = fixture({}, () => "ru");
+    await ask(BOB.email);
+    expect(cards(OLIVE.email)[0]!.card).toMatchObject({
+      title: "Bob просит разрешения общаться с Ledger",
+      subtitle: "Bob может просматривать Ledger. «Разрешить» позволит общаться с ним и начинать свои разговоры.",
+    });
+    const card = cards(OLIVE.email)[0]!.card!;
+    expect(requests.resolve(`inbox-${OLIVE.email}`, card.requestId!, "answer", "Allow")).toMatchObject({ status: 200, body: { outcome: "allowed" } });
+    const notice = deliveries.find(({ person, delivery }) => person === key(BOB.email) && delivery.kind === "notice")!.delivery;
+    expect(notice).toMatchObject({
+      title: "Теперь вы можете общаться с Ledger",
+      text: "Olive разрешил вам общаться с Ledger.",
+    });
   });
 });

@@ -5,6 +5,7 @@ import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { billableFor, priceFor, type PriceList } from "./prices.ts";
 import { assertWithinBudget, monthToDateSpend, noteSpend, resetSpendAlertsForTests, resetSpendCacheForTests, spendAlertText, spendState, takeSpendAlert, type SpendState } from "./spend.ts";
 import { removeTempDir } from "./testing/cleanup.ts";
+import "./server-line-packs.ts";
 import { appendUsage, flushUsageLedger } from "./usage-ledger.ts";
 
 const yes = () => true;
@@ -173,5 +174,17 @@ describe("spend notices", () => {
     });
     expect(spendAlertText("cap", state({ spentUsd: 100.004, percent: 100, exceeded: true })).body)
       .toBe("$100.00 of $100.00 spent this month (2026-09). New turns are refused until an admin raises the limit under Settings → Spending.");
+  });
+
+  it("writes the notice in the language the admin reads, and English for a language with no words yet", () => {
+    expect(spendAlertText("warn", state({ spentUsd: 81.5, percent: 81, warn: true }), "ru")).toEqual({
+      title: "Израсходовано 81% месячного лимита",
+      body: "$81.50 из $100.00 потрачено в этом месяце (2026-09). Новые ходы остановятся, когда лимит будет достигнут.",
+    });
+    expect(spendAlertText("cap", state({ spentUsd: 100.004, percent: 100, exceeded: true }), "ru")).toEqual({
+      title: "Достигнут месячный лимит расходов",
+      body: "$100.00 из $100.00 потрачено в этом месяце (2026-09). Новые ходы отклоняются, пока администратор не поднимет лимит в разделе «Настройки → Расходы».",
+    });
+    expect(spendAlertText("cap", state({ spentUsd: 100.004, percent: 100, exceeded: true }), "nl").title).toBe("Monthly spend limit reached");
   });
 });
