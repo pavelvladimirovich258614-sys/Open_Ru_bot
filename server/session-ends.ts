@@ -1,5 +1,5 @@
 // What a session registry remembers after a session is gone: why each ended (by token digest, never a token), and which
-// copies of MausBot were removed here. Security: a removal sticks. Redeeming a code never lifts it; only a fresh sign-in
+// copies of Open_Ru_bot were removed here. Security: a removal sticks. Redeeming a code never lifts it; only a fresh sign-in
 // this place itself trusts does (SessionRegistry.openPairing with `restore`, or an account sign-in), so a copy removed
 // here doesn't come back through a renewal nobody clicked.
 import { createHash } from "node:crypto";
@@ -54,7 +54,7 @@ export class EndedSessions {
   }
 }
 
-/** Copies of MausBot removed here, each for everyone or for one person. */
+/** Copies of Open_Ru_bot removed here, each for everyone or for one person. */
 export class InstallationRemovals {
   private removals: Array<z.infer<typeof removedSchema>> = [];
   private readonly now: () => number;
@@ -96,7 +96,7 @@ export class InstallationRemovals {
   }
 }
 
-/** What a session listing shows for a copy of MausBot: an opaque key that groups one person's sessions of one copy, never
+/** What a session listing shows for a copy of Open_Ru_bot: an opaque key that groups one person's sessions of one copy, never
  * the installation ID itself, so a teammate who may read the list can't learn another member's copy. */
 export function installationGroup(installation: string, email: string | undefined): string {
   return `mbg_${createHash("sha256").update(`mausbot-group:${installation}:${personEmail(email) ?? ""}`).digest("base64url").slice(0, 22)}`;

@@ -188,8 +188,8 @@ const ogb = {
   ...(place === "computer" ? {
     companion: companionBridge,
     serverInstall,
-    exportDiagnostics: async () => "/Users/ada/Desktop/MausBot diagnostics.txt",
-    openLogsFolder: async () => ({ folder: "/Users/ada/Library/Logs/OpenMausBot", opened: true }),
+    exportDiagnostics: async () => "/Users/ada/Desktop/Open_Ru_bot diagnostics.txt",
+    openLogsFolder: async () => ({ folder: "/Users/ada/Library/Logs/Open_Ru_bot", opened: true }),
     companionAccount: { state: async () => ({ available: true, status: "ready", email: "ada@example.com", ...(retired ? { tunnelRetired: true } : {}) }) },
     ...(homeParam ? { alwaysOnHome: { state: async () => alwaysOnHome, set: async (on: boolean) => Object.assign(alwaysOnHome, { on, openAtLogin: on, awake: on ? "holding" : "off" }) } } : {}),
     environments: { state: async () => ({ localOrigin: "http://127.0.0.1:8799", remote: false, packaged: true, activeId: "local", environments: [...environments] }), status: async () => statuses,

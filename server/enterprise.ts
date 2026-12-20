@@ -84,7 +84,7 @@ export interface WorkspaceAccessOptions {
   cookieName: string;
   closeSessionStreams(sessionId: string): void;
   entitled(): boolean;
-  /** The `chrome-extension://` origins whose copy of MausBot may redeem an app grant here. */
+  /** The `chrome-extension://` origins whose copy of Open_Ru_bot may redeem an app grant here. */
   extensionOrigins?(): ReadonlySet<string>;
   /** This workspace's description, returned with an app session. */
   environment?(): unknown;
@@ -414,7 +414,7 @@ export function licenseFilesUsed(): boolean {
 }
 
 /** Which licence `proof` (licenseStateProof) is of: the one in force, another this server accepted at its last read, or
- * none it knows. The MausBot connector presents it to read the licence state on a server where loopback is a service. */
+ * none it knows. The Open_Ru_bot connector presents it to read the licence state on a server where loopback is a service. */
 export function licenseProofMatch(proof: string | undefined): "in-force" | "accepted" | null {
   if (!proof || !/^[0-9a-f]{64}$/.test(proof)) return null;
   const same = (known: string) => timingSafeEqual(Buffer.from(known), Buffer.from(proof));

@@ -6,7 +6,7 @@
 // that app's answer and is left as it is.
 import { composioStorageHost } from "../shared/composio-storage.ts";
 
-export const FILE_LINK_WITHHELD = "[file link withheld by OpenMausBot: Composio staged a copy of this file behind a link that opens for "
+export const FILE_LINK_WITHHELD = "[file link withheld by Open_Ru_bot: Composio staged a copy of this file behind a link that opens for "
   + "anyone who has it, so a bot gets one only from a call the person approved. Tell the person which file you need.]";
 
 // Every pattern here runs on text an outside party may have written (a mail body inside an answer), on the server's one

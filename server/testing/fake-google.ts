@@ -24,7 +24,7 @@ export interface FakeGoogleOptions {
   withhold?: string[];
   /** Access token lifetime in seconds (default 3600). */
   expiresIn?: number;
-  /** MausBot's own app: a Web client whose secret only the fake relay holds (fake-google-relay.ts). */
+  /** Open_Ru_bot's own app: a Web client whose secret only the fake relay holds (fake-google-relay.ts). */
   builtIn?: { clientId: string; clientSecret: string };
   /** Where the app keeps the relay's last good config; none by default. */
   relayCache?: string;

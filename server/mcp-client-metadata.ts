@@ -38,7 +38,7 @@ export function mcpClientMetadataDocument(origin: string): McpClientMetadataDocu
   if (!https) throw new Error("A client ID metadata document needs an https address.");
   return {
     client_id: `${https}${MCP_OAUTH_CLIENT_METADATA_PATH}`,
-    client_name: "OpenMausBot",
+    client_name: "Open_Ru_bot",
     token_endpoint_auth_method: "none",
     response_types: ["code"],
     grant_types: ["authorization_code", "refresh_token"],
@@ -72,7 +72,7 @@ export async function mcpOAuthPublicAnswer(
   if (path === MCP_OAUTH_CLIENT_METADATA_PATH) return mcpClientMetadataAnswer(req);
   if (path !== MCP_OAUTH_CALLBACK_PATH) return null;
   if (method !== "GET") {
-    return { status: 400, text: "Invalid sign-in callback. Return to OpenMausBot and try again.", type: "text/plain; charset=utf-8" };
+    return { status: 400, text: "Invalid sign-in callback. Return to Open_Ru_bot and try again.", type: "text/plain; charset=utf-8" };
   }
   return { ...(await callback(req.headers.host, search)), type: "text/plain; charset=utf-8" };
 }

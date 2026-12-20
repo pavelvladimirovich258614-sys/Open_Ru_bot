@@ -336,7 +336,7 @@ export const delayedJsonBody = async (
 
 export const claudePrompts = (file = fakeClaudePrompts): string[] =>
   existsSync(file) ? readFileSync(file, "utf8").split("\n").filter(Boolean) : [];
-export const COMPUTER_FREE_NOTE = "OpenMausBot computer update: the computer this conversation waited for is free again. Continue the task that parked waiting for it.";
+export const COMPUTER_FREE_NOTE = "Open_Ru_bot computer update: the computer this conversation waited for is free again. Continue the task that parked waiting for it.";
 
 /** The running turn's first screen call, which is what takes a cloud computer; the answer waits while another turn has it. */
 export const reachForComputer = async () => {
@@ -489,7 +489,7 @@ export function useIndexServer(options: { starterChief?: boolean } = {}): void {
     // a fleet of exactly one unknown driver: no CLI probes, no network
     mkdirSync(join(home, ".openmausbot"), { recursive: true });
     mkdirSync(join(staticDir, "assets"), { recursive: true });
-    writeFileSync(join(staticDir, "index.html"), "<!doctype html><title>Packaged OpenMausBot</title>");
+    writeFileSync(join(staticDir, "index.html"), "<!doctype html><title>Packaged Open_Ru_bot</title>");
     writeFileSync(join(staticDir, "manifest.webmanifest"), '{"name":"Fixture web app","display":"standalone","start_url":"/"}');
     writeFileSync(join(staticDir, "assets", "smoke.css"), "body { color: white; }");
     writeFileSync(

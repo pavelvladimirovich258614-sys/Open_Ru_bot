@@ -16,7 +16,7 @@ export interface SavedLaunch {
   bearers: Array<{ slot: string; grants: string; token: string }>;
 }
 
-/** A launch's bearers as OpenMausBot mints them (randomBytes(24) as hex), or a key-shaped value of any kind; a placeholder
+/** A launch's bearers as Open_Ru_bot mints them (randomBytes(24) as hex), or a key-shaped value of any kind; a placeholder
  * in an authorization header (connected apps) is not one. */
 const SECRET_VALUE = /\b[a-f0-9]{40,}\b|\bsk-[A-Za-z0-9_-]{16,}|\bBearer\s+(?!omb-bearer-)[A-Za-z0-9._-]{16,}/;
 /** An environment entry named like a credential, unless its value is a placeholder or a file's path. */
@@ -26,7 +26,7 @@ const MOST = 32;
 
 /** The bot's own MCP servers: their launch carries the person's own keys after the Vault lookup, in names and shapes no
  * pattern can know (NOTION_KEY, a database URL with its password, an x-api-key header), so a launch that mounts any is
- * never kept. Connected apps and this computer carry only OpenMausBot's own bearers, which become placeholders. */
+ * never kept. Connected apps and this computer carry only Open_Ru_bot's own bearers, which become placeholders. */
 const KEYED_SERVERS = ["custom"] as const;
 
 function mountsKeyedServer(input: string): boolean {

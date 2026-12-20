@@ -446,7 +446,7 @@ export function createBotMessageRoutes(deps: BotMessageRouteDeps): RouteHandler 
         press?.settle("queueId" in receipt ? receipt.queueId : undefined);
         appContext?.deliver();
         if (relayed && target && onBehalfOf) relayedReaction(threadId, target.id, onBehalfOf, relayed);
-        // An older server ignores `page`; this tells MausBot the page reached the bot.
+        // An older server ignores `page`; this tells Open_Ru_bot the page reached the bot.
         return json(res, 202, browserPage ? { ...receipt, page: true } : receipt);
       } catch (error) {
         slot?.release();

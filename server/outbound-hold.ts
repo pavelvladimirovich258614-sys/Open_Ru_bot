@@ -33,7 +33,7 @@ export interface OutboundHoldDeps {
 }
 
 /** What a bot's unattended run is told at once, instead of a card nobody is there to answer. */
-export const UNATTENDED_CANNOT_FETCH = "OpenMausBot did not fetch this file: this run has nobody watching, and the app hands back a link to the "
+export const UNATTENDED_CANNOT_FETCH = "Open_Ru_bot did not fetch this file: this run has nobody watching, and the app hands back a link to the "
   + "file that opens for anyone, which needs the person's OK each time. Do not retry it in this run. Say which file is needed, so the "
   + "person can ask for it in a chat.";
 
@@ -55,7 +55,7 @@ export function asksEveryTime(calls: ReadonlyArray<{ slug: string; code?: true }
   return calls.some((call) => call.code === true || returnsFileLink(call.slug));
 }
 
-const CODE_TOO_LONG = "OpenMausBot did not run this: the code is too long to show the person in full, and they approve each run "
+const CODE_TOO_LONG = "Open_Ru_bot did not run this: the code is too long to show the person in full, and they approve each run "
   + `by reading it. Run it in smaller parts (under ${CODE_SHOWN_MAX.toLocaleString("en-US")} characters each).`;
 
 export interface OutboundHold {
@@ -129,8 +129,8 @@ export function createOutboundHold(deps: OutboundHoldDeps): OutboundHold {
           }
           return refuseOutbound(
             answer === "timeout"
-              ? `OpenMausBot did not ${did}: nobody answered the approval in time. Ask the user before trying again.`
-              : `OpenMausBot did not ${did}: the user declined. Do not retry it; ask the user what they would like instead.`,
+              ? `Open_Ru_bot did not ${did}: nobody answered the approval in time. Ask the user before trying again.`
+              : `Open_Ru_bot did not ${did}: the user declined. Do not retry it; ask the user what they would like instead.`,
           );
         }
         return { ok: true, approved: true };

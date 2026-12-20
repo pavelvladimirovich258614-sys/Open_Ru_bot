@@ -42,7 +42,7 @@ export interface PiTurnLink {
   close(): void;
 }
 
-/** Lines the OpenMausBot extension writes when a tool server could not be mounted: a process missing tools is not kept. */
+/** Lines the Open_Ru_bot extension writes when a tool server could not be mounted: a process missing tools is not kept. */
 const MOUNT_FAILURE = "[openmausbot-pi-mcp] ";
 
 export class PiProcess {

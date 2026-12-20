@@ -204,8 +204,8 @@ function registrationRefusal(response: Response, description: unknown): string {
   const reason = typeof description === "string" ? description.replace(/\s+/g, " ").trim().slice(0, 300) : "";
   const retryAfter = response.headers.get("retry-after")?.trim().slice(0, 40);
   const wait = retryAfter ? ` It asked to wait: Retry-After ${/^\d+$/.test(retryAfter) ? `${retryAfter} seconds` : retryAfter}.` : "";
-  if (!reason && !wait) return "This server would not register OpenMausBot for sign-in. Try again later.";
-  return `This server would not register OpenMausBot for sign-in (HTTP ${response.status})${reason ? `: ${reason}` : "."}${wait} Try again later.`;
+  if (!reason && !wait) return "This server would not register Open_Ru_bot for sign-in. Try again later.";
+  return `This server would not register Open_Ru_bot for sign-in (HTTP ${response.status})${reason ? `: ${reason}` : "."}${wait} Try again later.`;
 }
 
 export class McpOAuthManager {
@@ -425,7 +425,7 @@ export class McpOAuthManager {
       const expected = new URL(flow.redirectUri);
       if (!flow.listener && expected.host === host?.trim().toLowerCase() && sameSecret(state, flow.state)) match = flow;
     }
-    if (!match) return { status: 400, text: "Invalid sign-in callback. Return to OpenMausBot and try again." };
+    if (!match) return { status: 400, text: "Invalid sign-in callback. Return to Open_Ru_bot and try again." };
     return this.answer(match, new URL(`${new URL(match.redirectUri).origin}${CALLBACK_PATH}${search.startsWith("?") ? search : ""}`));
   }
 
@@ -438,7 +438,7 @@ export class McpOAuthManager {
     this.store.delete(name);
     const token = record?.tokens?.refresh ?? record?.tokens?.access;
     if (!record?.revocationEndpoint || !token) return true;
-    // Google's revocation takes the token alone; MausBot's own app has no secret here to prove anyway.
+    // Google's revocation takes the token alone; Open_Ru_bot's own app has no secret here to prove anyway.
     const answer = await postForm(record.revocationEndpoint, { token }, isRelayRecord(this.google, name, record) ? undefined : this.recordClient(name, record) ?? undefined).catch(() => null);
     // A token the server no longer knows has nothing left to end (RFC 7009 section 2.2).
     return answer !== null && (answer.status < 300 || answer.body.error === "invalid_token");
@@ -543,7 +543,7 @@ export class McpOAuthManager {
     // whole grant when it sees one of them a second time. A token this server already sent is therefore spent, whatever
     // the answer was, and the sign-in ends rather than being refreshed a second time with it.
     // The mark lives in the store, not in memory: a restart must not present the token either.
-    // MausBot's sign-in relay, when it asked to wait (Retry-After), is not asked again yet.
+    // Open_Ru_bot's sign-in relay, when it asked to wait (Retry-After), is not asked again yet.
     const relay = isRelayRecord(this.google, name, record);
     if (relay && this.backoff.waiting(name)) return { token: stillValid ? tokens.access : null, outcome: "unreachable" };
     if (this.store.spentRefreshFor(name) === tokens.refresh) {
@@ -576,7 +576,7 @@ export class McpOAuthManager {
     }
     const next = answer.status >= 200 && answer.status < 300 ? tokensFrom(answer.body, tokens, name === GOOGLE_ACCOUNT_KEY) : null;
     if (!next) {
-      // Through MausBot's sign-in relay only Google's own invalid_grant ends a grant, and the relay's wrong_cloud (a sign-in
+      // Through Open_Ru_bot's sign-in relay only Google's own invalid_grant ends a grant, and the relay's wrong_cloud (a sign-in
       // another Cloud received, which no retry can use here). Its other refusals are about this Cloud for now.
       const dead = relay ? answer.body.error === "invalid_grant" || answer.body.error === "wrong_cloud" : (answer.status === 400 || answer.status === 401)
         && (answer.body.error === "invalid_grant" || answer.body.error === "invalid_client");
@@ -602,7 +602,7 @@ export class McpOAuthManager {
       const response = await fetch(url, {
         method: "POST",
         headers: { "content-type": "application/json", accept: "application/json, text/event-stream" },
-        body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "initialize", params: { protocolVersion: "2025-06-18", capabilities: {}, clientInfo: { name: "OpenMausBot", version: "1" } } }),
+        body: JSON.stringify({ jsonrpc: "2.0", id: 1, method: "initialize", params: { protocolVersion: "2025-06-18", capabilities: {}, clientInfo: { name: "Open_Ru_bot", version: "1" } } }),
         redirect: "error",
         signal: AbortSignal.timeout(REQUEST_TIMEOUT_MS),
       });
@@ -627,7 +627,7 @@ export class McpOAuthManager {
       method: "POST",
       headers: { "content-type": "application/json", accept: "application/json" },
       body: JSON.stringify({
-        client_name: "OpenMausBot",
+        client_name: "Open_Ru_bot",
         redirect_uris: [redirectUri],
         grant_types: ["authorization_code", "refresh_token"],
         response_types: ["code"],
@@ -675,7 +675,7 @@ export class McpOAuthManager {
         : new McpOAuthError("no-registration", "Set up your own Google app on the Google card in Plugins first.");
     }
     // Google answers without a sign-in, so it sends no challenge to discover from: its service's own documents name it. For
-    // MausBot's own Google app the relay's config names everything instead (google-sign-in-relay.ts).
+    // Open_Ru_bot's own Google app the relay's config names everything instead (google-sign-in-relay.ts).
     const meta = google?.relay ? relayMetadata(google.relay.app, url) : google ? await discoverMcpAuth(google.discoveryUrl, null) : await discoverMcpAuth(url, wwwAuthenticate ?? await this.challenge(url));
     if (!meta) throw new McpOAuthError("not-oauth", "This server does not offer an OAuth sign-in. Add its token as a header instead.");
     starting.authorize = google?.authorize ?? (this.google.issuer(meta.issuer) ? googleIssuerAuthorize : undefined);
@@ -716,7 +716,7 @@ export class McpOAuthManager {
       return { ...this.open(name, url, starting, meta, registered.redirectUri, client, null, scopes).status };
     }
 
-    // MausBot's own Google app (only on a personal Cloud): the relay sends the browser on to this Cloud's own public callback.
+    // Open_Ru_bot's own Google app (only on a personal Cloud): the relay sends the browser on to this Cloud's own public callback.
     if (google?.relay) return this.relayed(name, url, starting, meta, google.client.clientId, scopes, google.relay);
     if (!registered && starting.browser.remote && starting.browser.origin) {
       const redirectUri = `${published ? new URL(published).origin : (httpsOrigin(starting.browser.origin) ?? starting.browser.origin)}${CALLBACK_PATH}`;
@@ -750,7 +750,7 @@ export class McpOAuthManager {
     }
   }
 
-  /** MausBot's own Google app: Google's address comes from the relay's start, for this sign-in's own state and challenge,
+  /** Open_Ru_bot's own Google app: Google's address comes from the relay's start, for this sign-in's own state and challenge,
    * returning to this Cloud's own callback. The flow is opened only with that address. */
   private async relayed(name: string, url: string, starting: StartingFlow, meta: McpAuthMetadata, clientId: string, scopes: string[] | undefined,
     relay: NonNullable<GoogleRequest["relay"]>): Promise<McpSignInStatus> {
@@ -765,7 +765,7 @@ export class McpOAuthManager {
     }
   }
 
-  /** A token request: through MausBot's sign-in relay, signed by this Cloud, for its own Google app; to the server otherwise. */
+  /** A token request: through Open_Ru_bot's sign-in relay, signed by this Cloud, for its own Google app; to the server otherwise. */
   private post(key: string, endpoint: string, form: Record<string, string>, client?: ClientAuth) {
     return key === GOOGLE_ACCOUNT_KEY && isRelayEndpoint(this.google, endpoint) ? this.google.builtIn.token(endpoint, form) : postForm(endpoint, form, client);
   }
@@ -818,7 +818,7 @@ export class McpOAuthManager {
     if (!match) {
       response.setHeader("Cache-Control", "no-store");
       response.setHeader("Content-Type", "text/plain; charset=utf-8");
-      response.writeHead(400).end("Invalid sign-in callback. Return to OpenMausBot and try again.");
+      response.writeHead(400).end("Invalid sign-in callback. Return to Open_Ru_bot and try again.");
       return;
     }
     void this.callback(match, request, response);
@@ -885,12 +885,12 @@ export class McpOAuthManager {
       if (request.headers.host !== expected.host || !request.url?.startsWith("/")) throw new Error("host");
       callback = new URL(request.url, flow.redirectUri);
     } catch {
-      response.writeHead(400).end("Invalid sign-in callback. Return to OpenMausBot and try again.");
+      response.writeHead(400).end("Invalid sign-in callback. Return to Open_Ru_bot and try again.");
       return;
     }
     const answer = request.method === "GET"
       ? await this.answer(flow, callback)
-      : { status: 400, text: "Invalid or expired sign-in. Return to OpenMausBot and try again." };
+      : { status: 400, text: "Invalid or expired sign-in. Return to Open_Ru_bot and try again." };
     response.writeHead(answer.status).end(answer.text);
   }
 
@@ -900,9 +900,9 @@ export class McpOAuthManager {
       await this.acceptCallback(flow, callback);
       return flow.status.phase === "failed"
         ? { status: 400, text: `${flow.status.message} You can close this tab.` }
-        : { status: 200, text: "Signed in. You can close this tab and return to OpenMausBot." };
+        : { status: 200, text: "Signed in. You can close this tab and return to Open_Ru_bot." };
     } catch (error) {
-      return { status: error instanceof McpSignInError ? error.status : 400, text: "Invalid or expired sign-in. Return to OpenMausBot and try again." };
+      return { status: error instanceof McpSignInError ? error.status : 400, text: "Invalid or expired sign-in. Return to Open_Ru_bot and try again." };
     }
   }
 

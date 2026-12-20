@@ -135,7 +135,7 @@ export { cloudHomeOffersPlace } from "../shared/cloud-home.ts";
 
 /** In the person's words; a turn's error shows 160 characters, so each fits. */
 export function cloudHomePlaceRefusal(place: Surface): string | undefined {
-  if (place === "local") return "This computer isn't a place in the Cloud. Set Works on to Auto, Cloud desktop or Browser; your own computer is reached while OpenMausBot is open on it.";
+  if (place === "local") return "This computer isn't a place in the Cloud. Set Works on to Auto, Cloud desktop or Browser; your own computer is reached while Open_Ru_bot is open on it.";
   if (place === "vm") return "Cloud bots can't use a private desktop. Set Works on to Auto, Cloud desktop or Browser.";
   return undefined;
 }
@@ -257,14 +257,14 @@ export function createCloudPairing(options: {
       if (member && invitedBy && invitedBy !== member.email) {
         try { options.invited?.(member.email, invitedBy); } catch { /* the welcome names nobody; the pairing goes on */ }
       }
-      // Security: the Admin signs `renewal` and `fresh`. A code for a copy of MausBot removed here is refused, unless the Admin
+      // Security: the Admin signs `renewal` and `fresh`. A code for a copy of Open_Ru_bot removed here is refused, unless the Admin
       // says `fresh` (the person signed that copy in again, which only the Admin sees): that lifts the removal, for that
       // member only on a Team Cloud. An Admin that says neither never brings a removed copy back.
       let opened: ReturnType<SessionRegistry["openPairing"]>;
       try {
         opened = sessions.openPairing({
           scopes: member ? teamRoleScopes(member.role) : ["admin", "client"],
-          label: typeof label === "string" && label.trim() ? label.trim() : "MausBot Cloud",
+          label: typeof label === "string" && label.trim() ? label.trim() : "Open_Ru_bot Cloud",
           ttlMs: ttl * 1000,
           browser,
           ...(browser ? { owner: owner as string } : {}),

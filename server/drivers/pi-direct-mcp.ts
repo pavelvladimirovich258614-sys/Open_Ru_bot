@@ -1,4 +1,4 @@
-// In-process MCP client for OpenMausBot's own agents and harnessMcp proxies inside Pi's extension process:
+// In-process MCP client for Open_Ru_bot's own agents and harnessMcp proxies inside Pi's extension process:
 // avoids spawning up to six Node/Electron child processes per Pi turn while invoking the exact same capability-checked
 // handlers (agentsMcp / harnessMcpRequest) with identical timeouts, aborts, and result conversion.
 import { basename } from "node:path";
@@ -60,7 +60,7 @@ function isRecord(value: unknown): value is Record<string, unknown> {
   return value !== null && typeof value === "object" && !Array.isArray(value);
 }
 
-/** In-process JSON-RPC client for Pi's built-in OpenMausBot proxies (agents + harnessMcp). */
+/** In-process JSON-RPC client for Pi's built-in Open_Ru_bot proxies (agents + harnessMcp). */
 export class DirectPiMcp implements PiMcpClient {
   private readonly handle: RpcHandler;
   private readonly startupMs: number;
@@ -168,7 +168,7 @@ export class DirectPiMcp implements PiMcpClient {
 const AGENTS_PROXY_FILE = /^agents-proxy\.(?:ts|js|mjs)$/u;
 const HARNESS_PROXY_FILE = /^harness-mcp-proxy\.(?:ts|js|mjs)$/u;
 
-/** Returns an in-process DirectPiMcp client for OpenMausBot's own agents and harnessMcp built-in proxies, or null for
+/** Returns an in-process DirectPiMcp client for Open_Ru_bot's own agents and harnessMcp built-in proxies, or null for
  * custom servers, localComputer, composio, or test fixtures so Pi falls back to StdioMcp. */
 export function tryCreateDirectPiMcp(
   def: PiMcpServerSpec,

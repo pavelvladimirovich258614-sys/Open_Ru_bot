@@ -17,7 +17,7 @@ export { APP_SANDBOX_TOOLS };
 export const APP_SANDBOX_SERVICE = "composio";
 
 /** A bot asked to run code in the apps' sandbox below Full access, with its apps limited, or inside a batch. */
-export const APP_SANDBOX_REFUSAL = "This call was not performed. Running code in the apps' sandbox is not available on OpenMausBot's "
+export const APP_SANDBOX_REFUSAL = "This call was not performed. Running code in the apps' sandbox is not available on Open_Ru_bot's "
   + "connected-apps service. With the person's own Composio key, a bot runs it only at Full access, only by calling "
   + "COMPOSIO_REMOTE_WORKBENCH or COMPOSIO_REMOTE_BASH_TOOL directly (never inside COMPOSIO_MULTI_EXECUTE_TOOL), and only after the "
   + "person approves that run. It never runs while the bot's settings limit its connected apps, such as an app set to read only, "
@@ -26,7 +26,7 @@ export const APP_SANDBOX_REFUSAL = "This call was not performed. Running code in
 /** A JSON-RPC batch: the checks here read one request, so more than one at a time is never sent on. */
 export const BATCH_REFUSAL = "This request was not performed. Send one request at a time: batches of requests are not accepted.";
 
-const OPAQUE_CODE_REFUSAL = "OpenMausBot cannot verify this code against this bot's tool grants. Use a direct app tool.";
+const OPAQUE_CODE_REFUSAL = "Open_Ru_bot cannot verify this code against this bot's tool grants. Use a direct app tool.";
 
 /** The bot fields the sandbox's rule reads. */
 type SandboxBot = { connectorScopes?: unknown; connectorTools?: unknown };
@@ -204,13 +204,13 @@ export function connectorRefusalText(denials: ConnectorDenial[]): string {
   return [
     named + " " + (one ? "is" : "are") + " not granted to this bot.",
     "This call was not performed.",
-    "Ask the person to grant " + (one ? "it" : "these tools") + " in OpenMausBot if they want " + (one ? "it" : "them") + " run.",
+    "Ask the person to grant " + (one ? "it" : "these tools") + " in Open_Ru_bot if they want " + (one ? "it" : "them") + " run.",
   ].join(" ");
 }
 
 export function connectorUnrecognizedText(invoked: string, reason: string): string {
   return [
-    "A " + invoked + " call arrived in a shape OpenMausBot could not read (" + reason + "), so it was not performed.",
+    "A " + invoked + " call arrived in a shape Open_Ru_bot could not read (" + reason + "), so it was not performed.",
     invoked === COMPOSIO_MULTI_EXECUTE_TOOL
       ? "Send it again with the tools to execute as tools: [{ tool_slug, arguments }]."
       : "Send a well-formed call that names the tools to execute.",
@@ -221,12 +221,12 @@ export function connectorUnrecognizedText(invoked: string, reason: string): stri
 export function connectorScopeRefusalText(call: ConnectorCall, reason: "app" | "write" | "account", bot: string, app: string, tool: string, allowed: readonly string[] = []): string {
   if (call.kind === "unrecognized") return connectorUnrecognizedText(call.invoked, call.reason);
   if (reason === "account") {
-    return `OpenMausBot did not run this: ${bot} may use only account id ${allowed.map((id) => `"${id}"`).join(" or ")} in ${app}. `
+    return `Open_Ru_bot did not run this: ${bot} may use only account id ${allowed.map((id) => `"${id}"`).join(" or ")} in ${app}. `
       + "Name one of those in the call's account field, or ask the user to allow another account under the bot's Access settings.";
   }
   return reason === "app"
-    ? `OpenMausBot did not run this: ${bot} has not been given access to ${app}. Ask the user to allow it under the bot's Access settings, and do not retry.`
-    : `OpenMausBot did not run this: ${app} is read-only for ${bot}, and ${tool} would write to it. Ask the user before trying again.`;
+    ? `Open_Ru_bot did not run this: ${bot} has not been given access to ${app}. Ask the user to allow it under the bot's Access settings, and do not retry.`
+    : `Open_Ru_bot did not run this: ${app} is read-only for ${bot}, and ${tool} would write to it. Ask the user before trying again.`;
 }
 
 /** Connected-app services a connectorTools grant names. The built-in Email app is never in the connected-apps inventory or

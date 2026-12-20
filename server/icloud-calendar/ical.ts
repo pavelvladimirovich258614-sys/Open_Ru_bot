@@ -186,7 +186,7 @@ const calendarText = (lines: string[]) => `${lines.map(fold).join("\r\n")}\r\n`;
 
 /** A new calendar object holding one event. */
 export function writeEvent(uid: string, changes: ICalNewEvent, now: Date): string {
-  return calendarText(["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//OpenMausBot//iCloud Calendar//EN", "CALSCALE:GREGORIAN", "BEGIN:VEVENT", `UID:${uid}`, `DTSTAMP:${utcStamp(now)}`, `CREATED:${utcStamp(now)}`, `LAST-MODIFIED:${utcStamp(now)}`, "SEQUENCE:0", ...changedLines(changes), "END:VEVENT", "END:VCALENDAR"]);
+  return calendarText(["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Open_Ru_bot//iCloud Calendar//EN", "CALSCALE:GREGORIAN", "BEGIN:VEVENT", `UID:${uid}`, `DTSTAMP:${utcStamp(now)}`, `CREATED:${utcStamp(now)}`, `LAST-MODIFIED:${utcStamp(now)}`, "SEQUENCE:0", ...changedLines(changes), "END:VEVENT", "END:VCALENDAR"]);
 }
 
 /** Which properties each change replaces: a new end also drops a DURATION, a place Apple's map pin for the old one, and

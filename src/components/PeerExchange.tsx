@@ -38,7 +38,7 @@ export const PEER_HOW = {
   ask_bot: "chat.peer.asked",
 } as const satisfies Record<PeerLine["delivery"], string>;
 
-/** OpenMausBot's own note before a delivered line ("[From … · retry · …]") is for the bot: the fold shows the words after it,
+/** Open_Ru_bot's own note before a delivered line ("[From … · retry · …]") is for the bot: the fold shows the words after it,
  * or says a retry plainly. Opening the message still shows it whole. */
 const NOTE = /^\[From [^\]\n]*\]?\s*/u;
 function foldPreview(preview: string): string {

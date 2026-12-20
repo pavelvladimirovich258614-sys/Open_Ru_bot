@@ -88,7 +88,7 @@ export function createGoogleConnection(deps: GoogleConnectionDeps) {
     return { ...status(), ...(told ? {} : { revokeFailed: true as const }) };
   };
 
-  /** Turn services on and off, and set or clear the person's own Google app (`null` goes back to OpenMausBot's). */
+  /** Turn services on and off, and set or clear the person's own Google app (`null` goes back to Open_Ru_bot's). */
   const choose = async (wanted: readonly string[], app: GoogleAppInput | null | undefined): Promise<{ ok: true; status: GoogleConnectionStatus } | ({ ok: false } & McpConfigRefusal)> => {
     await google.builtIn.fresh();
     const known = new Set(google.services.map((service) => service.id as string));
@@ -109,7 +109,7 @@ export function createGoogleConnection(deps: GoogleConnectionDeps) {
       const secret = app.clientSecret === true ? (before?.clientId === clientId ? before.clientSecret : undefined) : app.clientSecret?.trim();
       if (!PRINTABLE.test(clientId)) return { ok: false, status: 400, error: "Paste the client ID of your Google app." };
       if (!secret || !PRINTABLE.test(secret)) return { ok: false, status: 400, error: "Paste the client secret of your Google app too." };
-      if (isBuiltInApp(google, clientId)) return { ok: false, status: 400, error: "That's MausBot's own Google app. Paste the client ID of an app you made, or use MausBot's Google app." };
+      if (isBuiltInApp(google, clientId)) return { ok: false, status: 400, error: "That's Open_Ru_bot's own Google app. Paste the client ID of an app you made, or use Open_Ru_bot's Google app." };
       client = { clientId, clientSecret: secret };
     }
     if (app && !wanted.length && !current.some(({ entry }) => entry)) {
@@ -161,7 +161,7 @@ export function createGoogleConnection(deps: GoogleConnectionDeps) {
     return { ok: false, problem: "failed", error: result.error };
   };
 
-  /** The status once the relay's word on MausBot's own app is current: a stale copy is asked about again first, and a
+  /** The status once the relay's word on Open_Ru_bot's own app is current: a stale copy is asked about again first, and a
    * relay that can't be reached leaves the last good one (google-sign-in-relay.ts). */
   const load = async (): Promise<GoogleConnectionStatus> => {
     await google.builtIn.fresh();

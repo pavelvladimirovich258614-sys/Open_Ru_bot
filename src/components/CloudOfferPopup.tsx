@@ -43,8 +43,8 @@ export function NeverAgainButton({ onClick }: { onClick: () => void }) {
   return <button type="button" data-cloud-popup-never="" className="pb-1 text-[12px] text-ink-secondary underline-offset-2 hover:text-ink hover:underline" onClick={onClick}>{t("cloudPopup.never")}</button>;
 }
 
-/** What MausBot Cloud gives, its price lines when the Admin's offer was read, and one way in (AppNotices,
- * src/lib/cloud-offer-popup.ts). Get MausBot Cloud, Not now, × and Escape close it; `onNever` (where it comes back) adds
+/** What Open_Ru_bot Cloud gives, its price lines when the Admin's offer was read, and one way in (AppNotices,
+ * src/lib/cloud-offer-popup.ts). Get Open_Ru_bot Cloud, Not now, × and Escape close it; `onNever` (where it comes back) adds
  * Don't show again. */
 export function CloudOfferPopup({ view, onBuy, onDismiss, onNever }: { view: CloudOfferView; onBuy: () => void; onDismiss: () => void; onNever?: () => void }) {
   useCloudPopupKeys(onDismiss);

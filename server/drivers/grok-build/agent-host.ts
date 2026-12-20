@@ -15,7 +15,7 @@ export interface GrokBuildSdk {
   Cursor?: { models?: { list(options?: { apiKey?: string }): Promise<ModelListItem[]> } };
 }
 
-/** How a process's agents may act, fixed for the process: OpenMausBot's approval level decides it. */
+/** How a process's agents may act, fixed for the process: Open_Ru_bot's approval level decides it. */
 export interface GrokBuildPolicy {
   /** The SDK's own filesystem sandbox for shell commands (none exists on Windows). */
   sandbox: boolean;
@@ -187,7 +187,7 @@ export class AgentHost {
     return {
       apiKey: this.apiKey,
       model: await this.modelSelection(model),
-      name: "OpenMausBot",
+      name: "Open_Ru_bot",
       mcpServers,
       ...(selection.tools ? { tools: selection.tools } : {}),
       ...(selection.disallowedTools ? { disallowedTools: selection.disallowedTools } : {}),

@@ -1,4 +1,4 @@
-// The runner next to a bot's Chrome in the Cloud's browser sandbox (MausBot Cloud's launch starts it beside the door):
+// The runner next to a bot's Chrome in the Cloud's browser sandbox (Open_Ru_bot Cloud's launch starts it beside the door):
 // agent-browser running in the sandbox itself, which takes a whole plan of daemon commands and tool calls in ONE request
 // through the provider's relay and answers every step's result at once. A bot's action then costs one relay round trip
 // instead of dozens of DevTools messages through the door (measured on the provider: a click 65 ms against 1,341 ms).

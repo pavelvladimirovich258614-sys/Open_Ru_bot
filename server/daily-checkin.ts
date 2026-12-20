@@ -1,5 +1,5 @@
 // The daily check-in of a server no desktop app runs (Docker, a self-hosted install, a Cloud): one anonymous `app_active`
-// event per local day, the first time a page opens the server that day, so MausBot can count active installs. A desktop
+// event per local day, the first time a page opens the server that day, so Open_Ru_bot can count active installs. A desktop
 // app's own server sends none: the app sends it (electron/desktop-active.mjs). Security: it carries a random id of its
 // own (never the environment id @devs reports carry), the app's version, the operating system and the kind of server,
 // nothing else; with the check-in off its id is deleted and nothing is sent.

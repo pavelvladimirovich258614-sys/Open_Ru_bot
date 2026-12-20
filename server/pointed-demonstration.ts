@@ -33,7 +33,7 @@ export const demonstrationPickSchema = z.object({
   note: z.string().max(POINT_LIMITS.note * 2).optional(),
 }).strict().refine((pick) => pick.steps.filter((each) => each.picture).length <= LIMITS.pictures);
 
-const NOTE = "While writing this message the person recorded their own screen, outside OpenMausBot, and attached frames from the recording. Each step below is something they did, at its time into the recording; a step that names a picture has that frame attached, with a ring where they clicked and any trail they drew. Places are display points from the display's top left.";
+const NOTE = "While writing this message the person recorded their own screen, outside Open_Ru_bot, and attached frames from the recording. Each step below is something they did, at its time into the recording; a step that names a picture has that frame attached, with a ring where they clicked and any trail they drew. Places are display points from the display's top left.";
 
 const KIND_WORDS: Record<DemonstrationStep["kind"], string> = {
   click: "clicked",

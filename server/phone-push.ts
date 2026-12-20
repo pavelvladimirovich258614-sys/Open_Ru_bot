@@ -183,7 +183,7 @@ function silenced(device: StoredDevice, job: { push: { botId: string }; routine?
  * or the bot's name and the line the person wrote on the routine. */
 export function phonePushNotification(notification: PushableNotification, room?: { id: string; name: string }): PhonePushNotification | null {
   if (!isPushKind(notification.kind) || !PUSH_ID.test(notification.botId) || !PUSH_ID.test(notification.threadId)) return null;
-  const botName = clip(notification.botName, PUSH_NAME_MAX) || "MausBot";
+  const botName = clip(notification.botName, PUSH_NAME_MAX) || "Open_Ru_bot";
   const roomName = room && PUSH_ID.test(room.id) ? clip(room.name, PUSH_NAME_MAX) : "";
   const language = conversationLanguage(notification.threadId);
   // The lock screen shows the title: the bot's name, then the line the person wrote for this routine or the usual words.

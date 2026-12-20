@@ -102,13 +102,13 @@ export const RELAY_NOT_WITH_TUNNEL = "--relay cannot be used on a machine whose 
 
 /** Why phones cannot pair through the relay yet, in words for the person at the terminal; empty when they can. */
 export function relayProblemLines(status: PhoneRelayStatus | null, prefix: string): string[] {
-  if (!status) return [`MausBot Relay is off on this server. Start it with: ${prefix} serve --relay`];
-  if (status.grant === "tunnel") return [`MausBot Relay stays off here: ${status.reason ?? "this machine holds a tunnel address"}. A relay token would make that tunnel go for good; use the relay on a machine signed in with ${prefix} login --relay.`];
-  if (status.grant === "signed-out") return [`MausBot Relay needs this machine signed in to a MausBot account: ${prefix} login --relay (then leave the server running; it connects within a minute).`];
-  if (status.grant === "unavailable") return ["MausBot Relay is not available for this machine right now. The server keeps working here; it asks again every half hour."];
-  if (status.grant === "failed") return ["The MausBot account service did not answer. The server keeps working here and keeps trying."];
-  if (status.grant === "waiting") return ["Still asking the MausBot account service for a relay pass…"];
-  if (status.relay !== "connected") return ["Can't reach MausBot Relay yet. The server keeps working here and keeps trying; phones pair once it connects."];
+  if (!status) return [`Open_Ru_bot Relay is off on this server. Start it with: ${prefix} serve --relay`];
+  if (status.grant === "tunnel") return [`Open_Ru_bot Relay stays off here: ${status.reason ?? "this machine holds a tunnel address"}. A relay token would make that tunnel go for good; use the relay on a machine signed in with ${prefix} login --relay.`];
+  if (status.grant === "signed-out") return [`Open_Ru_bot Relay needs this machine signed in to a Open_Ru_bot account: ${prefix} login --relay (then leave the server running; it connects within a minute).`];
+  if (status.grant === "unavailable") return ["Open_Ru_bot Relay is not available for this machine right now. The server keeps working here; it asks again every half hour."];
+  if (status.grant === "failed") return ["The Open_Ru_bot account service did not answer. The server keeps working here and keeps trying."];
+  if (status.grant === "waiting") return ["Still asking the Open_Ru_bot account service for a relay pass…"];
+  if (status.relay !== "connected") return ["Can't reach Open_Ru_bot Relay yet. The server keeps working here and keeps trying; phones pair once it connects."];
   return [];
 }
 
@@ -118,7 +118,7 @@ export function relayPairingBlock(body: Record<string, unknown>, chatOnly: boole
   if (!chatOnly || !isStatus(body.relay) || !invite || typeof body.expiresAt !== "number") return null;
   const lines = [
     `Phone pairing   works once, until ${untilText(body.expiresAt, now)} · chat and approvals`,
-    "  Scan with the MausBot app. It connects through MausBot Relay, end-to-end encrypted: no address, open port or VPN needed.",
+    "  Scan with the Open_Ru_bot app. It connects through Open_Ru_bot Relay, end-to-end encrypted: no address, open port or VPN needed.",
     "",
     qrToString(invite),
     ...relayProblemLines(body.relay, prefix),

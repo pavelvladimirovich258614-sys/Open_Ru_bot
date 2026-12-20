@@ -1,4 +1,4 @@
-// When the MausBot Cloud popup comes, and comes back: to someone with no Cloud plan on this computer's page (what the Cloud
+// When the Open_Ru_bot Cloud popup comes, and comes back: to someone with no Cloud plan on this computer's page (what the Cloud
 // is, cloud-offer-popup.ts), and to someone who pays for a plan below the top one, on their own Cloud's page (what the next
 // plan adds, in the Admin's numbers). Display only: its buttons open the usual Add a Cloud dialog and the usual upgrade.
 import { cloudPlanLabel } from "@/lib/cloud-plan";

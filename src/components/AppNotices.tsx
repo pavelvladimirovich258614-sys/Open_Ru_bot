@@ -193,7 +193,7 @@ export function AppNotices({ quiet = false, viewer = null, now = Date.now }: { q
   const branded = brandStatus().source === "file", team = Boolean(config?.team);
   // What's new, once per person on every page but a branded build's and another place's page in the desktop's window (it
   // would count as seen for this desktop, whose own page has slides that page lacks). Its plan slides: This computer's page
-  // of a desktop that sells MausBot Cloud, never one an organization runs. Its last slide is the notice of the bots
+  // of a desktop that sells Open_Ru_bot Cloud, never one an organization runs. Its last slide is the notice of the bots
   // together, for whom that notice is due and was never drawn; closed before that slide, the corner notice shows it on a
   // later launch.
   const whatsNewSeen = noticeSeen(record, WHATS_NEW_NOTICE) || Boolean(desktopState?.seen.includes(WHATS_NEW_NOTICE));
@@ -201,7 +201,7 @@ export function AppNotices({ quiet = false, viewer = null, now = Date.now }: { q
   const whatsNewHere = !branded && !whatsNewSeen && (local || !window.ogb);
   const plansDue = !whatsNewHere || !bridge || !desktop || organization === true ? false : !desktopState || organization === null ? null : desktopState.cloud;
   const whatsNewFor = plansDue === false ? null : whatsNewAudience(account);
-  // The MausBot Cloud popup: once per desktop, on this computer's page, to someone with no Cloud plan (cloud-offer-popup.ts).
+  // The Open_Ru_bot Cloud popup: once per desktop, on this computer's page, to someone with no Cloud plan (cloud-offer-popup.ts).
   const offeredOnce = noticeSeen(record, CLOUD_OFFER_NOTICE) || Boolean(desktopState?.seen.includes(CLOUD_OFFER_NOTICE));
   // Where this page's server lets it come back (src/lib/cloud-popup.ts), its rest stands in for "once per desktop", and on
   // their own Cloud's page someone who pays for a plan below the top one gets what the next plan adds instead.
@@ -305,7 +305,7 @@ export function AppNotices({ quiet = false, viewer = null, now = Date.now }: { q
   // Promotions never land on a new install's first chat: they wait for its first reply, and the full-screen What's new popup
   // also for a launch after the one whose welcome just finished. Account and billing notices keep their own rules.
   // Unknown (null) until the bots have loaded, so nothing lower in the queue flashes up before them.
-  // MausBot's first-launch card goes first: the popup and the question wait while it is due. The popup skips a launch the
+  // Open_Ru_bot's first-launch card goes first: the popup and the question wait while it is due. The popup skips a launch the
   // card used; the question may follow the card once it closes, as it follows the popup.
   const afterWelcome = welcomeFinishedThisLaunch() || launchDialogShown() === "mausbot" || firstChat;
   const consentWaits = welcomeFinishedThisLaunch() || firstChat;
@@ -325,10 +325,10 @@ export function AppNotices({ quiet = false, viewer = null, now = Date.now }: { q
   const grokNow = !grokDue ? false
     : !viewer || (desktop && !desktopState) || organization === null || firstChat === null || mausBotFirst || moving === null || grokLanding || grokBlocked ? null : true;
   // What's new: once some bot has answered, the launch a new install's welcome finished in included. Never in the launch
-  // MausBot's card took, over a first run's own screens or another dialog, during a live call or a move.
+  // Open_Ru_bot's card took, over a first run's own screens or another dialog, during a live call or a move.
   const whatsNewNow = !whatsNewOwed || moving || firstChat === true || launchDialogShown() === "mausbot" ? false
     : whatsNewState === "loading" || !viewer || organization === null || (desktop && !desktopState) || firstChat === null || mausBotFirst || moving === null || whatsNewBlocked ? null : true;
-  // A card from the project's announcements file: never in the launch a welcome or MausBot's card took, else the built-in
+  // A card from the project's announcements file: never in the launch a welcome or Open_Ru_bot's card took, else the built-in
   // sponsor card's exclusions, and src/lib/announcements.ts's rules for which card and for whom (once per person, one
   // sponsor card a week, none on a branded build).
   const remoteCards = useAnnouncementCards(!branded);
@@ -342,7 +342,7 @@ export function AppNotices({ quiet = false, viewer = null, now = Date.now }: { q
   });
   const announcement = picked && picked !== "wait" ? picked : null;
   // Teams: once for whom What's new has nothing, ahead of every other notice, on every page but a branded build's or an
-  // organization's desktop; never in the launch a welcome or MausBot's card took, before a first reply, over a first run's
+  // organization's desktop; never in the launch a welcome or Open_Ru_bot's card took, before a first reply, over a first run's
   // own screens or another dialog, during a live call or a move.
   const teamsSeen = noticeSeen(record, TEAMS_NOTICE) || Boolean(desktopState?.seen.includes(TEAMS_NOTICE));
   const teamsHere = !branded && whatsNewTeam !== null && !teamsSeen && !whatsNewOwed;
@@ -350,7 +350,7 @@ export function AppNotices({ quiet = false, viewer = null, now = Date.now }: { q
   const teamsNow = !teamsHere || moving || afterWelcome === true ? false
     : organization === null || !viewer || (desktop && !desktopState) || afterWelcome === null || mausBotFirst || moving === null || teamsBlocked ? null : true;
   // New in Team mode: once per person on a Team Cloud, in a later launch than What's new; never in the launch a welcome or
-  // MausBot's card took, over another dialog, during a live call or a move.
+  // Open_Ru_bot's card took, over another dialog, during a live call or a move.
   const teamNewsHere = team && !branded && !noticeSeen(record, TEAM_NEWS_NOTICE) && !whatsNewOwed;
   const teamNewsBlocked = useOtherDialogOpen(teamNewsHere, true) || liveCall;
   const teamNewsNow = !teamNewsHere || moving || afterWelcome === true ? false
@@ -360,14 +360,14 @@ export function AppNotices({ quiet = false, viewer = null, now = Date.now }: { q
     : picked === "wait" || !viewer || organization === null || moving === null || firstChat === null || mausBotFirst || liveCall || (desktop && !desktopState) ? null : true;
   const remembering = { desktop, liveIds: new Set(remoteCards.map(card => card.id)), save: (hintsSeen: string[]) => void api("/api/config", { method: "PUT", body: JSON.stringify({ onboarding: { hintsSeen } }) })
     .then(config => dispatch({ type: "configStatus", config })).catch(() => {}) };
-  // The sponsor's card: never in the launch a welcome or MausBot's card took, before a first reply, during a live call or a
+  // The sponsor's card: never in the launch a welcome or Open_Ru_bot's card took, before a first reply, during a live call or a
   // move; it waits until this place's settings are read.
   const modelgoNow = !modelgoHere || moving || afterWelcome === true ? false
     : !config || !viewer || organization === null || (desktop && !desktopState) || afterWelcome === null || mausBotFirst || moving === null || liveCall ? null : true;
   const adplugSeen = noticeSeen(record, ADPLUG_CARD_NOTICE) || Boolean(desktopState?.seen.includes(ADPLUG_CARD_NOTICE));
   const adplugNow = !promotions || branded || adplugSeen || moving || afterWelcome === true ? false
     : !config || !viewer || organization === null || (desktop && !desktopState) || afterWelcome === null || mausBotFirst || moving === null || liveCall ? null : true;
-  // Never in the launch a welcome or MausBot's card took, before a first reply, over another dialog or a card asking the
+  // Never in the launch a welcome or Open_Ru_bot's card took, before a first reply, over another dialog or a card asking the
   // person something, while a bot waits on them, during a live call or a move; it waits for the offer's price to be read (or
   // found unreadable), then for the window to be quiet a few seconds, counted again from the start after every wait.
   const cloudOfferBlocked = useOtherDialogOpen(cloudOfferHere === true && !cloudOfferOpen, true, true) || liveCall || awaitingYou;
@@ -402,7 +402,7 @@ export function AppNotices({ quiet = false, viewer = null, now = Date.now }: { q
     [PHONE_UPDATE_NOTICE]: phoneNow,
     [CLOUD_OFFER_NOTICE]: cloudOfferNow,
     [WHATS_NEW_NOTICE]: whatsNewNow,
-    // Never in the launch whose welcome just finished, nor over MausBot's first-launch card.
+    // Never in the launch whose welcome just finished, nor over Open_Ru_bot's first-launch card.
     [SIMPLE_MODE_NOTICE]: !simpleDue || afterWelcome === true ? false : afterWelcome === null || mausBotFirst || simpleBlocked ? null : true,
     [UPDATES_CONSENT_NOTICE]: consentNow,
     [TWO_PLACES_NOTICE]: twoFact,
@@ -424,7 +424,7 @@ export function AppNotices({ quiet = false, viewer = null, now = Date.now }: { q
   useEffect(() => {
     if (!shownKey || !notice) return;
     markLaunchNotice(notice);
-    // The popups and the question own this launch: MausBot's first-launch card waits for a later one.
+    // The popups and the question own this launch: Open_Ru_bot's first-launch card waits for a later one.
     if (shownKey === TEAMS_NOTICE || shownKey === TEAM_NEWS_NOTICE || shownKey === GROK_MOVE_NOTICE || shownKey === SIMPLE_MODE_NOTICE || shownKey === WHATS_NEW_NOTICE || shownKey === UPDATES_CONSENT_NOTICE
       || shownKey === CLOUD_OFFER_NOTICE) markLaunchDialog("notices");
     if (shownKey === CLOUD_INTRO) {

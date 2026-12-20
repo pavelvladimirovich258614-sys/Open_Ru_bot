@@ -1,6 +1,6 @@
 // The Claude CLI waits for every MCP server to answer `initialize` and its lists before it sends the first request, so one
 // slow server (connected apps listing over the network, the host computer's driver, a person's own server) holds the
-// first reply. This front sits in OpenMausBot's own stdio proxy, between the CLI and that server, and answers the CLI
+// first reply. This front sits in Open_Ru_bot's own stdio proxy, between the CLI and that server, and answers the CLI
 // at once from what the same server answered last time, kept on disk per bot and per configuration, while the real
 // server starts behind it. Everything else the CLI sends waits until the real server has answered its own `tools/list`;
 // a list that came out different replaces the saved one and the CLI is told (`notifications/tools/list_changed`, which

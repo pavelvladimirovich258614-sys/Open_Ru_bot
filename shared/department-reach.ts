@@ -53,7 +53,7 @@ export const stricterReach = (own: DepartmentReach | undefined, floor: TeamCoord
 const botRules = (rules: TeamCoordinationRules | null | undefined, id: string) => rules?.bots && Object.hasOwn(rules.bots, id) ? rules.bots[id] : undefined;
 
 /** Which of the team's own rules stops `from` handing work to `target`, or null. Unlike the department rule these hold
- * everywhere: in a department, in a room, for a Chief and for a person's own MausBot. */
+ * everywhere: in a department, in a room, for a Chief and for a person's own Open_Ru_bot. */
 export function teamRuleWall(from: ReachBot, target: ReachBot, rules: TeamCoordinationRules | null | undefined): "never" | "only" | "blocked" | null {
   if (!rules) return null;
   const own = botRules(rules, from.id);
@@ -68,7 +68,7 @@ export function teamRuleWall(from: ReachBot, target: ReachBot, rules: TeamCoordi
 export const worksAlsoWith = (from: ReachBot, target: ReachBot, rules: TeamCoordinationRules | null | undefined): boolean =>
   botRules(rules, from.id)?.also?.includes(target.id) === true;
 
-/** Whom the other bots hand work to while the Chief coordinates: a Chief of Staff, or a person's own MausBot. */
+/** Whom the other bots hand work to while the Chief coordinates: a Chief of Staff, or a person's own Open_Ru_bot. */
 export const coordinates = (bot: Pick<ReachBot, "chiefOfStaff" | "defaultBot">): boolean => bot.chiefOfStaff === true || Boolean(bot.defaultBot);
 
 /** While the Chief coordinates: a hand-off with no Chief at either end. */
@@ -79,7 +79,7 @@ export const skipsChief = (from: ReachBot, target: ReachBot): boolean => !coordi
 export type DepartmentWall = "closed" | "through-own-chief" | "through-their-chief" | "no-chief";
 
 /** The department rule alone, for two bots the rest of the reach rules already allow. Bots outside any department, two bots
- * in one department, a person's own MausBot and a Chief someone owns with that person's bots are never walled; a Chief in
+ * in one department, a person's own Open_Ru_bot and a Chief someone owns with that person's bots are never walled; a Chief in
  * charge of a department reaches into it under every rule. */
 export function departmentWall(from: ReachBot, target: ReachBot, reach: DepartmentReach | undefined, bots: readonly ReachBot[]): DepartmentWall | null {
   if (!reach || reach === "open") return null;

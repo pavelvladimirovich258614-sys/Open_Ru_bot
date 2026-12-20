@@ -1,5 +1,5 @@
 // The token requests every MCP sign-in makes (server/mcp-oauth.ts): a form POST with the app's client proof, and the tokens
-// out of its answer. Also used for MausBot's own Google app through the sign-in relay, which takes the same requests.
+// out of its answer. Also used for Open_Ru_bot's own Google app through the sign-in relay, which takes the same requests.
 import type { McpOAuthTokens } from "./mcp-oauth-store.ts";
 
 export type TokenAuthMethod = "none" | "client_secret_post" | "client_secret_basic";

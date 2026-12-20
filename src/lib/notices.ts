@@ -1,6 +1,6 @@
 import { hintSeen, hintSeenPatch, type OnboardingStatus } from "@/lib/onboarding";
 
-/** "MausBot is better with your team": once per person whom What's new has nothing for (a Team Cloud's members), on every
+/** "Open_Ru_bot is better with your team": once per person whom What's new has nothing for (a Team Cloud's members), on every
  * surface but a branded build or an organization's desktop. On a Team Cloud its record is each person's (TEAM_PERSONAL_HINTS). */
 export const TEAMS_NOTICE = "teams-2026-11b";
 /** What's new (src/lib/whats-new.ts whatsNewCarousel): each person sees it once, as the launch's notice. A new id shows it
@@ -45,11 +45,11 @@ export const MODELGO_CARD_CAMPAIGN = "2026-12";
  * notice to act on, ahead of the sponsor's card, so one launch shows one of them. Only closing or using it counts it as seen;
  * nothing else does, the sponsor's card included. Counted on adplug_offer. */
 export const ADPLUG_CARD_NOTICE = "adplug-offer-2026-12";
-/** The MausBot Cloud popup (src/lib/cloud-offer-popup.ts): once per desktop, to someone on this computer's page with no Cloud
- * plan, the first time the window is quiet after this update, ahead of What's new and every other offer. Get MausBot Cloud,
+/** The Open_Ru_bot Cloud popup (src/lib/cloud-offer-popup.ts): once per desktop, to someone on this computer's page with no Cloud
+ * plan, the first time the window is quiet after this update, ahead of What's new and every other offer. Get Open_Ru_bot Cloud,
  * Not now, the X and Escape count it seen; a new id shows it once more. */
 export const CLOUD_OFFER_NOTICE = "cloud-offer-2026-12";
-/** Update MausBot on your phone: once per phone with an older app after this computer's secure link ended. */
+/** Update Open_Ru_bot on your phone: once per phone with an older app after this computer's secure link ended. */
 export const PHONE_UPDATE_NOTICE = "phone-app-update";
 /** A card from the project's announcements file (src/lib/announcements.ts keeps which ones each person saw, and allows one a
  * launch): after every notice someone must act on and every built-in offer, and it may follow the launch's notice once that

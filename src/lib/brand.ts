@@ -26,7 +26,7 @@ export function brand(): Brand {
   return current.brand;
 }
 
-/** The name a person reads: a white-label brand file's own name, else MausBot. `brand().name` stays the project's name. */
+/** The name a person reads: a white-label brand file's own name, else Open_Ru_bot. `brand().name` stays the project's name. */
 export function productName(): string {
   return current.source === "file" ? current.brand.name : PRODUCT_NAME;
 }

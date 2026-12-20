@@ -23,7 +23,7 @@ export function teamPeoplePage(team: { id: string; cloudPage?: string } | null |
   const base = serverBase(team?.cloudPage);
   return team && base ? `${base}/team/${encodeURIComponent(team.id)}/${TEAM_PEOPLE_PAGES[open]}` : null;
 }
-/** The team's admin pages on MausBot Cloud: people, apps, usage, rules and settings. */
+/** The team's admin pages on Open_Ru_bot Cloud: people, apps, usage, rules and settings. */
 export function teamAdminPage(team: { id: string; cloudPage?: string } | null | undefined): string | null {
   const base = serverBase(team?.cloudPage);
   return team && base ? `${base}/team/${encodeURIComponent(team.id)}` : null;
@@ -105,7 +105,7 @@ export async function ownerPageFrameUrl(url: string): Promise<string | null> {
   const pageId = ownerPageId(url);
   if (!pageId) return null;
   try {
-    // Over MausBot Relay the app's own address is not the server, so a frame there could not reach the page.
+    // Over Open_Ru_bot Relay the app's own address is not the server, so a frame there could not reach the page.
     if ((await import("./relay-server")).relayLink()) return null;
     const { api } = await import("@/state/api");
     const once = new URL((await api<{ url: string }>(`/api/published-pages/${pageId}/open`, { method: "POST", body: "{}" })).url, window.location.origin);

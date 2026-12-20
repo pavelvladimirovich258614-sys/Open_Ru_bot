@@ -19,10 +19,10 @@ const LABEL = new Map(GOOGLE_SERVICES.map((service) => [service.id, service.labe
 const SETUP_STEPS: LocaleKey[] = ["google.ownApp.step1", "google.ownApp.step2", "google.ownApp.step3", "google.ownApp.step4", "google.ownApp.step5"];
 export const GOOGLE_CARD_SEARCH = "google gmail calendar drive docs sheets slides tasks chat contacts email";
 
-/** What to do when Google refuses every call: the person's own app needs its AI-agent box; MausBot's own is ours to fix. */
+/** What to do when Google refuses every call: the person's own app needs its AI-agent box; Open_Ru_bot's own is ours to fix. */
 const agentAppAdvice = (app: GoogleConnectionStatus["app"]) => t(app.source === "built-in" ? "google.agentAppBuiltIn" : "google.agentApp");
 
-/** OpenMausBot's own mark for the Google card: no Google artwork is bundled. */
+/** Open_Ru_bot's own mark for the Google card: no Google artwork is bundled. */
 function GoogleMark() {
   return (
     <svg viewBox="0 0 40 40" className="size-10 shrink-0 rounded-[8px]" aria-hidden="true">
@@ -90,7 +90,7 @@ export function GoogleCard({ refreshKey = 0, onConnection, onOpenEmail }: {
     : {};
 
   /** Save the switches (and the app, when its form is filled), then sign in for whatever still needs it. */
-  /** `builtIn`: go back to MausBot's own Google app, clearing the person's. */
+  /** `builtIn`: go back to Open_Ru_bot's own Google app, clearing the person's. */
   const save = async (services: Set<GoogleServiceId>, withSignIn: boolean, builtIn = false) => {
     if (busy || signIn.current) return;
     // Reserve the tab during the click, before a request uses up the browser's user activation.

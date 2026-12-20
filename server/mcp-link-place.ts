@@ -1,4 +1,4 @@
-// Which servers keep a MausBot MCP link of their own, and who may read and change it there (routes/setup-import.ts).
+// Which servers keep a Open_Ru_bot MCP link of their own, and who may read and change it there (routes/setup-import.ts).
 import type { RequestAuth } from "./request-auth.ts";
 import type { SetupImportRouteDeps } from "./routes/setup-import.ts";
 

@@ -128,11 +128,11 @@ export function serverInstall(env: NodeJS.ProcessEnv = process.env, script = pro
 export const OWNER_LENDING = Object.freeze({ sharedComputers: true, lendingDetails: true, commandTimeouts: true, longCommands: true, fileEdits: true, parallelJobs: true, lentMcp: true, mcpCaller: true } as const);
 
 export function environmentDescriptor(input: { environmentId: string; desktopManaged: boolean; emailSignIn?: boolean; sharedComputers?: boolean; cloudHome?: boolean; cloudTeam?: boolean; ownHome?: boolean; cloudBotMove?: boolean; botLink?: boolean; label?: string; emailApp?: boolean; hostedApp?: boolean;
-  /** MausBot's browser link opens here: a place that lends the person's Chrome, never a team Cloud or a hosted workspace. */
+  /** Open_Ru_bot's browser link opens here: a place that lends the person's Chrome, never a team Cloud or a hosted workspace. */
   link?: boolean;
-  /** MausBot may sign in through this desktop app: it is one, and it trusts some extension ID (OMB_EXTENSION_IDS). */
+  /** Open_Ru_bot may sign in through this desktop app: it is one, and it trusts some extension ID (OMB_EXTENSION_IDS). */
   extensionLogin?: boolean;
-  /** This place trusts some extension ID: a code MausBot redeems here is bound to its copy. */
+  /** This place trusts some extension ID: a code Open_Ru_bot redeems here is bound to its copy. */
   extensionTrusted?: boolean;
   /** Security: false for a caller who has not signed in (GET /.well-known/openmausbot/environment). A stranger learns no
    * host name (an unnamed server's label is "") and no operating system. `version` stays: released desktop apps read it

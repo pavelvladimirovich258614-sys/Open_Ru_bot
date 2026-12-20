@@ -25,14 +25,14 @@ const thawBody = z.object({ automations: z.literal("off").optional() });
 
 export function createMoveFreezeRoutes({ freeze, busy, automationsOff, platform = process.platform }: MoveFreezeRouteDeps): RouteHandler {
   return async ({ req, res, path, method, auth, json, readBody }) => {
-    // Health still answers: without it the companion tells the phone OpenMausBot isn't ready here, and the phone keeps
+    // Health still answers: without it the companion tells the phone Open_Ru_bot isn't ready here, and the phone keeps
     // trying instead of reading the reason.
     if (auth.kind === "loopback" && auth.companionDevice && freeze.frozen() && freeze.lifts() && !(method === "GET" && path === "/api/health")) {
       const place = freeze.place();
       return json(res, 410, { error: phoneMovedRefusal(place, platform), code: "home_moved", ...(place ? { place } : {}) });
     }
     if (path === "/api/move/freeze") {
-      if (auth.kind !== "loopback") return json(res, 403, { error: "Only OpenMausBot on this computer can do this." });
+      if (auth.kind !== "loopback") return json(res, 403, { error: "Only Open_Ru_bot on this computer can do this." });
       if (method === "GET") {
         const who = busy();
         const cloud = freeze.cloud(), place = freeze.place();

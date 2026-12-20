@@ -62,7 +62,7 @@ export const SERVICE_ALLOW: ReadonlyArray<{ methods: readonly string[]; path: Re
   { methods: ["GET"], path: /^\/api\/auth\/session$/ },
   { methods: ["GET"], path: /^\/api\/edition$/ },
   { methods: ["GET"], path: /^\/api\/brand$/ },
-  { methods: ["GET"], path: /^\/api\/seats$/ }, // a number: the MausBot connector on the same server reads it
+  { methods: ["GET"], path: /^\/api\/seats$/ }, // a number: the Open_Ru_bot connector on the same server reads it
   { methods: ["GET"], path: /^\/api\/bots$/ },
   { methods: ["GET"], path: /^\/api\/threads\/[\w-]+\/messages$/ },
   { methods: ["GET"], path: /^\/api\/attachments\/[\w.-]+$/ },
@@ -114,7 +114,7 @@ function loopbackTrust(input: Parameters<typeof resolveLoopbackTrust>[0]): { tru
   const raw = (input.env ?? process.env).OMB_LOOPBACK_TRUST;
   const requested = raw?.trim().toLowerCase();
   if (input.cloudHome) {
-    return { trust: "service", reason: "MausBot Cloud home", ...(raw !== undefined && requested !== "service" ? { warning: "OMB_LOOPBACK_TRUST is ignored on a MausBot Cloud home: a local request is always a service" } : {}) };
+    return { trust: "service", reason: "Open_Ru_bot Cloud home", ...(raw !== undefined && requested !== "service" ? { warning: "OMB_LOOPBACK_TRUST is ignored on a Open_Ru_bot Cloud home: a local request is always a service" } : {}) };
   }
   if (input.desktopManaged) {
     return { trust: "owner", reason: "desktop app", ...(raw !== undefined ? { warning: "OMB_LOOPBACK_TRUST is ignored in the desktop app" } : {}) };
@@ -371,7 +371,7 @@ export const CLIENT_ALLOW: ReadonlyArray<{
   // A Team Cloud member's own Claude subscription sign-in, in their own engine home; anywhere else it is not found.
   { methods: ["POST"], path: /^\/api\/instances\/[\w.-]+\/own-auth\/(?:start|complete|cancel|sign-out)$/ },
   { methods: ["GET"], path: /^\/api\/instances\/[\w.-]+\/own-auth\/status$/ },
-  // A self-hosted member's own code for MausBot: it carries their address and scopes, never more.
+  // A self-hosted member's own code for Open_Ru_bot: it carries their address and scopes, never more.
   { methods: ["POST"], path: /^\/api\/auth\/member-code$/ },
   // A Team Cloud member's own phone: the code carries their address and role, never more (routes/team-phone.ts).
   { methods: ["POST"], path: /^\/api\/team\/phone-pairing$/ },
@@ -434,7 +434,7 @@ export const CLIENT_ALLOW: ReadonlyArray<{
   { methods: ["POST"], path: /^\/api\/bots\/[\w-]+\/start-fresh$/ },
   { methods: ["POST"], path: /^\/api\/bots\/[\w-]+\/skill-review$/ },
   { methods: ["POST"], path: /^\/api\/bots\/[\w-]+\/context$/ },
-  { methods: ["POST"], path: /^\/api\/bots\/[\w-]+\/helper-followup$/ }, // MausBot's own person only: see mayFollowUp
+  { methods: ["POST"], path: /^\/api\/bots\/[\w-]+\/helper-followup$/ }, // Open_Ru_bot's own person only: see mayFollowUp
   { methods: ["POST"], path: /^\/api\/bots\/[\w-]+\/interrupt$/ },
   { methods: ["POST"], path: /^\/api\/bots\/[\w-]+\/read$/ },
   { methods: ["DELETE"], path: /^\/api\/bots\/[\w-]+\/queue\/[\w-]+$/ },
@@ -631,22 +631,22 @@ export function requiredScope(
   return "admin";
 }
 
-// Security: a session of MausBot, the Chrome extension (one bound to a copy's installation), is never admin anywhere,
+// Security: a session of Open_Ru_bot, the Chrome extension (one bound to a copy's installation), is never admin anywhere,
 // whatever role it records. It reaches what a paired chat device reaches and its own routes below, never a route that makes
-// a code, a key, a sign-in or a lent computer, so nothing it opens outlives "remove MausBot". Handlers see `["client"]`
+// a code, a key, a sign-in or a lent computer, so nothing it opens outlives "remove Open_Ru_bot". Handlers see `["client"]`
 // everywhere; the role its session records only says whose it is (a personal Cloud's owner's lines, cards and Chrome).
-/** MausBot's own routes beyond a chat device's: renewing its places through the desktop app, and its browser link in the
+/** Open_Ru_bot's own routes beyond a chat device's: renewing its places through the desktop app, and its browser link in the
  * person's Chrome (whose handlers decide who may link). */
 export const MAUSBOT_ROUTES: ReadonlyArray<{ methods: readonly string[]; path: RegExp }> = [
   { methods: ["POST"], path: /^\/api\/auth\/extension-login\/renew$/ },
   { methods: ["POST"], path: /^\/api\/browser\/extension-link\/ticket$/ },
   { methods: ["GET"], path: /^\/api\/browser\/extension-link$/ },
 ];
-/** A chat device's routes MausBot never reaches: each makes a code, a sign-in or a link of its own (its member code is only
+/** A chat device's routes Open_Ru_bot never reaches: each makes a code, a sign-in or a link of its own (its member code is only
  * ever for its own copy: routes/member-code.ts). */
 export const MAUSBOT_NEVER: readonly RegExp[] = [
   /^\/api\/team\/phone-pairing$/, /^\/api\/shared-computers(?:\/|$)/, /^\/api\/phones\/self(?:\/|$)/,
-  // A bot's API key, and a sign-in that moves a bot in: credentials of their own that would outlive removing MausBot.
+  // A bot's API key, and a sign-in that moves a bot in: credentials of their own that would outlive removing Open_Ru_bot.
   /^\/api\/bots\/[\w-]+\/bot-api(?:\/|$)/, /^\/api\/team-move-in(?:\/|$)/,
 ];
 
@@ -664,7 +664,7 @@ const CLIENT_BOT_PATCH_FIELDS = new Set([
 const SHARED_LOOK_FIELDS = new Set([
   "color", "mascotExpression", "mascotBody", "mascotFaceColor", "mascotBodyColor", "mascotMaterial", "avatarUrl", "avatarCrop", "avatarZoom", "avatarFocusX", "avatarFocusY",
 ]);
-/** `ownMausBot`: the session's own MausBot on a Team Cloud, which its member may also rename. `teamMember`: a Team Cloud
+/** `ownMausBot`: the session's own Open_Ru_bot on a Team Cloud, which its member may also rename. `teamMember`: a Team Cloud
  * member's session, which changes no other bot's look. */
 export function clientBotPatchViolation(body: unknown, ownMausBot = false, teamMember = false): string | null {
   if (!body || typeof body !== "object" || Array.isArray(body)) return "body";
@@ -688,7 +688,7 @@ export function pairedDeviceBotPatchViolation(body: unknown): string | null {
 
 /** All a paired device or a Team Cloud move-in may give a bot it makes or brings in: who the bot is, how it looks, its
  * own playbooks, projects and library skills, and which of this place's models it runs on. Everything else (what it may
- * do and reach, where it runs, its department, whom it answers to or directs, whether it is the MausBot or a package's
+ * do and reach, where it runs, its department, whom it answers to or directs, whether it is the Open_Ru_bot or a package's
  * bot) only an admin on the host sets. */
 const BOT_PROFILE_SETTINGS: ReadonlySet<string> = new Set([
   ...CLIENT_BOT_PATCH_FIELDS, ...BOT_PROFILE_PATCH_FIELDS, "hidden",
@@ -910,7 +910,7 @@ export function resolveRequestAuth(req: IncomingMessage, options: ResolveOptions
       ) {
         return { auth: { kind: "loopback", scopes: LOOPBACK_SCOPES }, status: 401, error: "" };
       }
-      // The MausBot connector's licence-state read: it reaches the route, which answers only a digest of a licence this
+      // The Open_Ru_bot connector's licence-state read: it reaches the route, which answers only a digest of a licence this
       // server accepted (routes/license.ts), and with six fields of state, never the licence.
       if (connectorLicenseRead(method, path, headerValue(req.headers[LICENSE_PROOF_HEADER]))) {
         return { auth: { kind: "loopback", scopes: SERVICE_SCOPES, trust: "service" }, status: 401, error: "" };

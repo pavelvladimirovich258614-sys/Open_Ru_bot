@@ -12,7 +12,7 @@ export interface GoogleSignIn {
   services: readonly GoogleService[];
   /** The address the one sign-in is bound to; it also fixes the loopback port Google returns to. */
   accountUrl: string;
-  /** MausBot's own Google app, as the sign-in relay describes it (google-sign-in-relay.ts): null while there is none. Its
+  /** Open_Ru_bot's own Google app, as the sign-in relay describes it (google-sign-in-relay.ts): null while there is none. Its
    * services are the ones Google approved for it, each with the scopes approved; a service left out is offered only with
    * the person's own app. */
   builtIn: BuiltInGoogleSource;
@@ -40,12 +40,12 @@ function onPersonalCloud(): RelayAccess | null {
 export const GOOGLE_SIGN_IN: GoogleSignIn = {
   services: GOOGLE_SERVICES,
   accountUrl: GOOGLE_ACCOUNT_URL,
-  // Only a personal MausBot Cloud has it: everywhere else this never asks the relay, and the person's own app is the way in.
+  // Only a personal Open_Ru_bot Cloud has it: everywhere else this never asks the relay, and the person's own app is the way in.
   builtIn: createBuiltInGoogleSource({ access: onPersonalCloud, file: builtInGoogleCacheFile(), known: GOOGLE_SERVICES.map((service) => service.id) }),
   issuer: isGoogleIdentityIssuer,
 };
 
-/** Whether this sign-in is MausBot's own app's, made here through the relay: the one Google sign-in, refreshing at exactly
+/** Whether this sign-in is Open_Ru_bot's own app's, made here through the relay: the one Google sign-in, refreshing at exactly
  * this Cloud's own Admin's token route. Only the relay's config puts that address on a record (relayMetadata), so an MCP
  * server's own discovery can never make a sign-in of its own look like one. */
 export function isRelayRecord(google: GoogleSignIn, key: string, record: { tokenEndpoint?: string }): boolean {
@@ -80,7 +80,7 @@ export function chosenGoogleServices(google: GoogleSignIn, clients: Clients): Go
   return google.services.filter((service) => (clients(service.name, service.url)?.scopes?.length ?? 0) > 0);
 }
 
-/** Which Google app signs in: the person's own, kept on the service entries like any MCP server's app, else MausBot's own
+/** Which Google app signs in: the person's own, kept on the service entries like any MCP server's app, else Open_Ru_bot's own
  * through the relay, which holds its secret: the app never has one. */
 export function googleClient(google: GoogleSignIn, clients: Clients): { clientId: string; clientSecret?: string; relay?: BuiltInGoogleApp } | null {
   for (const service of google.services) {
@@ -120,7 +120,7 @@ export interface GoogleRequest {
   client: McpOAuthClientConfig & { clientId: string };
   /** Added to the authorization request. */
   authorize: Array<[string, string]>;
-  /** MausBot's own app: the relay builds the authorize address from these services, and adds Google's own words. */
+  /** Open_Ru_bot's own app: the relay builds the authorize address from these services, and adds Google's own words. */
   relay?: { app: BuiltInGoogleApp; services: string[]; consent: boolean; loginHint?: string };
 }
 

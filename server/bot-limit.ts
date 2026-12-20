@@ -22,7 +22,7 @@ export function workspaceBotLimit(env: NodeJS.ProcessEnv, selfHosted: boolean): 
   const raw = env.OMB_MAX_WORKSPACE_BOTS?.trim();
   if (!raw) return { limit: DEFAULT_MAX_WORKSPACE_BOTS, ignored: null };
   if (!selfHosted) {
-    return { limit: DEFAULT_MAX_WORKSPACE_BOTS, ignored: `OMB_MAX_WORKSPACE_BOTS is ignored on a MausBot Cloud or hosted workspace; the plan's limit of ${DEFAULT_MAX_WORKSPACE_BOTS} bots applies` };
+    return { limit: DEFAULT_MAX_WORKSPACE_BOTS, ignored: `OMB_MAX_WORKSPACE_BOTS is ignored on a Open_Ru_bot Cloud or hosted workspace; the plan's limit of ${DEFAULT_MAX_WORKSPACE_BOTS} bots applies` };
   }
   const asked = /^\d+$/.test(raw) ? Number(raw) : NaN;
   if (!(asked >= DEFAULT_MAX_WORKSPACE_BOTS)) {

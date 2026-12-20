@@ -75,7 +75,7 @@ export interface ThreadRouteDeps {
   /** The bots in this person's own order (a Team Cloud's User); the team's order anywhere else. */
   botOrderFor?(auth: RequestAuth, bots: readonly BotRecord[]): readonly BotRecord[];
   visibleTo(viewer: Viewer): VisibleSet;
-  /** A Team Cloud: gives a member their own MausBot once, before their first list of bots. */
+  /** A Team Cloud: gives a member their own Open_Ru_bot once, before their first list of bots. */
   memberDefaultBot?(email: string): unknown;
   /** `?threads=page`: what keeps an idle conversation of this bot in the first page, beyond what each one says of itself. */
   threadGuards?(botId: string): ThreadListGuards;

@@ -27,7 +27,7 @@ export interface PointBot {
   [key: string]: unknown;
 }
 
-/** The bot a point goes to: the one last asked from here, else the one open in the app's window, else MausBot, this
+/** The bot a point goes to: the one last asked from here, else the one open in the app's window, else Open_Ru_bot, this
  * computer's own helper, else the Chief. */
 export function pointBot<T extends PointBot>(bots: readonly T[], last: string | null = readPointBot(), open: string | null = readLastConversation()): T | null {
   const shown = bots.filter((bot) => !bot.hidden || bot.defaultBot);

@@ -17,7 +17,7 @@ export const dumpedPid = (dump: string): number => JSON.parse(readFileSync(dump,
 
 
 /** The fake CLI asks these at the start of its next turn: a permission through the SDK's permission callback, or a call of
- * OpenMausBot's in-process question tool (`{server: "ogb", tool: "ask_user"}`). `log` gets each answer. */
+ * Open_Ru_bot's in-process question tool (`{server: "ogb", tool: "ask_user"}`). `log` gets each answer. */
 export function fakeAsks(asks: unknown[], log?: string): void {
   vi.stubEnv("FAKE_CLAUDE_PERMISSION_ASKS", JSON.stringify(asks));
   if (log) vi.stubEnv("FAKE_CLAUDE_PERMISSION_LOG", log);

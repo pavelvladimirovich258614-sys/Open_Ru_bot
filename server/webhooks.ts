@@ -325,7 +325,7 @@ function serializePayload(payload: JsonValue): string {
     }
   }
   if (text.length <= MAX_EVENT_CHARS) return text;
-  return `${text.slice(0, MAX_EVENT_CHARS)}\n\n[Payload truncated by OpenMausBot]`;
+  return `${text.slice(0, MAX_EVENT_CHARS)}\n\n[Payload truncated by Open_Ru_bot]`;
 }
 
 function previewPayload(payload: JsonValue): string {
@@ -691,7 +691,7 @@ export class WebhookManager {
       payload,
       contentType: "application/json",
       eventName,
-      userAgent: "OpenMausBot webhook tester",
+      userAgent: "Open_Ru_bot webhook tester",
       deliveryId: `test-${randomUUID()}`,
     }, true);
   }

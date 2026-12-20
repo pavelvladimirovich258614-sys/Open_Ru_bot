@@ -46,7 +46,7 @@ export const screenPickSchema = z.object({
   said: said.optional(),
 }).strict().refine((pick) => (pick.what === "trail") === Boolean(pick.path));
 
-const NOTE = "While writing this message the person pointed at their own screen, outside OpenMausBot. Each picture named is attached: the display as they saw it (or the picture crop specified below), with the pointer's path drawn as a line that is red where it started and turns amber toward where it was let go, or a pointer mark at a spot they held still. Places are display points from the display's top left. The app may have changed since.";
+const NOTE = "While writing this message the person pointed at their own screen, outside Open_Ru_bot. Each picture named is attached: the display as they saw it (or the picture crop specified below), with the pointer's path drawn as a line that is red where it started and turns amber toward where it was let go, or a pointer mark at a spot they held still. Places are display points from the display's top left. The app may have changed since.";
 
 const pt = (value: number) => Math.round(value);
 

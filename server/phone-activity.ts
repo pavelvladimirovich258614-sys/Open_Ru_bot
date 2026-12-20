@@ -101,7 +101,7 @@ function headlineFor(template: string, name: string): string {
 
 function clipName(name: string): string {
   const points = [...name.replace(/[\p{Cc}\u2028\u2029]/gu, " ").trim()];
-  return (points.length > PUSH_NAME_MAX ? `${points.slice(0, PUSH_NAME_MAX - 1).join("")}…` : points.join("")) || "MausBot";
+  return (points.length > PUSH_NAME_MAX ? `${points.slice(0, PUSH_NAME_MAX - 1).join("")}…` : points.join("")) || "Open_Ru_bot";
 }
 
 export class PhoneActivity {

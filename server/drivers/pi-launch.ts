@@ -1,5 +1,5 @@
 // What a pi turn's process is launched with, and the contract a kept process serves a later turn under. The model, the
-// thinking level, the session to resume and OpenMausBot's standing prompt go on the command line, so pi starts ready and
+// thinking level, the session to resume and Open_Ru_bot's standing prompt go on the command line, so pi starts ready and
 // a turn sends nothing before its prompt but one get_state.
 import { createHash } from "node:crypto";
 import { mkdtempSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
@@ -48,7 +48,7 @@ export interface PiLaunch {
   /** The session the turn resumes, when it can be resumed here; null starts a new one. */
   sessionPath: string | null;
   chosen: { provider: string; modelId: string } | null;
-  /** OpenMausBot's standing prompt, which pi's system prompt holds; null when the turn has no split prompt. */
+  /** Open_Ru_bot's standing prompt, which pi's system prompt holds; null when the turn has no split prompt. */
   stable: string | null;
   roster: string;
   contract: string;

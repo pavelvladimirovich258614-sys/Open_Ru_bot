@@ -44,7 +44,7 @@ export function createDepartmentWall<T extends WallBot>(deps: DepartmentWallDeps
     const hub = deps.bots().find((bot) => !bot.hidden && bot.chiefOfStaff === true && !bot.section?.trim() && !botOwner(bot));
     return hub ? peerName(hub.name) : null;
   };
-  /** The Chief `from` reports to: its department's, else the team's own, else any Chief or person's own MausBot. */
+  /** The Chief `from` reports to: its department's, else the team's own, else any Chief or person's own Open_Ru_bot. */
   const chiefFor = (from: WallBot): string | null => {
     const named = chiefOf(from.section?.trim() || "") ?? teamChief();
     if (named) return named;
@@ -136,7 +136,7 @@ export function startDepartmentWall<T extends WallBot>(deps: DepartmentWallDeps<
   return host;
 }
 
-/** The departments and bots the admin portal's Rules page picks from: no hidden bot, no person's own MausBot. */
+/** The departments and bots the admin portal's Rules page picks from: no hidden bot, no person's own Open_Ru_bot. */
 export function teamRosterOf(bots: readonly WallBot[], departments: readonly string[]): TeamRoster {
   return {
     departments: departments.map((name) => name.trim()).filter(Boolean),

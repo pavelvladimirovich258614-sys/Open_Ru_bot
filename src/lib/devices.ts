@@ -100,7 +100,7 @@ export interface SignedInDevice {
   person?: string;
   token?: true;
   deviceKind?: SessionDeviceKind;
-  /** A copy of MausBot: its sessions here are one device, and removing it removes them all. */
+  /** A copy of Open_Ru_bot: its sessions here are one device, and removing it removes them all. */
   installation?: string;
 }
 

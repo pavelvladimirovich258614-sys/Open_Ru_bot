@@ -98,7 +98,7 @@ export function quickActionsPrompt(facts: QuickActionFacts): string {
   const apps = facts.apps.map((app) => factLine(app, 40)).filter(Boolean);
   const recent = facts.recent.map((title) => factLine(title, 80)).filter(Boolean);
   return [
-    "You write quick actions for a bot in OpenMausBot, an app where people get everyday help from AI helpers called bots.",
+    "You write quick actions for a bot in Open_Ru_bot, an app where people get everyday help from AI helpers called bots.",
     "",
     "A quick action is a short request the person taps to send this bot straight away, in their own words. Each must be a real thing this bot can do now with what is listed below: its job, its instructions, its skills and the apps it may use. Its recent conversations show what the person asks it for.",
     "",

@@ -72,7 +72,7 @@ export interface ChatToolSession {
   /** The servers with a tool listed now. */
   listedServers(): string[];
   validate(name: string, args: unknown): void;
-  /** Directory reads and OpenMausBot's own agents server need no card; call_tool shows the tool it runs. */
+  /** Directory reads and Open_Ru_bot's own agents server need no card; call_tool shows the tool it runs. */
   view(name: string, args: Record<string, unknown>): ChatToolCallView;
   /** True when the tool is read-only (directory search/describe, or MCP readOnlyHint:true) and safe to run in parallel. */
   isReadOnly(name: string, args: Record<string, unknown>): boolean;

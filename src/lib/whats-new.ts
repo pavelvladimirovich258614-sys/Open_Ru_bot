@@ -12,7 +12,7 @@ import type { TeamsAction } from "@/lib/teams-whats-new";
  * `together` carries the notice of "This computer and My Cloud together". */
 export type PlanSlide = "pro" | "team";
 export type WhatsNewSlide = PlanSlide | "server" | "modelgo" | "together";
-/** Who the account is to MausBot Cloud: no plan, a plan of its own, in a team, or something else (being bought, needing
+/** Who the account is to Open_Ru_bot Cloud: no plan, a plan of its own, in a team, or something else (being bought, needing
  * attention, not checked). Null until the sign-in is restored and checked. */
 export type WhatsNewAudience = "none" | "own" | "team" | "other";
 

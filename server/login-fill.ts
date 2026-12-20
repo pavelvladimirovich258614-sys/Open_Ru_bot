@@ -409,13 +409,13 @@ const EMAIL_LOGIN = "An email sign-in";
 export const CODE_FROM_INBOX = "If the site sent it to the person's own email or phone, read it from their connected email or messages and type it in yourself; otherwise call request_sign_in so the person enters it.";
 
 const CODE_MISS: Record<CodeMiss, string> = {
-  "wrong-sender": "An email that looked like a sign-in code arrived, but not from an address of this site, so OpenMausBot did not use it.",
-  ambiguous: "The site's email held more than one possible code, or two different codes arrived, so OpenMausBot typed none rather than guess.",
-  used: "The only code in the site's email had already been tried here, so OpenMausBot did not type it again.",
+  "wrong-sender": "An email that looked like a sign-in code arrived, but not from an address of this site, so Open_Ru_bot did not use it.",
+  ambiguous: "The site's email held more than one possible code, or two different codes arrived, so Open_Ru_bot typed none rather than guess.",
+  used: "The only code in the site's email had already been tried here, so Open_Ru_bot did not type it again.",
   "not-found": "No email with a code from this site arrived in the connected mailbox within about a minute.",
-  unreadable: "OpenMausBot could not read the connected mailbox just now.",
+  unreadable: "Open_Ru_bot could not read the connected mailbox just now.",
 };
-const FROM_MAILBOX = " OpenMausBot read the code from the person's connected email and typed it; you never see it or the email.";
+const FROM_MAILBOX = " Open_Ru_bot read the code from the person's connected email and typed it; you never see it or the email.";
 
 interface PageState { href: string; title: string; present: boolean; busy: boolean; passwordReady: boolean; submitted: boolean; leaving: boolean; alert: string; human: boolean }
 
@@ -758,7 +758,7 @@ class LoginRun {
         return this.failed(`Filled ${this.filledWords()} for ${this.who()} on ${this.host}, but the browser did not take the Enter key or the click to submit it.`);
       }
       if (sent.kind === "no-control") return this.leave(this.frame
-        ? `OpenMausBot could not submit this form. Press the page's own sign-in button now.${codeNote}`
+        ? `Open_Ru_bot could not submit this form. Press the page's own sign-in button now.${codeNote}`
         : `It was not submitted: Enter did nothing and the page has no sign-in button to press. Press the page's own sign-in button now.${codeNote}`);
       if (sent.kind === "reset") return this.failed(`The page replaced or reset a login field before submission on ${this.host}. Check the sign-in page before trying again.`);
       if (sent.kind === "unconfirmed") return this.failed(this.unconfirmedSubmission());
@@ -899,7 +899,7 @@ class LoginRun {
     if (answer.kind === "miss") this.codeHelp = `${CODE_MISS[answer.why]} ${CODE_FROM_INBOX}`;
     if (answer.kind === "no-mailbox") {
       this.wantsMailbox = true;
-      this.codeHelp = "No email account is connected for OpenMausBot to read it.";
+      this.codeHelp = "No email account is connected for Open_Ru_bot to read it.";
     }
     return answer;
   }

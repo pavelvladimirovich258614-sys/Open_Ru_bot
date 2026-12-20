@@ -1,5 +1,5 @@
 // The person's side of a Claude turn: tool approvals through the SDK's `canUseTool`, the native AskUserQuestion, and
-// OpenMausBot's own `ask_user` question tool, served in-process as the SDK MCP server `ogb`. Each ask becomes a card;
+// Open_Ru_bot's own `ask_user` question tool, served in-process as the SDK MCP server `ogb`. Each ask becomes a card;
 // the card's answer settles the SDK's callback.
 import { randomUUID } from "node:crypto";
 import { z } from "zod";
@@ -26,12 +26,12 @@ export const ASK_SERVER = "ogb";
 export const ASK_TOOL = "ask_user";
 
 const DENY_TIMEOUT_NOTE =
-  "OpenMausBot: nobody answered this permission request in time. Skip this action and finish what you can without it.";
+  "Open_Ru_bot: nobody answered this permission request in time. Skip this action and finish what you can without it.";
 
 function systemEndedReply(kind: Ask["kind"]): { behavior: AskBehavior; message: string } {
   return kind === "question"
-    ? { behavior: "answer", message: "OpenMausBot: the turn is ending — wrap up." }
-    : { behavior: "deny", message: "OpenMausBot: the turn ended" };
+    ? { behavior: "answer", message: "Open_Ru_bot: the turn is ending — wrap up." }
+    : { behavior: "deny", message: "Open_Ru_bot: the turn ended" };
 }
 
 const ASK_ID = /^[\w-]{1,128}$/;
@@ -103,11 +103,11 @@ async function answerNativeQuestions(asks: ClaudeAsks, input: Record<string, unk
   if (!questions?.length) {
     return {
       behavior: "deny",
-      message: "OpenMausBot: this AskUserQuestion call had no answerable question (each one needs question text), so nobody was shown it. Ask again with a well-formed call, or continue without it.",
+      message: "Open_Ru_bot: this AskUserQuestion call had no answerable question (each one needs question text), so nobody was shown it. Ask again with a well-formed call, or continue without it.",
     };
   }
   const answer = await asks.ask("question", ASK_USER_QUESTION_TOOL, { questions }, signal, id);
-  if (answer.behavior === "deny") return { behavior: "deny", message: answer.message || "Denied from OpenMausBot" };
+  if (answer.behavior === "deny") return { behavior: "deny", message: answer.message || "Denied from Open_Ru_bot" };
   // Only the person's own answer fills `answers`: the system's notes (a turn that ended) would read as their choice.
   const answers = answer.source === "user" && typeof answer.message === "string" ? questionAnswersByQuestion(answer.message, questions) : {};
   return { behavior: "allow", updatedInput: { ...input, answers } };
@@ -125,7 +125,7 @@ export function claudeCanUseTool(asks: ClaudeAsks): CanUseTool {
       // "Allow for this session" hands back the CLI's own suggestions and, for a tool that is not a shell, allows the
       // whole tool for the session. A shell keeps only the CLI's suggestions (one command prefix, or none): one yes to
       // `npm test` is not a yes to every command, and a later command still opens a card with its own checks.
-      // Claude, not OpenMausBot, remembers the allow.
+      // Claude, not Open_Ru_bot, remembers the allow.
       const rules: PermissionUpdate[] = [
         // The CLI may suggest saving a rule to a settings file; the button says "for this session", so it stays there.
         ...(options.suggestions ?? []).map((update) => ({ ...update, destination: "session" as const })),
@@ -134,7 +134,7 @@ export function claudeCanUseTool(asks: ClaudeAsks): CanUseTool {
       const updatedPermissions: PermissionUpdate[] | undefined = answer.always && rules.length ? rules : undefined;
       return { behavior: "allow", updatedInput: input, ...(updatedPermissions ? { updatedPermissions } : {}) };
     }
-    return { behavior: "deny", message: (answer.message || "Denied from OpenMausBot") + (answer.source === "user" ? REFUSED_NEXT_STEP : "") };
+    return { behavior: "deny", message: (answer.message || "Denied from Open_Ru_bot") + (answer.source === "user" ? REFUSED_NEXT_STEP : "") };
   };
 }
 
@@ -154,7 +154,7 @@ function askUserQuestions(args: { question?: string; choices?: unknown[]; multiS
   return args.question ? multiSelectQuestion({ ...args, question: args.question }) : null;
 }
 
-/** OpenMausBot's question tool, `mcp__ogb__ask_user`. Left out (an empty server) where the bot's tool selection
+/** Open_Ru_bot's question tool, `mcp__ogb__ask_user`. Left out (an empty server) where the bot's tool selection
  * excludes it. */
 export function claudeAskServer(sdk: Pick<ClaudeSdkModule, "createSdkMcpServer" | "tool">, asks: () => ClaudeAsks | undefined, toolScope: unknown): McpSdkServerConfigWithInstance {
   const allowed = allowsTool(toolScope, { kind: "mcp", server: ASK_SERVER, name: ASK_TOOL });
@@ -168,7 +168,7 @@ export function claudeAskServer(sdk: Pick<ClaudeSdkModule, "createSdkMcpServer" 
   }, async (args, extra) => {
     const reply = (text: string, isError = false) => ({ content: [{ type: "text" as const, text }], ...(isError ? { isError } : {}) });
     const open = asks();
-    if (!open) return reply("OpenMausBot could not show this question to the person. Ask in your reply instead: end it with the exact question and stop there until they answer.", true);
+    if (!open) return reply("Open_Ru_bot could not show this question to the person. Ask in your reply instead: end it with the exact question and stop there until they answer.", true);
     const picksSeveral = askUserQuestions(args);
     const question = args.question ?? picksSeveral?.[0]?.question;
     if (!question) return reply("ask_user needs question, or questions with question text in each.", true);
