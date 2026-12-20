@@ -3,6 +3,15 @@
 Журнал выполнения для продолжения работы после потери сессии.
 Подробный журнал сессии 2026-12-19: `project-reports/SESSION_2026-12-19.md`.
 
+## КОНТРОЛЬНАЯ ТОЧКА — 2026-12-21 (сессия закрыта, продолжение завтра)
+
+- Ветка `main`, origin `https://github.com/pavelvladimirovich258614-sys/Open_Ru_bot.git`; базовый HEAD на входе `ad79cf9`, коммиты сессии — `de822f0a` … `7c061af0` (13 коммитов) + коммит отчётов.
+- Интегрированы: упаковка Python MCP и assisted NSIS (`2e2e5b2a`), серверное развёртывание Docker/Compose + Ubuntu systemd/backup/restore/rollback (`1ade1d35`, `7c061af0`), лимиты расходов по провайдерам и русские уведомления (`6229b036`), расширенный CI + Dependabot (`aad515ae`), замена оставшегося бренда в исходниках (`b52dd7e8`, `77c0d068`), 5 upstream-исправлений безопасности (`de822f0a`, `b6cb8f34`, `f5ba9ab9`, `5f23f1e7`, `1cc35f30`).
+- Проверки: `i18n:check`, `typecheck`, `lint`, `check:electron`, целевой `vitest` 33 файла / 949 passed, `smoke:mcp-runtime` (11 модулей + stdio Telegram) — PASS; `docker compose config` / `bash -n` / deploy-тесты — PASS; Docker/VPS — BLOCKED; `pnpm package:win` — FAIL на `prepare-browser.mjs` HTTP 404 (`agent-browser-win32-x64-0.36.0-omb.1.exe`), NSIS не собран; живые провайдеры — NOT RUN (нет ключей); AI security scan — BLOCKED (квота).
+- Артефакты: `dist-native/mcp-python/win32-x64` (107 МБ, smoke PASS); `release/` без `.exe` (только частичный `win-unpacked`, не релиз); лог `D:/AI/tmp/package-win.log`.
+- Журнал сессии: `project-reports/SESSION_2026-12-21.md`; upstream-триаж: `project-reports/UPSTREAM_0.1.213_TRIAGE.md`.
+- Точный следующий шаг: устранить 404 в `scripts/prepare-browser.mjs`, пересобрать `pnpm package:win`, проверить установку в D:\, MCP на встроенном Python, перезапуск/данные, собрать sha256; затем Docker/VPS smoke, живые провайдеры, первая страница Wiki, GUI-прогон.
+
 ## КОНТРОЛЬНАЯ ТОЧКА — сессия 2026-12-20 закрыта
 
 - Репозиторий: **https://github.com/pavelvladimirovich258614-sys/Open_Ru_bot** (публичный, не форк, ветка `main`).
