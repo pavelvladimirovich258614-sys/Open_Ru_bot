@@ -48,3 +48,6 @@ deploy/podman/.env
 deploy/podman/.env.*
 !deploy/podman/.env.example
 /.env
+
+# Local verification logs (contain machine paths, never secrets)
+project-reports/logs/

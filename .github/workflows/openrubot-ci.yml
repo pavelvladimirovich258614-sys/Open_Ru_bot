@@ -27,10 +27,18 @@ jobs:
         run: pnpm lint
       - name: Typecheck
         run: pnpm typecheck
-      - name: Provider, brand and migration tests
-        run: pnpm exec vitest run src/locales src/lib/russian-providers.test.ts server/brand.test.ts server/data-dir-migration.test.ts server/privacy.test.ts server/drivers/openai-compat.test.ts server/routes/openai-compat-endpoints.test.ts
+      - name: Electron module syntax check
+        run: pnpm check:electron
+      - name: Provider, brand, migration and connector catalog tests
+        run: pnpm exec vitest run src/locales src/lib/russian-providers.test.ts src/lib/builtin-mcp-connectors.test.ts server/brand.test.ts server/data-dir-migration.test.ts server/privacy.test.ts server/drivers/openai-compat.test.ts server/routes/openai-compat-endpoints.test.ts server/mcp-builtin-connectors.test.ts
       - name: Electron migration and privacy tests
         run: node --test electron/userdata-migration.node-test.mjs electron/companion-settings.node-test.mjs electron/cloud-account.node-test.mjs electron/desktop-prefs.node-test.mjs
+      - name: Build web UI and server
+        run: |
+          NODE_OPTIONS=--max-old-space-size=6144 pnpm build
+          pnpm build:server
+      - name: Packaged server smoke
+        run: node scripts/smoke-packaged-server.mjs
 
   mcp-connectors:
     runs-on: ubuntu-latest
