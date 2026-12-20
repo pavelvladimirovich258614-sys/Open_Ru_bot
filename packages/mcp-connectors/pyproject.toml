@@ -9,7 +9,7 @@ description = "Open_Ru_bot MCP connectors: shared runtime and Russian service co
 readme = "README.md"
 requires-python = ">=3.12"
 dependencies = [
-    "fastmcp>=3.2,<4",
+    "fastmcp>=3.2,<5",
     "httpx>=0.27,<1",
     "mcp>=1.26,<2",
     "pydantic>=2,<3",
