@@ -10,6 +10,18 @@ import type { McpServerListing } from "./mcp-draft";
 
 const INPUT = "h-8 w-full min-w-0 rounded-lg bg-inset px-2.5 text-[13px] text-ink placeholder:text-ink-secondary focus:outline-none focus:ring-1 focus:ring-accent/50 disabled:opacity-50";
 
+const PROBE_FAILURE_HINTS: readonly (readonly [RegExp, string])[] = [
+  [/could not start this command/i, "не удалось запустить Python. Проверьте встроенный Python или переменную OMB_MCP_PYTHON."],
+  [/stopped before the mcp handshake/i, "Python-сервер коннектора завершился при запуске. Проверьте встроенный Python и пакет MCP-коннекторов или задайте OMB_MCP_PYTHON."],
+  [/did not return a valid mcp tools list/i, "Python-сервер коннектора не вернул список инструментов. Проверьте встроенный Python и пакет MCP-коннекторов или задайте OMB_MCP_PYTHON."],
+];
+
+/** Russian hint for the MCP probe's English failure kinds; already descriptive errors pass through unchanged. */
+export function builtinConnectorFailureReason(reason: string): string {
+  for (const [pattern, hint] of PROBE_FAILURE_HINTS) if (pattern.test(reason)) return hint;
+  return reason;
+}
+
 export function BuiltinMcpConnectors({ servers, onServers, restricted = false }: {
   servers: McpServerListing[] | null;
   onServers(next: McpServerListing[]): void;
@@ -34,7 +46,7 @@ export function BuiltinMcpConnectors({ servers, onServers, restricted = false }:
       if (Array.isArray(saved?.servers)) onServers(saved.servers as McpServerListing[]);
       const tested = await api(`/api/mcp/servers/${encodeURIComponent(name)}/test`, { method: "POST" });
       if (!tested?.ok) {
-        setOutcome((current) => ({ ...current, [connector.id]: { ok: false, message: t("builtinMcp.failed", { reason: String(tested?.error ?? "") }) } }));
+        setOutcome((current) => ({ ...current, [connector.id]: { ok: false, message: t("builtinMcp.failed", { reason: builtinConnectorFailureReason(String(tested?.error ?? "")) }) } }));
         return;
       }
       const enabled = await api(`/api/mcp/servers/${encodeURIComponent(name)}`, { method: "PATCH", body: JSON.stringify({ enabled: true }) });
@@ -44,7 +56,7 @@ export function BuiltinMcpConnectors({ servers, onServers, restricted = false }:
       setOpen(null);
       setValues((current) => ({ ...current, [connector.id]: {} }));
     } catch (cause) {
-      setOutcome((current) => ({ ...current, [connector.id]: { ok: false, message: t("builtinMcp.failed", { reason: cause instanceof Error ? cause.message : String(cause) }) } }));
+      setOutcome((current) => ({ ...current, [connector.id]: { ok: false, message: t("builtinMcp.failed", { reason: builtinConnectorFailureReason(cause instanceof Error ? cause.message : String(cause)) }) } }));
     } finally {
       setBusy(null);
     }

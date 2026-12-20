@@ -115,6 +115,9 @@ mac:
   gatekeeperAssess: false
   entitlements: build/entitlements.mac.plist
   entitlementsInherit: build/entitlements.mac.plist
+  # The helper bundle names keep the upstream OpenMausBot spelling because
+  # electron/build-speech-helper.mjs, build-pointer-helper.mjs, speech.mjs and
+  # point-main.mjs locate them by that path.
   # the dictation helper is a signed background app — Windows and Linux never see it
   extraResources:
     - from: electron/resources/OpenMausBot Speech.app
@@ -195,6 +198,17 @@ win:
       to: cua-driver-background.exe
     - from: dist-native/cua-win32-x64/cua-sdk
       to: cua-sdk
+    # Self-contained Python runtime (scripts/prepare-mcp-runtime.mjs) and the
+    # built-in MCP connector sources: server/mcp-builtin-connectors.ts resolves
+    # resources/mcp-python/python.exe and resources/mcp-connectors.
+    - from: dist-native/mcp-python/win32-x64
+      to: mcp-python
+    - from: packages/mcp-connectors/src
+      to: mcp-connectors
+      filter:
+        - "**/*"
+        - "!**/__pycache__/**"
+        - "!**/*.pyc"
   # No signing config yet (would go under win.signtoolOptions or
   # win.azureSignOptions — eb 26 nests it, there is no top-level
   # win.certificateFile). The installer is unsigned, so SmartScreen shows
@@ -206,8 +220,12 @@ win:
   # and new in publisherName) or you strand already-installed users.
 
 nsis:
-  oneClick: true
+  # Assisted per-user installer: the person picks the installation folder (any
+  # drive, e.g. D:\Apps\Open_Ru_bot); uninstalling keeps the app's data folder.
+  oneClick: false
+  allowToChangeInstallationDirectory: true
   perMachine: false
+  deleteAppDataOnUninstall: false
   shortcutName: Open_Ru_bot
   # Versioned, like the .dmg. The README's /latest/download/ button needs a
   # STABLE filename, so ship a second copy named OpenMausBot-setup.exe on the
@@ -226,6 +244,8 @@ linux:
   # lone 1024px PNG is not indexed by GNOME's hicolor theme on Ubuntu 24.04.
   icon: build/icon.svg
   category: Utility
+  # Legacy upstream executable name: build/linux-after-install.sh,
+  # build/linux-after-remove.sh and the package smoke scripts resolve it.
   executableName: openmausbot
   synopsis: Your own team of AI bots, in a chat app
   description: A local-first chat app for running a team of AI agents.

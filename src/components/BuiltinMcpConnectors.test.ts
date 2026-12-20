@@ -3,7 +3,7 @@ import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
 
 import { BUILTIN_MCP_CONNECTORS } from "@/lib/builtin-mcp-connectors";
-import { BuiltinMcpConnectors } from "./BuiltinMcpConnectors";
+import { BuiltinMcpConnectors, builtinConnectorFailureReason } from "./BuiltinMcpConnectors";
 
 describe("BuiltinMcpConnectors", () => {
   it("renders one card per ready-made Russian connector and never shows a secret value", () => {
@@ -22,5 +22,15 @@ describe("BuiltinMcpConnectors", () => {
     }));
     expect(html).toContain('data-builtin-connector="telegram"');
     expect(html).toContain("Connected");
+  });
+
+  it("turns English probe failures into Russian hints and keeps clear server errors", () => {
+    expect(builtinConnectorFailureReason("Could not start this command. Check that it is installed and executable.")).toContain("OMB_MCP_PYTHON");
+    expect(builtinConnectorFailureReason("Could not start this command. Check that it is installed and executable.")).toContain("Python");
+    expect(builtinConnectorFailureReason("The server stopped before the MCP handshake finished.")).toContain("Python-сервер коннектора");
+    expect(builtinConnectorFailureReason("The command did not return a valid MCP tools list.")).toContain("список инструментов");
+    const russian = "В сборке Open_Ru_bot не найден встроенный Python для MCP-коннекторов (resources/mcp-python/python.exe). Переустановите приложение или укажите OMB_MCP_PYTHON.";
+    expect(builtinConnectorFailureReason(russian)).toBe(russian);
+    expect(builtinConnectorFailureReason("Заполните обязательное поле TELEGRAM_BOT_TOKEN.")).toBe("Заполните обязательное поле TELEGRAM_BOT_TOKEN.");
   });
 });

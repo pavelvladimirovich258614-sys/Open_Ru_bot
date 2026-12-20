@@ -28,26 +28,71 @@ export const BUILTIN_MCP_CONNECTORS: Readonly<Record<string, BuiltinMcpConnector
 
 export const builtinConnectorName = (id: string) => `openrubot-${id}`;
 
-/** The source folder of packages/mcp-connectors/src: OMB_MCP_CONNECTORS_SRC wins, else the repository layout beside the server. */
-export function connectorsSrcDir(env: NodeJS.ProcessEnv = process.env): string | null {
-  const moduleDir = dirname(fileURLToPath(import.meta.url));
+/** Bundled resource folder names inside Electron's Resources (electron-builder.yml win.extraResources). */
+export const BUNDLED_CONNECTORS_DIR = "mcp-connectors";
+export const BUNDLED_PYTHON_DIR = "mcp-python";
+
+export interface BuiltinConnectorServerOptions {
+  env?: NodeJS.ProcessEnv;
+  python?: string;
+  /** Electron's process.resourcesPath, injectable for tests; defaults to process.resourcesPath. */
+  resourcesPath?: string;
+  platform?: NodeJS.Platform;
+}
+
+type ProcessWithResources = NodeJS.Process & { resourcesPath?: unknown };
+
+/** The desktop build's Resources directory: OMB_RESOURCES_PATH (set by Electron main), or Electron's process.resourcesPath. */
+export function packagedResourcesDir(env: NodeJS.ProcessEnv = process.env, resourcesPath?: string): string | null {
+  const explicit = env.OMB_RESOURCES_PATH?.trim();
+  if (explicit) return explicit;
+  const candidate = resourcesPath ?? (process as ProcessWithResources).resourcesPath;
+  return typeof candidate === "string" && candidate.trim() ? candidate.trim() : null;
+}
+
+function hasConnectorsSource(directory: string): boolean {
+  return existsSync(join(directory, "openrubot_mcp"));
+}
+
+export function pythonExecutableName(platform: NodeJS.Platform = process.platform): string {
+  return platform === "win32" ? "python.exe" : "python3";
+}
+
+/** The bundled MCP Python interpreter inside a desktop build, or null when the build carries none. */
+export function bundledPythonPath(
+  env: NodeJS.ProcessEnv = process.env,
+  options: { resourcesPath?: string; platform?: NodeJS.Platform } = {},
+): string | null {
+  const resources = packagedResourcesDir(env, options.resourcesPath);
+  if (!resources) return null;
+  const runtime = join(resources, BUNDLED_PYTHON_DIR);
+  const platform = options.platform ?? process.platform;
+  const candidates = platform === "win32" ? [join(runtime, "python.exe")] : [join(runtime, "bin", "python3"), join(runtime, "python3")];
+  return candidates.find((candidate) => existsSync(candidate)) ?? null;
+}
+
+/** The source folder holding openrubot_mcp: OMB_MCP_CONNECTORS_SRC wins, then a desktop build's bundled copy, then the repository layout beside the server. */
+export function connectorsSrcDir(env: NodeJS.ProcessEnv = process.env, resourcesPath?: string): string | null {
   const override = env.OMB_MCP_CONNECTORS_SRC?.trim();
-  if (override) return existsSync(join(override, "openrubot_mcp")) ? override : null;
+  if (override) return hasConnectorsSource(override) ? override : null;
+  const resources = packagedResourcesDir(env, resourcesPath);
+  if (resources) {
+    const bundled = [join(resources, BUNDLED_CONNECTORS_DIR), join(resources, BUNDLED_CONNECTORS_DIR, "src")];
+    return bundled.find(hasConnectorsSource) ?? null;
+  }
+  const moduleDir = dirname(fileURLToPath(import.meta.url));
   const candidates = [
     join(process.cwd(), "packages", "mcp-connectors", "src"),
     resolve(moduleDir, "..", "packages", "mcp-connectors", "src"),
     resolve(moduleDir, "..", "..", "packages", "mcp-connectors", "src"),
   ];
-  for (const candidate of candidates) {
-    if (typeof candidate === "string" && candidate && existsSync(join(candidate, "openrubot_mcp"))) return candidate;
-  }
-  return null;
+  return candidates.find(hasConnectorsSource) ?? null;
 }
 
 export function builtinConnectorServer(
   id: unknown,
   rawEnv: unknown,
-  options: { env?: NodeJS.ProcessEnv; python?: string } = {},
+  options: BuiltinConnectorServerOptions = {},
 ): { ok: true; name: string; server: StdioMcpSpec } | { ok: false; error: string } {
   if (typeof id !== "string" || !Object.hasOwn(BUILTIN_MCP_CONNECTORS, id)) return { ok: false, error: "Неизвестный встроенный MCP-коннектор." };
   const spec = BUILTIN_MCP_CONNECTORS[id]!;
@@ -63,12 +108,28 @@ export function builtinConnectorServer(
   for (const key of spec.required) {
     if (!env[key]) return { ok: false, error: `Заполните обязательное поле ${key}.` };
   }
-  const src = connectorsSrcDir(options.env);
-  if (!src) return { ok: false, error: "Не найден каталог MCP-коннекторов packages/mcp-connectors/src. Укажите OMB_MCP_CONNECTORS_SRC." };
-  const python = options.python ?? options.env?.OMB_MCP_PYTHON ?? process.env.OMB_MCP_PYTHON ?? "python";
+  const processEnv = options.env ?? process.env;
+  const resources = packagedResourcesDir(processEnv, options.resourcesPath);
+  const src = connectorsSrcDir(processEnv, options.resourcesPath);
+  if (!src) {
+    const override = processEnv.OMB_MCP_CONNECTORS_SRC?.trim();
+    if (override) return { ok: false, error: `Не найден каталог MCP-коннекторов в OMB_MCP_CONNECTORS_SRC (${override}): ожидается подкаталог openrubot_mcp. Проверьте значение OMB_MCP_CONNECTORS_SRC.` };
+    if (resources) return { ok: false, error: `В сборке Open_Ru_bot не найден каталог MCP-коннекторов (resources/${BUNDLED_CONNECTORS_DIR}). Переустановите приложение или укажите OMB_MCP_CONNECTORS_SRC.` };
+    return { ok: false, error: "Не найден каталог MCP-коннекторов packages/mcp-connectors/src. Укажите OMB_MCP_CONNECTORS_SRC." };
+  }
+  const platform = options.platform ?? process.platform;
+  const pythonOverride = options.python?.trim() || processEnv.OMB_MCP_PYTHON?.trim();
+  const python = pythonOverride || bundledPythonPath(processEnv, { resourcesPath: options.resourcesPath, platform });
+  if (!python && resources) {
+    return { ok: false, error: `В сборке Open_Ru_bot не найден встроенный Python для MCP-коннекторов (resources/${BUNDLED_PYTHON_DIR}/${pythonExecutableName(platform)}). Переустановите приложение или укажите OMB_MCP_PYTHON.` };
+  }
   return {
     ok: true,
     name: builtinConnectorName(id),
-    server: { command: python, args: ["-m", `openrubot_mcp.${spec.module}`], env: { ...env, PYTHONPATH: src } },
+    server: {
+      command: python || "python",
+      args: ["-m", `openrubot_mcp.${spec.module}`],
+      env: { ...env, PYTHONPATH: src, PYTHONNOUSERSITE: "1" },
+    },
   };
 }
