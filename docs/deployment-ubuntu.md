@@ -518,8 +518,7 @@ sudo docker compose up -d --build
 - В среде разработки, где готовилось это руководство, **Docker-демон не
   запущен**, а доступа к реальному VPS нет: `Dockerfile` и compose-файлы
   проверены статически (`docker compose config`, тесты `scripts/docker-image.test.ts`,
-  `scripts/deploy-ubuntu.test.ts`), а `backup.sh`/`restore.sh` — функционально
-  на синтетических данных. Сборка образа, запуск контейнеров, HTTPS через
+  `scripts/deploy-ubuntu.test.ts`), `backup.sh`/`restore.sh` проверялись только ручным прогоном на временных синтетических данных (автоматизированного теста backup/restore нет). Сборка образа, запуск контейнеров, HTTPS через
   certbot/Caddy и работа systemd-юнита на живой Ubuntu 22.04/24.04 **не
   проверялись**; выполните проверку на тестовом VPS до переноса рабочих данных.
 - Движки (Claude, Codex и др.) требуют входа от имени пользователя службы

@@ -3,7 +3,17 @@
 Журнал выполнения для продолжения работы после потери сессии.
 Подробный журнал сессии 2026-12-19: `project-reports/SESSION_2026-12-19.md`.
 
-## КОНТРОЛЬНАЯ ТОЧКА — 2026-12-21 (сессия закрыта, продолжение завтра)
+## КОНТРОЛЬНАЯ ТОЧКА — 2026-12-21 (продолжение после прерывания) — установщик собран и проверен на D
+
+- Ветка `main`, origin `https://github.com/pavelvladimirovich258614-sys/Open_Ru_bot.git`.
+- Коммиты поверх `e375ee3e`: `e4c6b289` (Composio-гейт без импорта Electron-модуля — исправлен падающий packaged-server smoke CI), `c232b10f` (возвращён закреплённый upstream URL `browser-engine-v0.36.0-omb.1`), `ae14fdcf` (best-effort очистка temp в Muse Code на Windows), плюс коммит отчётов.
+- **Установщик собран:** `pnpm package:win` → EXIT=0; артефакты в `D:\AI\OpenMausBot-RUelease`: `Open_Ru_bot-0.1.206-setup.exe` (310 098 277 Б, sha256 `97ef8e3f…e3ffe`, `NotSigned`), `Open_Ru_bot-0.1.206-x64.zip` (421 098 816 Б, `3e5c089f…fd6f5d`), `.blockmap`, `latest.yml`. Подробности: `project-reports/RELEASE_0.1.206.md`.
+- **Проверка установки на D:** тихая установка `/S /D=D:\AI	mp\OpenRuBot-install-test` → exit 0, 7 889 файлов; установленный `resources/mcp-python/python.exe` в чистом env импортирует коннекторы (`fastmcp 3.2.0`); установленный `resources/server/index.js` поднял `/api/health`; `POST /api/mcp/connectors` для Telegram создал сервер с путём к встроенному Python и только `envKeys` (токен не в ответе); `test` → `ok:true`, 4 инструмента; после перезапуска сервера коннектор остался `enabled:true` и `test` снова `ok:true`; удаление `/S` → exit 0, каталог очищен. GUI-мастер установки и Electron-окно не проверялись; релиз НЕ опубликован.
+- Проверки: `i18n:check`, `typecheck`, `lint`, `check:electron`, `build:server`, `node scripts/smoke-packaged-server.mjs` — PASS; `server/cli.test.ts` — 34 passed / 4 skipped (после фикса muse cleanup; один прогон был флейковым); `smoke:mcp-runtime` — PASS; `pytest` MCP — 723 passed (ранее), после переименования пакета — smoke 33 + staged runtime import 11 модулей.
+- Docker/VPS — BLOCKED (нет демона/VPS); живые провайдеры — NOT RUN (нет ключей); AI security scan — BLOCKED (квота); Wiki — первая страница не создана; зависимость от `D:\Python312` в `prepare-mcp-runtime.mjs` (переопределяется `OMB_MCP_PYTHON_SOURCE`).
+- **Точный следующий шаг:** запушить коммиты `e4c6b289..` и отчёты, дождаться зелёного CI (packaged server smoke), затем на машине с дисплеем сделать GUI-smoke установщика и по команде владельца загрузить артефакты в GitHub Release; после — Docker/VPS smoke и живые ключи провайдеров.
+
+## КОНТРОЛЬНАЯ ТОЧКА — 2026-12-21 (промежуточная, историческая: package:win тогда упал на 404)
 
 - Ветка `main`, origin `https://github.com/pavelvladimirovich258614-sys/Open_Ru_bot.git`; базовый HEAD на входе `ad79cf9`, коммиты сессии — `de822f0a` … `7c061af0` (13 коммитов) + коммит отчётов.
 - Интегрированы: упаковка Python MCP и assisted NSIS (`2e2e5b2a`), серверное развёртывание Docker/Compose + Ubuntu systemd/backup/restore/rollback (`1ade1d35`, `7c061af0`), лимиты расходов по провайдерам и русские уведомления (`6229b036`), расширенный CI + Dependabot (`aad515ae`), замена оставшегося бренда в исходниках (`b52dd7e8`, `77c0d068`), 5 upstream-исправлений безопасности (`de822f0a`, `b6cb8f34`, `f5ba9ab9`, `5f23f1e7`, `1cc35f30`).
