@@ -1,6 +1,9 @@
-import { cloudServicesEnabled } from "./cloud-account.mjs";
-
 const TOKEN = /^[0-9a-f]{64}$/;
+const CLOUD_ON = new Set(["1", "true", "on", "yes"]);
+/** Hosted cloud services switch, same meaning as electron/cloud-account.mjs; kept local so the server bundle never pulls Electron app modules. */
+function cloudServicesEnabled(environment = process.env) {
+  return typeof environment.OMB_CLOUD_SERVICES === "string" && CLOUD_ON.has(environment.OMB_CLOUD_SERVICES.trim().toLowerCase());
+}
 
 /** OpenMausBot's connected-apps service (cloudflare/composio-broker): the packaged desktop app and a Cloud home use it. */
 export const DEFAULT_MANAGED_COMPOSIO_BROKER_URL = "https://mcp.mausbot.com";
